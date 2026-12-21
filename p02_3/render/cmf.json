@@ -1,0 +1,353 @@
+{
+ "parts": {
+  "casco_inferior": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "casco_superior": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "carapaca": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "laminados_solares": {
+   "cmf": "solar",
+   "base": "solar",
+   "rough": 0.18,
+   "metal": 0.2,
+   "edges": false,
+   "clearcoat": 1.0
+  },
+  "olho_LED": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  },
+  "esterno": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "asa_BB": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "asa_EB": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "longarina_CF_BB": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "longarina_CF_EB": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "conduta_BB": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "conduta_EB": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "propulsor_BB": {
+   "cmf": "motor",
+   "base": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "propulsor_EB": {
+   "cmf": "motor",
+   "base": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "helice_BB": {
+   "cmf": "helice",
+   "base": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "helice_EB": {
+   "cmf": "helice",
+   "base": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "quilha_segmento_superior": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "gaiola_sensores": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "quilha_segmento_inferior": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "espinha_tubos_CF": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "transdutor_envelope": {
+   "cmf": "sensor",
+   "base": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "sensores_envelope": {
+   "cmf": "sensor",
+   "base": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "bolbo_vante": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "bolbo_re": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "mastro_CF": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "bandeira_laranja": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "bandeira_branca": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "farol_LED": {
+   "cmf": "farol",
+   "base": "farol",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "farol_lente": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  }
+ },
+ "libre": "caravela",
+ "libres": {
+  "caravela": {},
+  "sinal": {
+   "casco_superior": "amarelo",
+   "carapaca": "amarelo",
+   "crista": "preto",
+   "casco_inferior": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto",
+   "conduta_BB": "preto",
+   "conduta_EB": "preto",
+   "esterno": "preto",
+   "quilha_segmento_superior": "preto",
+   "quilha_segmento_inferior": "preto",
+   "gaiola_sensores": "preto",
+   "bolbo_vante": "preto",
+   "bolbo_re": "preto"
+  },
+  "grafite": {
+   "casco_superior": "grafite",
+   "carapaca": "grafite",
+   "casco_inferior": "grafite",
+   "asa_BB": "preto",
+   "asa_EB": "preto",
+   "conduta_BB": "preto",
+   "conduta_EB": "preto",
+   "esterno": "preto",
+   "quilha_segmento_superior": "preto",
+   "quilha_segmento_inferior": "preto",
+   "gaiola_sensores": "preto",
+   "bolbo_vante": "preto",
+   "bolbo_re": "preto"
+  }
+ },
+ "cmf": {
+  "branco": {
+   "rgb": [
+    0.94,
+    0.94,
+    0.92
+   ],
+   "rough": 0.55,
+   "metal": 0.0
+  },
+  "sinal": {
+   "rgb": [
+    1.0,
+    0.36,
+    0.0
+   ],
+   "rough": 0.5,
+   "metal": 0.0
+  },
+  "grafite": {
+   "rgb": [
+    0.17,
+    0.18,
+    0.19
+   ],
+   "rough": 0.7,
+   "metal": 0.0
+  },
+  "preto": {
+   "rgb": [
+    0.055,
+    0.058,
+    0.062
+   ],
+   "rough": 0.7,
+   "metal": 0.0
+  },
+  "amarelo": {
+   "rgb": [
+    1.0,
+    0.76,
+    0.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0
+  },
+  "solar": {
+   "rgb": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "rough": 0.18,
+   "metal": 0.2
+  },
+  "carbono": {
+   "rgb": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rough": 0.35,
+   "metal": 0.1
+  },
+  "motor": {
+   "rgb": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "rough": 0.45,
+   "metal": 0.6
+  },
+  "helice": {
+   "rgb": [
+    0.09,
+    0.09,
+    0.1
+   ],
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "sensor": {
+   "rgb": [
+    0.45,
+    0.48,
+    0.52
+   ],
+   "rough": 0.4,
+   "metal": 0.5
+  },
+  "farol": {
+   "rgb": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rough": 0.35,
+   "metal": 0.1
+  }
+ }
+}

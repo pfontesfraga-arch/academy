@@ -3,6 +3,38 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.3 CARAVELA — casco curvo, branco e laranja] — 21-12-2026
+
+Pedido: inspiração na caravela portuguesa (mistura de inspiração e tecnologia), um corpo menos quadrado e o branco e
+o laranja como cores predominantes. Leitura adotada: a **caravela-portuguesa** (*Physalia*, o balão com crista) e a
+**caravela** dos Descobrimentos (vela latina, proa fina). O P02.2 GYRINUS fica intacto como alternativa.
+
+### Acrescentado
+- `p02_3/`: novo projeto, com o pipeline do P02.2 (CAD build123d, hidrostática, renders, prancha, impressão, pitch).
+- Casco em ovo: planta em gota (proa em meia-elipse de 100 mm, popa em meio círculo de 80 mm) e perfil que estreita
+  para baixo (80 % no fundo) e enche até 108 % à linha de água (`HULL`/`hull_scale` em `caravela_params.py`);
+  junta sobreposta colada a meia altura.
+- Tampa almofadada com **crista** laranja que sobe da proa até ao mastro e separa os dois laminados solares; marcação
+  ORLA gravada nas faces planas da crista.
+- Bandeira em **vela latina** (140 × 100 mm), condutas redondas, gaiola de postes cilíndricos, bolbo em torpedo
+  (Ø64 mm) deslocado 18 mm para a frente para anular o caimento.
+- Libré de referência **"Caravela"** (branco e laranja de sinal); "Sinal" (amarelo e preto) e "Grafite" ficam como
+  alternativas.
+- Documento `p02_3/docs/P02.3-caravela-design.md` (riscos R-P02.3-01..07, ensaios E-P02.3-01..09),
+  [ADR-P02-13](p02/docs/adr/ADR-P02-13-caravela.md), página de lançamento `p02_3/pitch/`.
+
+### Resultados [C] (P02.1 → P02.2 rev. B → P02.3)
+- Deslocamento 6,02 → 6,72 → 6,64 kg; lastro 3,11 kg (bolbo de 272 mm com pontas).
+- **GM 172 → 165 → 169 mm**; GZ máximo 247 mm a 120°; autorrecuperação de 5° a 175° nos dois eixos.
+- Área ao vento: 197 cm² só o corpo; 242 cm² com crista, mastro e vela alinhada (+68 % face ao P02.1); 312 cm² com a
+  vela de través.
+- 16 peças impressas, 1,99 kg; 7 placas 3MF; laminados solares 125 cm² (P02.2: 180 cm²).
+- Parede curva: tensão de aro com raio máximo de 135 mm, fator de segurança 101 em operação e 24 a 1 m de coluna.
+
+### Corrigido
+- `p02_2/cad/pack_print_gyrinus.py`: o LEIA-ME do pacote de impressão do P02.2 rev. B não listava a base do mastro nem
+  as duas metades da bandeira; passa a listá-las (7 placas) e a indicar o tubo do mastro e o farol como comprados.
+
 ## [P02.2 GYRINUS rev. B — libré de sinalização e pitch de lançamento] — 21-12-2026
 
 Pedido: tirar o aspeto militar por operar em águas públicas; bandeira de sinalização, luz branca e laranja, amarelo

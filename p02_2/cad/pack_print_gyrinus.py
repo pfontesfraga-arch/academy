@@ -35,6 +35,9 @@ PRINT = {  # peça: (cor CMF, perfil, notas)
     "gaiola_sensores": ("preto", "estrutural", "de pé; montantes hexagonais verticais"),
     "bolbo_vante": ("grafite", "MACIÇO", "de pé sobre a face de corte, ponta para cima (≤ 28° da vertical)"),
     "bolbo_re": ("grafite", "MACIÇO", "de pé sobre a face de corte, ponta para cima"),
+    "base_mastro": ("preto", "MACIÇO", "de pé; colar sobre a sutura, na popa da carapaça"),
+    "bandeira_laranja": ("sinal", "MACIÇO", "deitada sobre a face plana (manga e placa à face)"),
+    "bandeira_branca": ("branco", "MACIÇO", "deitada sobre a face plana; colar à laranja topo a topo"),
 }
 
 
@@ -59,7 +62,7 @@ hélices são comprados** (pedido do projeto), tal como os itens da lista "Não 
 
 ## Ficheiros
 * `stl/` — uma STL por peça, já na orientação de impressão (verificadas como sólidos fechados).
-* `3mf/` — 6 placas (mesa ≥ 220 × 220 mm, Z ≥ 170 mm) com as peças dispostas e com cor, para OrcaSlicer/PrusaSlicer
+* `3mf/` — 7 placas (mesa ≥ 220 × 220 mm, Z ≥ 170 mm) com as peças dispostas e com cor, para OrcaSlicer/PrusaSlicer
   (slicers de código aberto).
 * `step/` — sólidos editáveis (FreeCAD, ou o código build123d em `p02_2/cad/gyrinus.py`).
 
@@ -94,6 +97,7 @@ hélices são comprados** (pedido do projeto), tal como os itens da lista "Não 
 * **Tubos de carbono Ø8/6** (2 longarinas + 2 da espinha): a ligação da asa chega a centenas de MPa; o ASA na água
   admite ≈ 8 MPa (P02.1 §7).
 * **Granalha de aço + epóxi** (enchimento do bolbo): a densidade necessária (≈ 4,9 t/m³) não se imprime.
+* **Tubo de carbono Ø6/4 do mastro** e **farol LED estanque** (rev. B, ADR-P02-12).
 * Laminados solares (2), eletrónica, bateria, ESC, LED estanque, O-rings, passa-cascos, insertos e parafusos inox A4.
 """
 

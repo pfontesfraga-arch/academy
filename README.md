@@ -49,6 +49,31 @@ Pitch interativo (modelo 3D, simulador de energia, configurador de custo): [p02/
 
 Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; requer node + playwright).
 
+## ORLA P02.3 CARAVELA — redesenho de produto (plataforma de superfície, sem voo)
+
+![ORLA P02.3 CARAVELA](p02_3/out/prancha_design_caravela.png)
+
+Evolução do GYRINUS com inspiração mista na **caravela portuguesa**: o organismo *Physalia*, que flutua num balão
+com crista, e o navio de vela latina.
+* **Forma**: corpo curvo em vez de hexagonal. O casco em ovo estreita para baixo e enche à linha de água; a tampa
+  almofadada leva uma crista laranja até ao mastro, com bandeira em vela latina.
+* **Cores**: branco e laranja.
+* **Fabrico**: 16 peças impressas; propulsores e hélices comprados.
+* **Hidrostática** a partir do CAD: 6,64 kg, GM 169 mm, autorrecuperação de qualquer ângulo.
+
+Documento: [p02_3/docs/P02.3-caravela-design.md](p02_3/docs/P02.3-caravela-design.md).
+
+| Entregável | Onde |
+|---|---|
+| CAD como código (build123d, B-splines): STEP, glTF, STL, placas 3MF | `p02_3/cad/caravela.py`, `p02_3/out/` |
+| Hidrostática e GZ a partir do CAD, comparação com o P02.1 | `p02_3/caravela_hidro.py` → [resultados](p02_3/docs/resultados/caravela_hidro.md) |
+| Pacote de impressão (STL + 3MF + STEP + LEIA-ME) | `p02_3/out/ORLA_P02_3_CARAVELA_impressao_3D.zip` |
+| Renders PBR e prancha de design | `p02_3/out/render_caravela_*.png` |
+| Pitch interativo (página de lançamento, modelo 3D, librés) | [p02_3/pitch/](p02_3/pitch/README.md) |
+| Decisão | [ADR-P02-13](p02/docs/adr/ADR-P02-13-caravela.md) |
+
+Regenerar: `bash p02_3/run_all.sh --render`.
+
 ## ORLA P02.2 GYRINUS — redesenho de produto (plataforma de superfície, sem voo)
 
 ![ORLA P02.2 GYRINUS](p02_2/out/prancha_design_gyrinus.png)
@@ -99,6 +124,7 @@ cad/             modelo CAD paramétrico (CadQuery), desenho cotado, saídas STE
 hardware/        lista de materiais (CSV)
 p02/             ORLA P02.1: parâmetros, cálculos navais, simulação, CAD, BOM, docs e ADR
 p02_2/           ORLA P02.2 GYRINUS: redesenho de produto da P02.1 (build123d, hidrostática do CAD, 3MF, renders)
+p02_3/           ORLA P02.3 CARAVELA: forma curva (caravela-portuguesa + caravela), branco e laranja
 p03/             ORLA P03: voo e amaragem — dimensionamento, modelo de conceito, docs e ADR
 ```
 

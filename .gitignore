@@ -10,3 +10,8 @@ p02_2/out/impressao/
 p02_2/out/GYRINUS_explodida.glb
 p02_2/render/node_modules
 p02_2/render/*.glb
+p02_3/pitch/modelo_caravela.json
+p02_3/out/impressao/
+p02_3/out/CARAVELA_explodida.glb
+p02_3/render/node_modules
+p02_3/render/*.glb

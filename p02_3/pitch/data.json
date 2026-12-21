@@ -1,0 +1,1165 @@
+{
+ "fonte": "gerado por p02_3/pitch/export_pitch_data.py a partir de resultados/caravela_*.md, caravela_params, render/cmf.json, cad/caravela.py (EXPLODE), documento de design e BOM do P02.1",
+ "ponto": {
+  "z_wl_mm": 234.0,
+  "massa_kg": 6.64,
+  "cg_mm": -99.0,
+  "cb_mm": 63.0,
+  "gm_mm": 169.0,
+  "lastro_kg": 3.11,
+  "caixa_mm": "340 × 408 × 1116"
+ },
+ "massas": [
+  {
+   "peca": "casco_inferior",
+   "kg": 0.702,
+   "z_mm": 46.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "casco_superior",
+   "kg": 0.403,
+   "z_mm": 237.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "carapaca",
+   "kg": 0.329,
+   "z_mm": 312.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "crista",
+   "kg": 0.025,
+   "z_mm": 341.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "laminados_solares",
+   "kg": 0.07,
+   "z_mm": 325.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "olho_LED",
+   "kg": 0.01,
+   "z_mm": 309.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "esterno",
+   "kg": 0.121,
+   "z_mm": -5.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "asa_BB",
+   "kg": 0.023,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "asa_EB",
+   "kg": 0.023,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "longarina_CF_BB",
+   "kg": 0.002,
+   "z_mm": 25.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "longarina_CF_EB",
+   "kg": 0.002,
+   "z_mm": 25.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "conduta_BB",
+   "kg": 0.027,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "conduta_EB",
+   "kg": 0.027,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "propulsor_BB",
+   "kg": 0.12,
+   "z_mm": 25.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "propulsor_EB",
+   "kg": 0.12,
+   "z_mm": 25.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "quilha_segmento_superior",
+   "kg": 0.056,
+   "z_mm": -53.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "gaiola_sensores",
+   "kg": 0.047,
+   "z_mm": -154.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "quilha_segmento_inferior",
+   "kg": 0.053,
+   "z_mm": -235.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "espinha_tubos_CF",
+   "kg": 0.019,
+   "z_mm": -144.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "mastro_CF",
+   "kg": 0.011,
+   "z_mm": 528.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "bandeira_laranja",
+   "kg": 0.01,
+   "z_mm": 701.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "bandeira_branca",
+   "kg": 0.01,
+   "z_mm": 660.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "farol_LED",
+   "kg": 0.05,
+   "z_mm": 757.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "Bateria 3S2P 18650 + BMS + suporte",
+   "kg": 0.34,
+   "z_mm": 45.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Eletrónica V0.1 + GNSS + LTE-M/LoRa + IMU + MPPT",
+   "kg": 0.2,
+   "z_mm": 120.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "2× ESC bidirecional",
+   "kg": 0.06,
+   "z_mm": 90.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Cablagem, conectores IP68, dessecante",
+   "kg": 0.15,
+   "z_mm": 80.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Fixações inox A4",
+   "kg": 0.08,
+   "z_mm": 20.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Transdutor acústico (comunicação ORLA-AP), na gaiola",
+   "kg": 0.15,
+   "z_mm": -172.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Sensores (P, T, condutividade) na gaiola",
+   "kg": 0.15,
+   "z_mm": -120.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "bolbo_lastro",
+   "kg": 0.137,
+   "z_mm": -300.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "Enchimento do bolbo: granalha de aço + epóxi",
+   "kg": 3.115,
+   "z_mm": -300.0,
+   "origem": "CAD × 4900 kg/m³ [H]"
+  }
+ ],
+ "gz": [
+  {
+   "ang": 0.0,
+   "t22": 0.0,
+   "t21": -0.0,
+   "l22": 0.0,
+   "l21": -0.1
+  },
+  {
+   "ang": 5.0,
+   "t22": 14.8,
+   "t21": 15.0,
+   "l22": 14.9,
+   "l21": 14.9
+  },
+  {
+   "ang": 10.0,
+   "t22": 29.4,
+   "t21": 29.9,
+   "l22": 29.7,
+   "l21": 29.9
+  },
+  {
+   "ang": 20.0,
+   "t22": 58.0,
+   "t21": 59.1,
+   "l22": 58.7,
+   "l21": 59.0
+  },
+  {
+   "ang": 30.0,
+   "t22": 85.1,
+   "t21": 86.6,
+   "l22": 86.2,
+   "l21": 86.6
+  },
+  {
+   "ang": 45.0,
+   "t22": 122.6,
+   "t21": 125.1,
+   "l22": 124.3,
+   "l21": 125.0
+  },
+  {
+   "ang": 60.0,
+   "t22": 155.5,
+   "t21": 158.6,
+   "l22": 155.1,
+   "l21": 155.7
+  },
+  {
+   "ang": 90.0,
+   "t22": 206.6,
+   "t21": 208.9,
+   "l22": 220.0,
+   "l21": 217.1
+  },
+  {
+   "ang": 120.0,
+   "t22": 247.4,
+   "t21": 227.5,
+   "l22": 248.8,
+   "l21": 228.6
+  },
+  {
+   "ang": 150.0,
+   "t22": 143.9,
+   "t21": 131.1,
+   "l22": 146.2,
+   "l21": 132.9
+  },
+  {
+   "ang": 170.0,
+   "t22": 50.3,
+   "t21": 44.4,
+   "l22": 51.0,
+   "l21": 46.1
+  },
+  {
+   "ang": 175.0,
+   "t22": 25.4,
+   "t21": 22.3,
+   "l22": 25.7,
+   "l21": 23.0
+  }
+ ],
+ "comparacao": [
+  {
+   "grandeza": "Linha de água / imersão dos propulsores",
+   "p021": "234 mm",
+   "p022": "234 mm",
+   "dif": "igual (critério de projeto)"
+  },
+  {
+   "grandeza": "Deslocamento",
+   "p021": "6.02 kg",
+   "p022": "6.64 kg",
+   "dif": "+10 %"
+  },
+  {
+   "grandeza": "Lastro",
+   "p021": "2.63 kg (varão de aço comprado)",
+   "p022": "3.11 kg (granalha no bolbo impresso)",
+   "dif": ""
+  },
+  {
+   "grandeza": "GM",
+   "p021": "172 mm",
+   "p022": "169 mm",
+   "dif": "-2 %"
+  },
+  {
+   "grandeza": "GZ máximo",
+   "p021": "227 mm a 120°",
+   "p022": "247 mm a 120°",
+   "dif": ""
+  },
+  {
+   "grandeza": "Área ao vento de través (acima da LA)",
+   "p021": "144 cm²",
+   "p022": "197 cm²",
+   "dif": "+37 % [C, aprox.]"
+  },
+  {
+   "grandeza": "+ crista, mastro, farol e bandeira alinhada com o vento",
+   "p021": "—",
+   "p022": "242 cm²",
+   "dif": "+68 % [C, aprox.]"
+  },
+  {
+   "grandeza": "+ bandeira de través (pior caso, presa)",
+   "p021": "—",
+   "p022": "312 cm²",
+   "dif": "+117 % [C, aprox.]"
+  },
+  {
+   "grandeza": "Peças impressas (ASA)",
+   "p021": "16 peças, ≈ 2,19 kg (BOM P02.1)",
+   "p022": "16 peças, 1.99 kg",
+   "dif": ""
+  },
+  {
+   "grandeza": "Vedações (O-rings) do corpo",
+   "p021": "4 (2 tampas)",
+   "p022": "2 (só a carapaça)",
+   "dif": "o fundo passa a ser integral"
+  },
+  {
+   "grandeza": "Comprimento do lastro (com pontas)",
+   "p021": "≈ 251 mm (varão 171 + cones 34/46)",
+   "p022": "272 mm",
+   "dif": "granalha é menos densa que o aço maciço"
+  }
+ ],
+ "parede": [
+  {
+   "caso": "operação (base a 234 mm)",
+   "kPa": 2.4,
+   "MPa": 0.08,
+   "SF": 101.0
+  },
+  {
+   "caso": "projeto (coluna de 1 m)",
+   "kPa": 10.1,
+   "MPa": 0.34,
+   "SF": 24.0
+  }
+ ],
+ "pecas": [
+  {
+   "peca": "casco_inferior",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 656.1,
+   "caixa": "186×208×165",
+   "kg": 0.702
+  },
+  {
+   "peca": "casco_superior",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 376.6,
+   "caixa": "194×173×150",
+   "kg": 0.403
+  },
+  {
+   "peca": "carapaca",
+   "fabrico": "impresso",
+   "vol_cm3": 512.2,
+   "caixa": "196×176×44",
+   "kg": 0.329
+  },
+  {
+   "peca": "crista",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 23.1,
+   "caixa": "147×18×50",
+   "kg": 0.025
+  },
+  {
+   "peca": "esterno",
+   "fabrico": "impresso",
+   "vol_cm3": 188.9,
+   "caixa": "144×184×16",
+   "kg": 0.121
+  },
+  {
+   "peca": "asa_BB",
+   "fabrico": "impresso",
+   "vol_cm3": 36.3,
+   "caixa": "93×66×14",
+   "kg": 0.023
+  },
+  {
+   "peca": "asa_EB",
+   "fabrico": "impresso",
+   "vol_cm3": 36.3,
+   "caixa": "93×66×14",
+   "kg": 0.023
+  },
+  {
+   "peca": "conduta_BB",
+   "fabrico": "impresso",
+   "vol_cm3": 42.8,
+   "caixa": "58×58×60",
+   "kg": 0.027
+  },
+  {
+   "peca": "conduta_EB",
+   "fabrico": "impresso",
+   "vol_cm3": 42.8,
+   "caixa": "58×58×60",
+   "kg": 0.027
+  },
+  {
+   "peca": "quilha_segmento_superior",
+   "fabrico": "impresso",
+   "vol_cm3": 86.9,
+   "caixa": "116×74×16",
+   "kg": 0.056
+  },
+  {
+   "peca": "gaiola_sensores",
+   "fabrico": "impresso",
+   "vol_cm3": 72.7,
+   "caixa": "118×70×110",
+   "kg": 0.047
+  },
+  {
+   "peca": "quilha_segmento_inferior",
+   "fabrico": "impresso",
+   "vol_cm3": 82.2,
+   "caixa": "116×70×16",
+   "kg": 0.053
+  },
+  {
+   "peca": "bolbo_vante",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 61.6,
+   "caixa": "64×64×128",
+   "kg": 0.066
+  },
+  {
+   "peca": "bolbo_re",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 66.3,
+   "caixa": "64×64×143",
+   "kg": 0.071
+  },
+  {
+   "peca": "bandeira_laranja",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 9.2,
+   "caixa": "152×80×11",
+   "kg": 0.01
+  },
+  {
+   "peca": "bandeira_branca",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 9.2,
+   "caixa": "152×50×11",
+   "kg": 0.01
+  }
+ ],
+ "cmf": {
+  "branco": {
+   "rgb": [
+    0.94,
+    0.94,
+    0.92
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "desc": "ASA branco (casco superior, tampa, asas, metade da bandeira)"
+  },
+  "sinal": {
+   "rgb": [
+    1.0,
+    0.36,
+    0.0
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "desc": "ASA laranja de sinal (crista, casco inferior, condutas, metade da bandeira)"
+  },
+  "grafite": {
+   "rgb": [
+    0.17,
+    0.18,
+    0.19
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "desc": "ASA cinzento-escuro (esterno, quilha, gaiola, bolbo)"
+  },
+  "preto": {
+   "rgb": [
+    0.055,
+    0.058,
+    0.062
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "desc": "ASA preto mate (libré Sinal)"
+  },
+  "amarelo": {
+   "rgb": [
+    1.0,
+    0.76,
+    0.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "desc": "ASA amarelo de sinalização (libré Sinal)"
+  },
+  "solar": {
+   "rgb": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "rough": 0.18,
+   "metal": 0.2,
+   "desc": "laminado solar (comprado)"
+  },
+  "carbono": {
+   "rgb": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rough": 0.35,
+   "metal": 0.1,
+   "desc": "tubo de carbono (comprado)"
+  },
+  "motor": {
+   "rgb": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "rough": 0.45,
+   "metal": 0.6,
+   "desc": "propulsor comprado"
+  },
+  "helice": {
+   "rgb": [
+    0.09,
+    0.09,
+    0.1
+   ],
+   "rough": 0.4,
+   "metal": 0.1,
+   "desc": "hélice comprada"
+  },
+  "sensor": {
+   "rgb": [
+    0.45,
+    0.48,
+    0.52
+   ],
+   "rough": 0.4,
+   "metal": 0.5,
+   "desc": "envelope de sensor (comprado)"
+  },
+  "farol": {
+   "rgb": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "rough": 0.35,
+   "metal": 0.1,
+   "desc": "corpo do farol LED (comprado)"
+  }
+ },
+ "libre": "caravela",
+ "libres": {
+  "caravela": {},
+  "sinal": {
+   "casco_superior": "amarelo",
+   "carapaca": "amarelo",
+   "crista": "preto",
+   "casco_inferior": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto",
+   "conduta_BB": "preto",
+   "conduta_EB": "preto",
+   "esterno": "preto",
+   "quilha_segmento_superior": "preto",
+   "quilha_segmento_inferior": "preto",
+   "gaiola_sensores": "preto",
+   "bolbo_vante": "preto",
+   "bolbo_re": "preto"
+  },
+  "grafite": {
+   "casco_superior": "grafite",
+   "carapaca": "grafite",
+   "casco_inferior": "grafite",
+   "asa_BB": "preto",
+   "asa_EB": "preto",
+   "conduta_BB": "preto",
+   "conduta_EB": "preto",
+   "esterno": "preto",
+   "quilha_segmento_superior": "preto",
+   "quilha_segmento_inferior": "preto",
+   "gaiola_sensores": "preto",
+   "bolbo_vante": "preto",
+   "bolbo_re": "preto"
+  }
+ },
+ "material_peca": {
+  "casco_inferior": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "casco_superior": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "carapaca": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "laminados_solares": {
+   "cmf": "solar",
+   "base": "solar",
+   "rough": 0.18,
+   "metal": 0.2,
+   "edges": false,
+   "clearcoat": 1.0
+  },
+  "olho_LED": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  },
+  "esterno": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "asa_BB": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "asa_EB": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "longarina_CF_BB": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "longarina_CF_EB": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "conduta_BB": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "conduta_EB": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "propulsor_BB": {
+   "cmf": "motor",
+   "base": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "propulsor_EB": {
+   "cmf": "motor",
+   "base": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "helice_BB": {
+   "cmf": "helice",
+   "base": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "helice_EB": {
+   "cmf": "helice",
+   "base": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "quilha_segmento_superior": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "gaiola_sensores": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "quilha_segmento_inferior": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "espinha_tubos_CF": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "transdutor_envelope": {
+   "cmf": "sensor",
+   "base": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "sensores_envelope": {
+   "cmf": "sensor",
+   "base": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "bolbo_vante": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "bolbo_re": {
+   "cmf": "grafite",
+   "base": "grafite",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "mastro_CF": {
+   "cmf": "carbono",
+   "base": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "bandeira_laranja": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "bandeira_branca": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "farol_LED": {
+   "cmf": "farol",
+   "base": "farol",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "farol_lente": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  }
+ },
+ "mastro_mm": {
+  "acima_agua": 550,
+  "bandeira": [
+   140.0,
+   100.0
+  ]
+ },
+ "biomimetica": [
+  {
+   "titulo": "Balão",
+   "animal": "Caravela-portuguesa: balão cheio de gás que flutua à superfície",
+   "produto": "Casco em ovo que estreita para baixo e enche à linha de água, com tampa almofadada: um volume estanque liso",
+   "pecas": [
+    "casco_inferior",
+    "casco_superior",
+    "carapaca"
+   ]
+  },
+  {
+   "titulo": "Crista",
+   "animal": "A crista do balão, que apanha o vento como uma vela",
+   "produto": "Crista laranja ao longo da tampa, que sobe da proa até ao mastro e separa os 2 laminados solares",
+   "pecas": [
+    "crista",
+    "laminados_solares"
+   ]
+  },
+  {
+   "titulo": "Tentáculos",
+   "animal": "Tentáculos e pólipos pendurados por baixo, onde a vida acontece",
+   "produto": "Quilha, gaiola de sensores em favo e bolbo: tudo o que mede e equilibra fica submerso",
+   "pecas": [
+    "quilha_segmento_superior",
+    "gaiola_sensores",
+    "quilha_segmento_inferior",
+    "bolbo_vante",
+    "bolbo_re"
+   ]
+  },
+  {
+   "titulo": "Vela latina",
+   "animal": "Caravela (navio): vela latina triangular numa verga inclinada",
+   "produto": "Bandeira em vela latina, laranja e branca, que roda livre no mastro e se alinha com o vento",
+   "pecas": [
+    "bandeira_laranja",
+    "bandeira_branca",
+    "mastro_CF"
+   ]
+  },
+  {
+   "titulo": "Proa de caravela",
+   "animal": "Caravela (navio): casco redondo e proa marcada, feito para sair e voltar",
+   "produto": "Proa em meia-elipse (100 mm) e popa em meio círculo (80 mm): a direção lê-se de cima",
+   "pecas": [
+    "casco_superior",
+    "carapaca",
+    "olho_LED"
+   ]
+  }
+ ],
+ "explodida_mm": {
+  "carapaca": [
+   0,
+   0,
+   170
+  ],
+  "crista": [
+   0,
+   0,
+   220
+  ],
+  "laminados_solares": [
+   0,
+   0,
+   200
+  ],
+  "olho_LED": [
+   60,
+   0,
+   170
+  ],
+  "casco_superior": [
+   0,
+   0,
+   70
+  ],
+  "asa_BB": [
+   0,
+   120,
+   0
+  ],
+  "asa_EB": [
+   0,
+   -120,
+   0
+  ],
+  "longarina_CF_BB": [
+   0,
+   120,
+   0
+  ],
+  "longarina_CF_EB": [
+   0,
+   -120,
+   0
+  ],
+  "conduta_BB": [
+   0,
+   200,
+   0
+  ],
+  "conduta_EB": [
+   0,
+   -200,
+   0
+  ],
+  "propulsor_BB": [
+   0,
+   200,
+   0
+  ],
+  "propulsor_EB": [
+   0,
+   -200,
+   0
+  ],
+  "helice_BB": [
+   -60,
+   200,
+   0
+  ],
+  "helice_EB": [
+   -60,
+   -200,
+   0
+  ],
+  "esterno": [
+   0,
+   0,
+   -70
+  ],
+  "quilha_segmento_superior": [
+   0,
+   0,
+   -120
+  ],
+  "espinha_tubos_CF": [
+   0,
+   0,
+   -160
+  ],
+  "gaiola_sensores": [
+   0,
+   0,
+   -200
+  ],
+  "transdutor_envelope": [
+   0,
+   0,
+   -200
+  ],
+  "sensores_envelope": [
+   0,
+   0,
+   -200
+  ],
+  "quilha_segmento_inferior": [
+   0,
+   0,
+   -240
+  ],
+  "bolbo_vante": [
+   40,
+   0,
+   -290
+  ],
+  "bolbo_re": [
+   -40,
+   0,
+   -290
+  ],
+  "mastro_CF": [
+   0,
+   0,
+   290
+  ],
+  "bandeira_laranja": [
+   -50,
+   0,
+   340
+  ],
+  "bandeira_branca": [
+   -50,
+   0,
+   310
+  ],
+  "farol_LED": [
+   0,
+   0,
+   370
+  ],
+  "farol_lente": [
+   0,
+   0,
+   390
+  ]
+ },
+ "riscos": [
+  {
+   "id": "R-P02.3-01",
+   "risco": "ASA branco amarelece e suja-se ao sol e na água; perde o aspeto de produto",
+   "mitigacao": "Topo liso, fácil de limpar; tampa reimprimível; ensaio E-P02.3-07; libré Sinal como alternativa"
+  },
+  {
+   "id": "R-P02.3-02",
+   "risco": "Mais área ao vento (+68 % com bandeira alinhada; +117 % presa) → mais energia para manter a posição",
+   "mitigacao": "Bandeira livre e vela latina mais pequena; crista baixa; medir em E-P02-08 e E-P02.3-09; retirar a bandeira se não for exigida"
+  },
+  {
+   "id": "R-P02.3-03",
+   "risco": "Junta colada a meia altura numa parede curva: mais difícil de alinhar do que no hexágono",
+   "mitigacao": "Macho vertical de 15 mm que centra a peça; colar em gabarito; E-P02.3-02 (vácuo + 24 h)"
+  },
+  {
+   "id": "R-P02.3-04",
+   "risco": "Sapatas mais compridas (o fundo é mais estreito) → mais momento na raiz",
+   "mitigacao": "A asa continua a ser o fusível (lingueta e 2 M5 partem antes); E-P02.3-06"
+  },
+  {
+   "id": "R-P02.3-05",
+   "risco": "A crista faz sombra a um laminado com sol baixo",
+   "mitigacao": "2 strings independentes; crista baixa à proa; medir no E-P02.3-08"
+  },
+  {
+   "id": "R-P02.3-06",
+   "risco": "Densidade e vazios do enchimento do bolbo diferentes do previsto; caimento",
+   "mitigacao": "Provete pesado antes de encher (E-P02.3-05); acertar a massa e verificar o caimento na água"
+  },
+  {
+   "id": "R-P02.3-07",
+   "risco": "Cores e luz não conformes com a sinalização local",
+   "mitigacao": "Confirmar com a autoridade [D]; librés trocam só o filamento; LED trocável"
+  }
+ ],
+ "ensaios": [
+  {
+   "id": "E-P02.3-01",
+   "ensaio": "Provete de parede curva (4 mm, raio 135 mm) à compressão e após 7 dias em água",
+   "criterio": "sem rotura a 10 kPa × SF 3"
+  },
+  {
+   "id": "E-P02.3-02",
+   "ensaio": "Estanquidade do casco colado (vácuo + 24 h submerso), antes da eletrónica",
+   "criterio": "sem entrada de água"
+  },
+  {
+   "id": "E-P02.3-03",
+   "ensaio": "Pesagem, linha de água, caimento e GM por inclinação",
+   "criterio": "LA 234 ± 10 mm; caimento < 2°; GM ≥ 150 mm"
+  },
+  {
+   "id": "E-P02.3-04",
+   "ensaio": "Autorrecuperação a partir de 180° em piscina",
+   "criterio": "endireita sozinha"
+  },
+  {
+   "id": "E-P02.3-05",
+   "ensaio": "Provete de granalha + epóxi: densidade e vazios",
+   "criterio": "ρ ≥ 4 700 kg/m³ ou refazer o cálculo"
+  },
+  {
+   "id": "E-P02.3-06",
+   "ensaio": "Carga na ponta da asa até à rotura",
+   "criterio": "parte a asa/lingueta, não a sapata"
+  },
+  {
+   "id": "E-P02.3-07",
+   "ensaio": "Temperatura interior e cor ao sol: branco vs amarelo vs grafite, 1 dia de verão; amarelecimento após 3 meses",
+   "criterio": "eletrónica < limite do fabricante [D]"
+  },
+  {
+   "id": "E-P02.3-08",
+   "ensaio": "Produção solar com a crista ao sol baixo (manhã e tarde)",
+   "criterio": "perda medida e comparada com 2 strings sem crista"
+  },
+  {
+   "id": "E-P02.3-09",
+   "ensaio": "Vento de 10 m/s na bandeira e na crista; visibilidade a 100 m de dia e à noite",
+   "criterio": "bandeira alinha-se, mastro sem rotura, inclinação < 10° [H]; avistada sem binóculos"
+  }
+ ],
+ "casco_mm": {
+  "comprimento": 180.0,
+  "largura": 160.0,
+  "altura": 300.0,
+  "largura_agua": 173,
+  "largura_fundo": 128
+ },
+ "laminado_cm2": 125.0,
+ "energia": {
+  "bateria_util_Wh": 54.4,
+  "hotel_W": 0.2,
+  "nota": "P02.1 (mesma eletrónica e bateria)"
+ },
+ "propulsor": {
+  "helice_mm": 46,
+  "T_max_N": 8.0,
+  "P_max_W": 45.0,
+  "nota": "classe do P02.1 [H]; modelo por escolher"
+ },
+ "custo_EUR": {
+  "min": 397,
+  "max": 1506,
+  "nota": "BOM do P02.1 [E]; o P02.3 não recalculou a BOM"
+ }
+}
