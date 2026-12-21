@@ -12,6 +12,7 @@ $PY p02/cad/orla_p02_1.py > "$RES/p02_1_cad_pecas.md"
 $PY p02/cad/drawing_p02_1.py
 $PY p02/hardware/bom_p02_1.py > "$RES/p02_1_bom.md"
 (cd p02 && $PY p02_station_keeping.py > docs/resultados/p02_1_station_keeping.md)
+$PY p02/pitch/export_pitch_data.py   # dados e modelo 3D do pitch interativo (p02/pitch)
 if [[ "${1:-}" == "--render" ]]; then
   R=p02/cad/render
   (cd $R && [ -d node_modules/three ] || npm install --silent)

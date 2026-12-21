@@ -3,6 +3,20 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.1 — pitch interativo] — 21-12-2026
+
+### Adicionado
+- `p02/pitch/index.html`: pitch interativo (página única) com modelo 3D rodável e clicável, simulador de balanço de
+  energia (deriva, mês, diâmetro da tampa solar, consumo base), configurador de custo do protótipo, curva GZ,
+  verificações estruturais e plano de ensaios E-P02-01…09.
+- `p02/pitch/export_pitch_data.py`: gera `data.json` a partir de `p02_naval`, `p02_params`, dos resultados e do BOM
+  (nenhum número escrito à mão) e `modelo_p02_1.json` (o GLB em JSON, não versionado) para a página.
+
+### Notas
+- O simulador usa o modelo estacionário do relatório naval (§7) e reproduz a sua tabela (ex.: 5 cm/s → 13 Wh/dia;
+  só com sol em março ≈ 1,3 cm/s). Os custos continuam estimativas [E] sem cotações; o ponto médio da configuração
+  provável (acústica, célula de condutividade própria, LoRa, tampa inferior em oficina externa) é ≈ 840 €.
+
 ## [P02.1 — Twin Wing Propulsion] — 21-12-2026
 
 Evolução da plataforma de superfície ORLA P02 (solar): nova arquitetura de propulsão e estabilidade com duas asas

@@ -1,0 +1,494 @@
+{
+ "fonte": "gerado por p02/pitch/export_pitch_data.py a partir de p02_naval, p02_params, resultados e BOM",
+ "massa_kg": 5.97,
+ "lastro_kg": 2.3,
+ "energia": {
+  "v_ms": [
+   0.1,
+   0.11,
+   0.12,
+   0.13,
+   0.14,
+   0.15,
+   0.16,
+   0.17,
+   0.18,
+   0.19,
+   0.2,
+   0.21,
+   0.22,
+   0.23,
+   0.24,
+   0.25,
+   0.26,
+   0.27,
+   0.28,
+   0.29,
+   0.3,
+   0.31,
+   0.32,
+   0.33,
+   0.34,
+   0.35,
+   0.36,
+   0.37,
+   0.38,
+   0.39,
+   0.4,
+   0.41,
+   0.42,
+   0.43,
+   0.44,
+   0.45,
+   0.46,
+   0.47,
+   0.48,
+   0.49,
+   0.5,
+   0.51,
+   0.52,
+   0.53,
+   0.54,
+   0.55,
+   0.56,
+   0.57,
+   0.58,
+   0.59,
+   0.6,
+   0.61,
+   0.62,
+   0.63,
+   0.64,
+   0.65,
+   0.66,
+   0.67,
+   0.68,
+   0.69,
+   0.7,
+   0.71,
+   0.72,
+   0.73,
+   0.74,
+   0.75,
+   0.76,
+   0.77,
+   0.78,
+   0.79,
+   0.8
+  ],
+  "p_transito_W": [
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.0,
+   3.145,
+   3.492,
+   3.864,
+   4.262,
+   4.686,
+   5.137,
+   5.616,
+   6.124,
+   6.662,
+   7.23,
+   7.83,
+   8.462,
+   9.127,
+   9.826,
+   10.56,
+   11.329,
+   12.135,
+   12.978,
+   13.859,
+   14.78,
+   15.74,
+   16.74,
+   17.782,
+   18.867,
+   19.995,
+   21.166,
+   22.383,
+   23.645,
+   24.954,
+   26.311,
+   27.715,
+   29.169,
+   30.672,
+   32.226,
+   33.832,
+   35.49,
+   37.202,
+   38.967,
+   40.788,
+   42.664,
+   44.598,
+   46.588,
+   48.637,
+   50.745,
+   52.913,
+   55.142,
+   57.432,
+   59.785,
+   62.202,
+   64.682,
+   67.228,
+   69.839,
+   72.518
+  ],
+  "hotel_W": 0.2,
+  "bateria_util_Wh": 54.4,
+  "solar_eff_area": 0.10400000000000001,
+  "solar_derate": 0.75,
+  "ghi_kWh_m2_dia": {
+   "dezembro": 2.0,
+   "março": 4.3,
+   "junho": 7.5,
+   "média anual": 4.7
+  },
+  "tampa_D_mm": 176
+ },
+ "gz": [
+  {
+   "ang": 0.0,
+   "gz_t_mm": -0.0,
+   "gz_l_mm": 0.0
+  },
+  {
+   "ang": 5.0,
+   "gz_t_mm": 13.4,
+   "gz_l_mm": 13.5
+  },
+  {
+   "ang": 10.0,
+   "gz_t_mm": 26.8,
+   "gz_l_mm": 26.8
+  },
+  {
+   "ang": 20.0,
+   "gz_t_mm": 52.9,
+   "gz_l_mm": 52.9
+  },
+  {
+   "ang": 30.0,
+   "gz_t_mm": 77.5,
+   "gz_l_mm": 77.6
+  },
+  {
+   "ang": 45.0,
+   "gz_t_mm": 112.2,
+   "gz_l_mm": 112.2
+  },
+  {
+   "ang": 60.0,
+   "gz_t_mm": 143.0,
+   "gz_l_mm": 140.0
+  },
+  {
+   "ang": 90.0,
+   "gz_t_mm": 191.0,
+   "gz_l_mm": 197.8
+  },
+  {
+   "ang": 120.0,
+   "gz_t_mm": 209.8,
+   "gz_l_mm": 211.0
+  },
+  {
+   "ang": 150.0,
+   "gz_t_mm": 121.1,
+   "gz_l_mm": 122.9
+  },
+  {
+   "ang": 170.0,
+   "gz_t_mm": 41.0,
+   "gz_l_mm": 42.5
+  },
+  {
+   "ang": 175.0,
+   "gz_t_mm": 20.7,
+   "gz_l_mm": 21.1
+  }
+ ],
+ "simulacao_24h": [
+  {
+   "cenario": "Albufeira, vento fraco (corrente 1 cm/s, vento 3 m/s)",
+   "motores": 0.17,
+   "propulsao_Wh": 15.0,
+   "total_Wh": 19.8,
+   "afast_m": 37.0,
+   "janelas": "96/96"
+  },
+  {
+   "cenario": "Lagoa costeira (corrente 3 cm/s ± 3, vento 5 m/s)",
+   "motores": 0.28,
+   "propulsao_Wh": 25.4,
+   "total_Wh": 30.2,
+   "afast_m": 40.0,
+   "janelas": "95/96"
+  },
+  {
+   "cenario": "Albufeira ventosa (vento 8 m/s)",
+   "motores": 0.36,
+   "propulsao_Wh": 32.1,
+   "total_Wh": 36.9,
+   "afast_m": 40.0,
+   "janelas": "86/96"
+  },
+  {
+   "cenario": "Rio lento (corrente 10 cm/s)",
+   "motores": 0.2,
+   "propulsao_Wh": 17.8,
+   "total_Wh": 22.6,
+   "afast_m": 39.0,
+   "janelas": "96/96"
+  },
+  {
+   "cenario": "Lagoa com maré (±5 cm/s alternada, vento 3 m/s variável), geocerca 25 m",
+   "motores": 0.16,
+   "propulsao_Wh": 14.3,
+   "total_Wh": 19.1,
+   "afast_m": 40.0,
+   "janelas": "96/96"
+  },
+  {
+   "cenario": "Idem, geocerca alargada r_out 150 m",
+   "motores": 0.15,
+   "propulsao_Wh": 13.3,
+   "total_Wh": 18.1,
+   "afast_m": 165.0,
+   "janelas": "96/96"
+  }
+ ],
+ "bom": [
+  {
+   "id": "S01",
+   "grupo": "Estrutura",
+   "item": "Tubo do corpo",
+   "qtd": 1,
+   "min": 5.0,
+   "max": 15.0,
+   "notas": "confirmar ovalização e parede reais"
+  },
+  {
+   "id": "S02",
+   "grupo": "Estrutura",
+   "item": "Tampa inferior",
+   "qtd": 1,
+   "min": 15.0,
+   "max": 90.0,
+   "notas": "15 € material em oficina própria, 40–90 € em oficina externa"
+  },
+  {
+   "id": "S03",
+   "grupo": "Estrutura",
+   "item": "O-rings",
+   "qtd": 4,
+   "min": 2.0,
+   "max": 6.0,
+   "notas": ""
+  },
+  {
+   "id": "S04",
+   "grupo": "Estrutura",
+   "item": "Tubo de carbono",
+   "qtd": 1,
+   "min": 6.0,
+   "max": 15.0,
+   "notas": ""
+  },
+  {
+   "id": "S05",
+   "grupo": "Estrutura",
+   "item": "Lastro",
+   "qtd": 1,
+   "min": 5.0,
+   "max": 15.0,
+   "notas": "pintura incluída em S08"
+  },
+  {
+   "id": "S06",
+   "grupo": "Estrutura",
+   "item": "Fixações A4",
+   "qtd": 1,
+   "min": 8.0,
+   "max": 20.0,
+   "notas": "kit"
+  },
+  {
+   "id": "S07",
+   "grupo": "Estrutura",
+   "item": "Conectores IP68",
+   "qtd": 4,
+   "min": 20.0,
+   "max": 60.0,
+   "notas": "profundidade nominal ≥ 10 m"
+  },
+  {
+   "id": "S08",
+   "grupo": "Estrutura",
+   "item": "Consumíveis",
+   "qtd": 1,
+   "min": 8.0,
+   "max": 20.0,
+   "notas": ""
+  },
+  {
+   "id": "P01",
+   "grupo": "Propulsão",
+   "item": "Motor BLDC estanque",
+   "qtd": 2,
+   "min": 40.0,
+   "max": 140.0,
+   "notas": "selecionar por ensaio em banco E-P02-02"
+  },
+  {
+   "id": "P02",
+   "grupo": "Propulsão",
+   "item": "Hélice",
+   "qtd": 2,
+   "min": 4.0,
+   "max": 20.0,
+   "notas": "impressa para ensaio, comprada para operação"
+  },
+  {
+   "id": "P03",
+   "grupo": "Propulsão",
+   "item": "ESC bidirecional",
+   "qtd": 2,
+   "min": 30.0,
+   "max": 80.0,
+   "notas": "firmware aberto tipo AM32 [D: confirmar]"
+  },
+  {
+   "id": "E01",
+   "grupo": "Eletrónica",
+   "item": "Placa principal ORLA",
+   "qtd": 1,
+   "min": 30.0,
+   "max": 80.0,
+   "notas": "lote pequeno de PCBA, docs/08"
+  },
+  {
+   "id": "E02",
+   "grupo": "Eletrónica",
+   "item": "GNSS",
+   "qtd": 1,
+   "min": 10.0,
+   "max": 30.0,
+   "notas": ""
+  },
+  {
+   "id": "E03",
+   "grupo": "Eletrónica",
+   "item": "IMU + magnetómetro",
+   "qtd": 1,
+   "min": 5.0,
+   "max": 20.0,
+   "notas": ""
+  },
+  {
+   "id": "E04",
+   "grupo": "Eletrónica",
+   "item": "Comunicações",
+   "qtd": 1,
+   "min": 10.0,
+   "max": 60.0,
+   "notas": "ADR-P02-05"
+  },
+  {
+   "id": "E05",
+   "grupo": "Eletrónica",
+   "item": "Carregador solar MPPT",
+   "qtd": 1,
+   "min": 10.0,
+   "max": 30.0,
+   "notas": ""
+  },
+  {
+   "id": "E06",
+   "grupo": "Eletrónica",
+   "item": "Bateria 3S2P",
+   "qtd": 1,
+   "min": 30.0,
+   "max": 65.0,
+   "notas": "transporte de Li-ion com regras próprias"
+  },
+  {
+   "id": "E07",
+   "grupo": "Eletrónica",
+   "item": "Interruptores de carga",
+   "qtd": 1,
+   "min": 5.0,
+   "max": 15.0,
+   "notas": ""
+  },
+  {
+   "id": "E08",
+   "grupo": "Eletrónica",
+   "item": "Painel solar",
+   "qtd": 1,
+   "min": 15.0,
+   "max": 40.0,
+   "notas": "ou painel circular feito por medida"
+  },
+  {
+   "id": "A01",
+   "grupo": "Acústica",
+   "item": "Transdutor",
+   "qtd": 1,
+   "min": 50.0,
+   "max": 300.0,
+   "notas": "maior incerteza do orçamento"
+  },
+  {
+   "id": "N01",
+   "grupo": "Sensores",
+   "item": "Temperatura",
+   "qtd": 1,
+   "min": 5.0,
+   "max": 15.0,
+   "notas": ""
+  },
+  {
+   "id": "N02",
+   "grupo": "Sensores",
+   "item": "Pressão",
+   "qtd": 1,
+   "min": 20.0,
+   "max": 60.0,
+   "notas": ""
+  },
+  {
+   "id": "N03",
+   "grupo": "Sensores",
+   "item": "Condutividade",
+   "qtd": 1,
+   "min": 20.0,
+   "max": 300.0,
+   "notas": ""
+  },
+  {
+   "id": "IMP",
+   "grupo": "Impressos",
+   "item": "Peças impressas em ASA (13)",
+   "qtd": 1,
+   "min": 33.0,
+   "max": 56.0,
+   "notas": "massa a partir do CAD"
+  }
+ ]
+}

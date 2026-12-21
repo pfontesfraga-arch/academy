@@ -22,7 +22,7 @@ jobs:
           python tools/acoustic_link.py --md > /dev/null
           python sim/mac_sim.py --md > /dev/null
       - name: Lint Python
-        run: python -m pyflakes gateway sim tools p02/p02_naval.py p02/p02_params.py p02/p02_station_keeping.py p02/hardware
+        run: python -m pyflakes gateway sim tools p02/p02_naval.py p02/p02_params.py p02/p02_station_keeping.py p02/hardware p02/pitch
       - name: P02.1 — cálculos navais e simulação de manutenção de posição (controlador C via ctypes)
         run: |
           python p02/p02_naval.py --md --estudo > /dev/null

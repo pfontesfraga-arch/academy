@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORLA P02.1 pitch</title>
+<meta name="claude:search" content="Pitch interativo da ORLA P02.1, uma plataforma aquática autónoma em forma de garrafa com duas asas submersas e propulsores nas pontas. Roda-se o modelo 3D, simula-se o balanço de energia com sol, vento e corrente, configura-se o custo do protótipo e vê-se a curva de estabilidade e o plano de ensaios. Página de apresentação técnica em branco, azul-marinho e laranja, ao estilo de uma página de produto de engenharia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a1129);--ink:light-dark(#13204a,#eef2fb);--soft:light-dark(#4a5677,#aab4cf);
+ --navy:#13204a;--navy2:light-dark(#13204a,#16245a);--or:#ff6b0d;--ortext:light-dark(#c24a00,#ff8a3d);
+ --line:light-dark(#d9dfec,#26335f);--card:light-dark(#f3f6fb,#111b3d);--water:#2f7fb0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:20px}
+p{max-width:68ch;margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:var(--navy2);color:#eef2fb}
+.dark .soft{color:#b9c3dd}
+.soft{color:var(--soft)}
+small,.note{font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav b i{font-style:normal;color:var(--or)}
+nav a,nav b{flex:none}
+nav a{text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--ortext)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:28px 0 8px}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs strong{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.figs span{font-size:14px;color:var(--soft)}
+#viewer{position:relative;aspect-ratio:4/5;max-height:82vh;width:100%;border-radius:14px;overflow:hidden;
+ background:linear-gradient(#f7f9fc 0 38%,#d7e8f2 38% 100%)}
+:root[data-theme=dark] #viewer{background:linear-gradient(#18234a 0 38%,#0e2d47 38% 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #viewer{background:linear-gradient(#18234a 0 38%,#0e2d47 38% 100%)}}
+#viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#poster{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+#load{position:absolute;left:16px;bottom:64px;font-size:13px;background:var(--bg);padding:4px 10px;border-radius:20px}
+.tag{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;
+ background:#fff;color:#13204a;padding:3px 9px;border-radius:20px;box-shadow:0 1px 4px #0003}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:6px;vertical-align:1px}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button,.seg label{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);
+ background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--or);color:#13204a;border-color:var(--or)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#part{position:absolute;left:12px;top:12px;right:12px;max-width:340px;background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 2px 10px #0002}
+#part[hidden]{display:none}
+#part b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.steps img{aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff;margin-bottom:12px}
+.steps h3{margin-bottom:.3em}
+.steps p{font-size:15px;margin:0}
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.ctl label{display:block;font-weight:600;margin:18px 0 4px}
+.ctl output{float:right;font-family:"Space Grotesk",sans-serif;color:var(--or)}
+input[type=range]{width:100%;accent-color:var(--or);height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;margin:0;font-weight:600}
+.seg input:checked+label{background:var(--or);border-color:var(--or);color:#13204a}
+.seg input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.dark .seg label{background:transparent;color:#eef2fb;border-color:#3b4a7d}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:24px}
+.big strong{display:block;font:700 clamp(28px,3.4vw,40px)/1.05 "Space Grotesk",sans-serif}
+.big span{font-size:14px}
+.bal{margin:8px 0 26px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.row .t{height:22px;background:#ffffff14;border-radius:4px;display:flex;overflow:hidden}
+.row .t i{display:block;height:100%}
+.row em{font-style:normal;text-align:right;font-family:"Space Grotesk",sans-serif}
+.sun{background:#ffc23d}.base{background:#8ea0cf}.prop{background:var(--or)}
+.scen .row{grid-template-columns:minmax(0,15em) minmax(0,1fr) 5em}
+.scen .t{position:relative;overflow:visible}
+.scen .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffc23d}
+.cost{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.cost .row .t{background:var(--card);position:relative}
+.cost .row .t i{position:absolute;top:0;bottom:0;background:var(--navy);border-radius:3px}
+:root[data-theme=dark] .cost .row .t i{background:#6f86c9}
+.cost .row .t b{position:absolute;top:0;bottom:0;background:var(--or)}
+.tot strong{font:700 clamp(32px,4vw,48px)/1 "Space Grotesk",sans-serif}
+.proof{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);margin-top:20px;align-items:start}
+#gz{width:100%;height:320px;display:block}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.checks li b{font-family:"Space Grotesk",sans-serif;color:var(--ortext);text-align:right}
+.checks li small{grid-column:1/-1;color:var(--soft)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.plan ol{list-style:none;padding:0;margin:0}
+.plan li{border-left:3px solid var(--or);padding:4px 0 4px 12px;margin:0 0 12px;font-size:15px}
+.plan li span{display:block;color:#b9c3dd;font-size:13px}
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;border-top:1px solid #3b4a7d;padding-top:24px}
+.ask strong{display:block;font:700 28px/1.1 "Space Grotesk",sans-serif;color:var(--or)}
+footer{font-size:14px}
+@media(max-width:900px){.hero,.sim,.cost,.proof{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.ask{grid-template-columns:minmax(0,1fr)}#viewer{aspect-ratio:1}}
+@media(max-width:520px){#viewer{aspect-ratio:3/4}.vbar{gap:6px}.vbar button{padding:0 11px;font-size:13px}.figs,.big{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6em minmax(0,1fr) 5.5em}.scen .row{grid-template-columns:minmax(0,1fr) 4.5em}.scen .row .t{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>ORLA <i>P02.1</i></b><a href="#modelo">Modelo</a><a href="#como">Como funciona</a><a href="#simulador">Energia</a><a href="#custo">Custo</a><a href="#prova">Engenharia</a><a href="#roteiro">Próximos passos</a></div></nav>
+
+<section class="band" id="modelo"><div class="in hero">
+ <div>
+  <h1>ORLA P02.1: uma garrafa autónoma que mede a água e volta sozinha ao seu ponto</h1>
+  <p class="lead">Plataforma aberta e imprimível em 3D para albufeiras, lagoas e rios. Duas asas submersas com um propulsor em cada ponta dão rumo sem leme; a quilha leva os sensores e o lastro que a endireita de qualquer posição.</p>
+  <div class="figs">
+   <div><strong>5,97 kg</strong><span>corpo Ø160 × 300 mm</span></div>
+   <div><strong>0,79 m/s</strong><span>velocidade máxima (2 × 45 W)</span></div>
+   <div><strong>175°</strong><span>autorrecupera, GM 154 mm</span></div>
+   <div><strong>2,5 Wp</strong><span>tampa solar, 52 células</span></div>
+   <div><strong>2,31 N·m</strong><span>binário de rotação no lugar</span></div>
+   <div><strong>386–1 552 €</strong><span>protótipo, estimativa sem cotações</span></div>
+  </div>
+  <p class="note soft">Valores calculados no projeto (p02_naval, CAD, BOM). Nenhum foi ainda medido em água.</p>
+ </div>
+ <div id="viewer" aria-label="Modelo 3D da ORLA P02.1, arraste para rodar">
+  <img id="poster" src="assets/render_p02_1_linha_agua.png" alt="ORLA P02.1 na linha de água: corpo branco, tampa laranja, asas e quilha azul-marinho">
+  <div id="tags"></div>
+  <div id="part" hidden></div>
+  <span id="load">A carregar o modelo 3D…</span>
+  <div class="vbar">
+   <button id="bWater" aria-pressed="true">Água</button>
+   <button id="bTags" aria-pressed="true">Etiquetas</button>
+   <button id="bSpin" aria-pressed="false">Rodar</button>
+   <button id="bSide">Lado</button><button id="bFront">Frente</button><button id="bTop">Cima</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="como" style="padding-top:0"><div class="in">
+ <h2>Quatro ideias fazem o conjunto funcionar</h2>
+ <div class="steps">
+  <div><img src="assets/render_p02_1_re.png" alt="Vista de ré com as duas hélices laranja nas pontas das asas"><h3>Rumo por impulso diferencial</h3><p>Dois microthrusters reversíveis com conduta, a 175 mm do eixo. Um a vante e outro a ré rodam a garrafa no lugar; não há leme nem veio a atravessar o casco.</p></div>
+  <div><img src="assets/render_p02_1_linha_agua.png" alt="Linha de água a 66 mm do topo do corpo"><h3>Hélices fundas, corpo à tona</h3><p>Linha de água a 234 mm: as hélices ficam 209 mm abaixo da superfície e não aspiram ar com ondas curtas. O lastro de aço de 2,30 kg fixa esse calado.</p></div>
+  <div><img src="explodida_recorte.png" alt="Vista explodida: tampa, corpo, braçadeiras, asas, condutas, quilha em segmentos e lastro"><h3>Peças pequenas e trocáveis</h3><p>13 peças impressas em ASA (1 145 g), longarinas de carbono, tubo PVC comercial. Asa, conduta e hélice trocam-se com 2 parafusos cada.</p></div>
+  <div><img src="assets/render_p02_1_tampa_solar.png" alt="Tampa solar laranja com células no topo"><h3>Medir em silêncio</h3><p>Deriva e corrige: sai da geocerca, regressa à velocidade económica e desliga os motores. As medições e o modem acústico correm com os ESC sem corrente.</p></div>
+ </div>
+</div></section>
+
+<section class="band dark" id="simulador"><div class="in">
+ <h2>Quanto custa ficar no sítio, em energia</h2>
+ <p class="soft">Mude a deriva, o mês, o tamanho da tampa solar e o consumo base. O cálculo é o mesmo do relatório naval: regressar à velocidade que gasta menos por metro e desligar.</p>
+ <div class="sim">
+  <div class="ctl">
+   <label for="drift">Deriva média (vento + corrente) <output id="oDrift"></output></label>
+   <input type="range" id="drift" min="0" max="30" step="0.5" value="5">
+   <label>Mês (irradiação média, Portugal centro)</label>
+   <div class="seg" id="month">
+    <input type="radio" name="m" id="m-dezembro" value="dezembro"><label for="m-dezembro">Dezembro</label>
+    <input type="radio" name="m" id="m-março" value="março" checked><label for="m-março">Março</label>
+    <input type="radio" name="m" id="m-junho" value="junho"><label for="m-junho">Junho</label>
+    <input type="radio" name="m" id="m-anual" value="média anual"><label for="m-anual">Média anual</label>
+   </div>
+   <label for="cap">Diâmetro da tampa solar <output id="oCap"></output></label>
+   <input type="range" id="cap" min="176" max="360" step="4" value="176">
+   <label for="hotel">Consumo base sem motores <output id="oHotel"></output></label>
+   <input type="range" id="hotel" min="0.10" max="0.30" step="0.01" value="0.20">
+   <p class="note soft" style="margin-top:18px">Pressupostos [H]: células 20 %, 52 % do disco coberto, perdas 25 %, bateria 3S2P com 54 Wh utilizáveis. A tampa de 176 mm é a do protótipo.</p>
+  </div>
+  <div>
+   <div class="big">
+    <div><strong id="kBal"></strong><span class="soft">saldo por dia</span></div>
+    <div><strong id="kOn"></strong><span class="soft">tempo com motores</span></div>
+    <div><strong id="kDays"></strong><span class="soft" id="kDaysL">autonomia</span></div>
+   </div>
+   <div class="bal">
+    <div class="row"><span>Entra</span><div class="t"><i class="sun" id="bSun"></i></div><em id="vSun"></em></div>
+    <div class="row"><span>Sai</span><div class="t"><i class="base" id="bBase"></i><i class="prop" id="bProp"></i></div><em id="vOut"></em></div>
+    <p class="note soft" id="balNote"></p>
+   </div>
+   <h3>Simulação de 24 h com o controlador real em C</h3>
+   <div class="scen" id="scen"></div>
+   <p class="note soft">Barra: energia total por dia em cada cenário simulado (geocerca 10/25/40 m, janelas silenciosas de 3 min a cada 15). Linha amarela: sol disponível com o mês e a tampa escolhidos.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="custo"><div class="in">
+ <h2>O protótipo custa entre umas centenas e pouco mais de mil euros</h2>
+ <p class="soft">Estimativas de ordem de grandeza [E] sem nenhuma cotação, sem IVA, portes, mão de obra nem ensaios. Escolha as opções que mais pesam.</p>
+ <div class="cost">
+  <div class="ctl">
+   <label>Comunicação acústica (transdutor)</label>
+   <div class="seg"><input type="radio" name="ac" id="ac1" value="1" checked><label for="ac1">Incluir</label><input type="radio" name="ac" id="ac0" value="0"><label for="ac0">Sem acústica</label></div>
+   <label>Sensor de condutividade</label>
+   <div class="seg"><input type="radio" name="cd" id="cd0" value="0" checked><label for="cd0">Célula própria</label><input type="radio" name="cd" id="cd1" value="1"><label for="cd1">Sonda comercial</label></div>
+   <label>Rádio à superfície</label>
+   <div class="seg"><input type="radio" name="rf" id="rf0" value="0" checked><label for="rf0">LoRa</label><input type="radio" name="rf" id="rf1" value="1"><label for="rf1">LTE-M</label></div>
+   <label>Tampa inferior em POM</label>
+   <div class="seg"><input type="radio" name="sh" id="sh0" value="0"><label for="sh0">Oficina própria</label><input type="radio" name="sh" id="sh1" value="1" checked><label for="sh1">Oficina externa</label></div>
+  </div>
+  <div>
+   <div class="tot"><strong id="cTot"></strong> <span class="soft" id="cMid"></span></div>
+   <div id="cRows" style="margin-top:18px"></div>
+   <p class="note soft">Faixa azul: mínimo a máximo de cada grupo. Ponto laranja: ponto médio. A maior incerteza está no transdutor acústico (50–300 €) e na sonda de condutividade.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="prova" style="padding-top:0"><div class="in">
+ <h2>Endireita-se de qualquer ângulo e as peças aguentam com folga</h2>
+ <div class="proof">
+  <div>
+   <svg id="gz" role="img" aria-label="Curva de estabilidade GZ: positiva de 0 a 175 graus, máximo de cerca de 210 mm a 120 graus"></svg>
+   <p class="note soft">Braço de endireitamento GZ, calculado por amostragem volumétrica da geometria do CAD. Positivo até 175°: virada ao contrário, a garrafa volta à posição direita (a confirmar no ensaio E-P02-09).</p>
+  </div>
+  <ul class="checks">
+   <li>Ligação amovível asa ↔ braçadeira<b>SF &gt; 2,9</b><small>longarina de carbono leva 94 % da carga, 209 MPa no caso extremo</small></li>
+   <li>Quilha impressa nas zonas contínuas<b>≤ 3,8 MPa</b><small>limite de projeto 8 MPa para ASA na água; espinha de 2 tubos CF</small></li>
+   <li>Jato dos propulsores vs. sensores<b>fora do cone</b><small>244 mm do eixo à gaiola, semiabertura do jato ≈ 12°</small></li>
+   <li>Resistência a 0,5 m/s<b>6,4 N</b><small>velocidade económica 0,27 m/s, 3,09 Wh/km</small></li>
+   <li>Controlador de navegação em C<b>16/16</b><small>testes automáticos; protocolo acústico ORLA-AP: 40/40</small></li>
+   <li>Período de balanço e arfagem<b>1,2–1,3 s</b><small>na gama das ondas curtas: risco de ressonância a medir em tanque</small></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band dark" id="roteiro"><div class="in">
+ <h2>Nove ensaios separam o modelo de um protótipo validado</h2>
+ <div class="plan">
+  <div><h3>Bancada</h3><ol>
+   <li>E-P02-01 Pesagem, linha de água, GM<span>LA 234 ± 10 mm; GM ≥ 120 mm</span></li>
+   <li>E-P02-02 Banco do propulsor<span>impulso por potência, rotação mínima, ruído</span></li>
+   <li>E-P02-03 Estanquidade<span>vácuo + 24 h em água sem entrada</span></li>
+   <li>E-P02-07 Carga destrutiva asa e quilha<span>rotura ≥ 1,5× o caso extremo</span></li></ol></div>
+  <div><h3>Piscina</h3><ol>
+   <li>E-P02-04 Rumo e rotação no lugar<span>erro de rumo &lt; 10°, sem oscilação</span></li>
+   <li>E-P02-06 Janela silenciosa<span>ruído do ESC no modem e na condutividade</span></li>
+   <li>E-P02-09 Autorrecuperação<span>largada invertida, endireita sem ajuda</span></li></ol></div>
+  <div><h3>Tanque e albufeira</h3><ol>
+   <li>E-P02-05 Tanque de ondas<span>sem ventilação das hélices a Hs 0,3 m</span></li>
+   <li>E-P02-08 Consumo real 24 h<span>decide o diâmetro da tampa solar</span></li></ol></div>
+ </div>
+ <div class="ask">
+  <div><strong>≈ 840 €</strong><span class="soft">ponto médio da configuração provável do primeiro protótipo (411–1 277 € [E]): acústica incluída, célula de condutividade própria, LoRa</span></div>
+  <div><strong>Piscina + albufeira</strong><span class="soft">acesso para os ensaios de rumo, silêncio e consumo real, que decidem a tampa solar</span></div>
+  <div><strong>Transdutor acústico</strong><span class="soft">um parceiro ou fornecedor para a peça com maior incerteza de custo e desempenho</span></div>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in soft">
+ Projeto aberto ORLA · CAD paramétrico, cálculos, firmware e lista de materiais em <a href="https://github.com/pfontesfraga-arch/academy/tree/claude/sleepy-gauss-s2x1r2/p02">github.com/pfontesfraga-arch/academy</a> · Números gerados por p02/pitch/export_pitch_data.py.
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => x.toLocaleString('pt-PT', {minimumFractionDigits: d, maximumFractionDigits: d});
+const eur = x => Math.round(x).toLocaleString('pt-PT') + ' €';
+let D = null;
+
+function hold(vd) {
+  const E = D.energia; let best = -1, k = Infinity;
+  E.v_ms.forEach((v, i) => { if (v <= 0.795 && v >= 1.5 * vd) { const c = E.p_transito_W[i] / v; if (c < k) { k = c; best = i; } } });
+  if (vd <= 0) return {vr: 0, frac: 0, P: 0};
+  if (best < 0) return null;
+  const vr = E.v_ms[best];
+  return {vr, frac: vd / vr, P: E.p_transito_W[best] * vd / vr};
+}
+function solarWh(dmm, month) {
+  const E = D.energia, a = Math.PI / 4 * (dmm / 1000) ** 2;
+  return a * E.solar_eff_area * E.ghi_kWh_m2_dia[month] * 1000 * E.solar_derate;
+}
+function sim() {
+  const vd = +$('drift').value / 100, dmm = +$('cap').value, hw = +$('hotel').value;
+  const month = document.querySelector('input[name=m]:checked').value;
+  $('oDrift').textContent = fmt(vd * 100, 1) + ' cm/s';
+  $('oCap').textContent = dmm + ' mm · ' + fmt(Math.PI / 4 * (dmm / 1000) ** 2 * D.energia.solar_eff_area * 1000, 1) + ' Wp';
+  $('oHotel').textContent = fmt(hw, 2) + ' W';
+  const h = hold(vd), sun = solarWh(dmm, month), base = hw * 24, prop = h.P * 24, out = base + prop, bal = sun - out;
+  const bat = D.energia.bateria_util_Wh;
+  $('kBal').textContent = (bal >= 0 ? '+' : '−') + fmt(Math.abs(bal)) + ' Wh';
+  $('kBal').style.color = bal >= 0 ? '#7fd88f' : '#ff8a3d';
+  $('kOn').textContent = Math.round(h.frac * 100) + ' %';
+  if (bal >= 0) { $('kDays').textContent = 'contínua'; $('kDaysL').textContent = 'o sol cobre o consumo'; }
+  else { $('kDays').textContent = fmt(bat / -bal, 1) + ' dias'; $('kDaysL').textContent = 'até esvaziar a bateria (54 Wh)'; }
+  const m = Math.max(sun, out, 1);
+  $('bSun').style.width = sun / m * 100 + '%';
+  $('bBase').style.width = base / m * 100 + '%';
+  $('bProp').style.width = prop / m * 100 + '%';
+  $('vSun').textContent = fmt(sun) + ' Wh';
+  $('vOut').textContent = fmt(out) + ' Wh';
+  // deriva máxima sustentável só com sol (bissecção, como no relatório)
+  let lo = 0, hi = 0.29;
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2, x = hold(mid); if (x && x.P * 24 < sun - base) lo = mid; else hi = mid; }
+  $('balNote').textContent = (vd > 0 ? `Regressa a ${fmt(h.vr, 2)} m/s, com ${fmt(h.P * 24)} Wh/dia de propulsão. ` : 'Sem deriva: só o consumo base. ') +
+    (sun - base > 0 ? `Só com sol, aguenta até ≈ ${fmt(lo * 100, 1)} cm/s de deriva média.` : 'Mesmo sem motores, o sol não cobre o consumo base neste mês.');
+  const S = D.simulacao_24h, mx = Math.max(...S.map(s => s.total_Wh), sun) * 1.05;
+  $('scen').innerHTML = S.map(s => `<div class="row"><span>${s.cenario.replace(/</g, '&lt;')}</span><div class="t"><i class="base" style="width:${s.total_Wh / mx * 100 - s.propulsao_Wh / mx * 100}%"></i><i class="prop" style="width:${s.propulsao_Wh / mx * 100}%"></i><span class="mark" style="left:${sun / mx * 100}%"></span></div><em>${fmt(s.total_Wh)} Wh</em></div>`).join('');
+}
+
+const OPT = {
+  ac: {A01: [[0, 0], null]},
+  cd: {N03: [[20, 60], [150, 300]]},
+  rf: {E04: [[10, 25], [25, 60]]},
+  sh: {S02: [[15, 15], [40, 90]]}
+};
+function cost() {
+  const pick = n => +document.querySelector(`input[name=${n}]:checked`).value;
+  const over = {};
+  over.A01 = pick('ac') ? null : [0, 0];
+  over.N03 = OPT.cd.N03[pick('cd')];
+  over.E04 = OPT.rf.E04[pick('rf')];
+  over.S02 = OPT.sh.S02[pick('sh')];
+  const g = {};
+  D.bom.forEach(b => { const r = over[b.id] || [b.min, b.max]; (g[b.grupo] = g[b.grupo] || [0, 0]); g[b.grupo][0] += r[0]; g[b.grupo][1] += r[1]; });
+  const rows = Object.entries(g).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1]));
+  const lo = rows.reduce((s, r) => s + r[1][0], 0), hi = rows.reduce((s, r) => s + r[1][1], 0);
+  const mx = Math.max(...rows.map(r => r[1][1]));
+  $('cTot').textContent = eur(lo) + ' – ' + eur(hi);
+  $('cMid').textContent = 'ponto médio ' + eur((lo + hi) / 2);
+  $('cRows').innerHTML = rows.map(([n, [a, b]]) => `<div class="row"><span>${n}</span><div class="t"><i style="left:${a / mx * 100}%;width:${Math.max((b - a) / mx * 100, 0.6)}%"></i><b style="left:calc(${(a + b) / 2 / mx * 100}% - 4px);width:8px;border-radius:50%"></b></div><em>${Math.round(a)}–${Math.round(b)} €</em></div>`).join('');
+}
+
+function gz() {
+  const svg = $('gz'), W = svg.clientWidth, H = 320, L = 52, R = 16, T = 20, B = 40;
+  const P = D.gz, ymax = 240;
+  const x = a => L + a / 180 * (W - L - R), y = v => T + (1 - v / ymax) * (H - T - B);
+  const cs = getComputedStyle(document.body).color;
+  let s = '';
+  [0, 60, 120, 180].forEach(a => s += `<line x1="${x(a)}" x2="${x(a)}" y1="${T}" y2="${H - B}" stroke="${cs}" stroke-opacity=".12"/><text x="${x(a)}" y="${H - B + 22}" text-anchor="middle" font-size="13" fill="${cs}">${a}°</text>`);
+  [0, 100, 200].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${cs}" stroke-opacity="${v ? .12 : .5}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="13" fill="${cs}">${v}</text>`);
+  const pts = P.map(p => `${x(p.ang)},${y(p.gz_t_mm)}`).join(' ');
+  s += `<polygon points="${x(0)},${y(0)} ${pts} ${x(P[P.length - 1].ang)},${y(0)}" fill="#ff6b0d" fill-opacity=".18"/>`;
+  s += `<polyline points="${pts}" fill="none" stroke="#ff6b0d" stroke-width="3"/>`;
+  const top = P.reduce((a, b) => b.gz_t_mm > a.gz_t_mm ? b : a);
+  s += `<circle cx="${x(top.ang)}" cy="${y(top.gz_t_mm)}" r="5" fill="#ff6b0d"/><text x="${x(top.ang)}" y="${y(top.gz_t_mm) - 10}" text-anchor="middle" font-size="13" font-weight="600" fill="${cs}">${fmt(top.gz_t_mm, 0)} mm a ${top.ang}°</text>`;
+  s += `<text x="${L}" y="${T - 6}" font-size="13" fill="${cs}">GZ (mm)</text><text x="${W - R}" y="${H - 4}" text-anchor="end" font-size="13" fill="${cs}">ângulo de adornamento</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  ['drift', 'cap', 'hotel'].forEach(i => $(i).addEventListener('input', sim));
+  $('month').addEventListener('change', sim);
+  document.querySelectorAll('#custo input').forEach(e => e.addEventListener('change', cost));
+  sim(); cost(); gz();
+  const ro = new ResizeObserver(gz); ro.observe($('gz'));
+}).catch(e => { $('balNote').textContent = 'Não foi possível ler data.json: ' + e.message; });
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $ = id => document.getElementById(id);
+const box = $('viewer');
+const INFO = {
+  tampa_solar: ['Tampa solar', 'ASA laranja impressa, Ø176 mm, 52 células cortadas (≈ 2,5 Wp).'],
+  celulas_solares: ['Células solares', '52 células de 15,6 mm em grelha desfasada, 52 % do disco.'],
+  laminado_solar: ['Laminado solar', 'Base das células, colada no rebaixo Ø153 da tampa.'],
+  corpo_tubo_PVC160: ['Corpo estanque', 'Tubo PVC-U Ø160 × 4 mm, 300 mm. Bateria 3S2P, eletrónica e modem.'],
+  tampa_inferior_POM: ['Tampa inferior', 'POM maquinado com 2 O-rings e passa-cascos M10.'],
+  marcacao_ORLA_P02_SOLAR: ['Marcação', 'Texto em relevo acima da linha de água.'],
+  bracadeira_BB: ['Braçadeira bombordo', 'Meio anel impresso: aperta o corpo e recebe a asa.'],
+  bracadeira_EB: ['Braçadeira estibordo', 'Meio anel impresso: aperta o corpo e recebe a asa.'],
+  aranha_inferior: ['Aranha inferior', 'Liga a tampa inferior à quilha.'],
+  asa_BB: ['Asa bombordo', 'NACA 0015, corda 100→75 mm, longarina de carbono Ø8.'],
+  asa_EB: ['Asa estibordo', 'NACA 0015, corda 100→75 mm, longarina de carbono Ø8.'],
+  longarina_CF_BB: ['Longarina', 'Tubo de carbono Ø8/6: leva 94 % da carga da ligação.'],
+  longarina_CF_EB: ['Longarina', 'Tubo de carbono Ø8/6: leva 94 % da carga da ligação.'],
+  conduta_BB: ['Conduta bombordo', 'Protege a hélice Ø46 de algas e linhas.'],
+  conduta_EB: ['Conduta estibordo', 'Protege a hélice Ø46 de algas e linhas.'],
+  motor_BB: ['Motor bombordo', 'BLDC estanque classe 45 W, reversível (a selecionar em banco).'],
+  motor_EB: ['Motor estibordo', 'BLDC estanque classe 45 W, reversível (a selecionar em banco).'],
+  helice_BB: ['Hélice bombordo', 'Ø46 mm, 3 pás, até 8 N de impulso.'],
+  helice_EB: ['Hélice estibordo', 'Ø46 mm, 3 pás, até 8 N de impulso.'],
+  quilha_segmento_superior: ['Quilha, segmento superior', 'Carenagem impressa enfiada na espinha de carbono.'],
+  quilha_segmento_inferior: ['Quilha, segmento inferior', 'Carenagem impressa enfiada na espinha de carbono.'],
+  espinha_tubos_CF: ['Espinha da quilha', '2 tubos de carbono Ø8/6 que levam a carga ao lastro.'],
+  gaiola_sensores: ['Gaiola de sensores', 'Aberta, longe do jato das hélices: temperatura, pressão, condutividade.'],
+  transdutor_envelope: ['Transdutor acústico', 'Envelope Ø36 × 35 mm para o modem ORLA-AP.'],
+  sensores_envelope: ['Sensores', 'Envelope reservado para as sondas.'],
+  lastro_aco: ['Lastro', 'Aço S235 Ø50, 2,30 kg: dá o calado e a autorrecuperação.'],
+  cone_lastro_vante: ['Cone de vante', 'Carenagem impressa do lastro.'],
+  cone_lastro_re: ['Cone de ré', 'Carenagem impressa do lastro.']
+};
+const TAGS = [['Tampa solar', [0, 330, 0]], ['Propulsor', [0, 25, -175]], ['Linha de água', [80, 234, 80]], ['Gaiola de sensores', [40, -145, 0]], ['Lastro', [0, -330, 0]]];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+box.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6));
+const d1 = new THREE.DirectionalLight(0xffffff, 2.2); d1.position.set(3, 5, 4); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xffffff, 0.8); d2.position.set(-4, 2, -3); scene.add(d2);
+const cam = new THREE.PerspectiveCamera(30, 1, 10, 20000);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = !reduce; ctl.autoRotateSpeed = 1.2;
+const narrow = box.clientWidth < 520;
+const C = new THREE.Vector3(0, narrow ? -110 : -40, 0);
+ctl.target.copy(C);
+const view = (az, el, r = 1750) => { az *= Math.PI / 180; el *= Math.PI / 180; if (narrow) r *= 1.3;
+  cam.position.set(C.x + r * Math.cos(el) * Math.cos(az), C.y + r * Math.sin(el), C.z - r * Math.cos(el) * Math.sin(az)); ctl.update(); };
+view(38, 14);
+
+const water = new THREE.Group();
+const pg = new THREE.PlaneGeometry(900, 900);
+const pl = new THREE.Mesh(pg, new THREE.MeshPhysicalMaterial({color: 0x3a7fa8, transparent: true, opacity: 0.25, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false}));
+pl.rotation.x = -Math.PI / 2; water.add(pl);
+const ed = new THREE.LineSegments(new THREE.EdgesGeometry(pg), new THREE.LineBasicMaterial({color: 0x1f5f86}));
+ed.rotation.x = -Math.PI / 2; water.add(ed);
+water.position.y = 234; scene.add(water);
+
+const tagEls = TAGS.map(([t]) => { const e = document.createElement('span'); e.className = 'tag'; e.textContent = t; $('tags').appendChild(e); return e; });
+let root = null, showTags = true, picked = null;
+function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const ro = new ResizeObserver(size); ro.observe(box); size();
+function frame() {
+  ctl.update();
+  renderer.render(scene, cam);
+  const w = box.clientWidth, h = box.clientHeight;
+  TAGS.forEach(([, p], i) => { const v = new THREE.Vector3(...p).project(cam); const e = tagEls[i];
+    e.style.display = showTags && root && v.z < 1 ? '' : 'none'; e.style.left = (v.x + 1) / 2 * w + 'px'; e.style.top = (1 - v.y) / 2 * h + 'px'; });
+  requestAnimationFrame(frame);
+}
+frame();
+
+async function loadModel() {
+  // o modelo vem em JSON (glTF + binário em base64) e volta a ser montado como GLB
+  const r = await fetch('modelo_p02_1.json');
+  if (!r.ok) throw new Error(r.status);
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
+    $('load').textContent = `A carregar o modelo 3D… ${(got / 1048576).toFixed(1)} MB`; }
+  const o = JSON.parse(await new Blob(parts).text());
+  const bs = atob(o.bin), bin = new Uint8Array(bs.length);
+  for (let i = 0; i < bs.length; i++) bin[i] = bs.charCodeAt(i);
+  const js = new TextEncoder().encode(JSON.stringify(o.gltf));
+  const jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
+  const glb = new Uint8Array(12 + 8 + jl + 8 + bl), dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); glb.fill(0x20, 20, 20 + jl); glb.set(js, 20);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); glb.set(bin, 28 + jl);
+  const g = await new GLTFLoader().parseAsync(glb.buffer, '');
+  root = g.scene;
+  root.traverse(o => { if (o.isMesh) { o.material.side = THREE.DoubleSide; o.material.roughness = 0.55; o.material.metalness = 0.05; } });
+  scene.add(root);
+  $('poster').style.opacity = 0; $('load').remove();
+}
+loadModel().catch(() => { $('load').textContent = 'Modelo 3D indisponível; imagem estática.'; });
+
+const ray = new THREE.Raycaster(), m = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!root || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  m.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(m, cam);
+  const hit = ray.intersectObject(root, true)[0];
+  if (picked) { picked.material.emissive.setHex(0); picked = null; }
+  const p = $('part');
+  if (!hit) { p.hidden = true; return; }
+  let n = hit.object; while (n && !INFO[n.name]) n = n.parent;
+  picked = hit.object; picked.material = picked.material.clone(); picked.material.emissive.setHex(0x553300);
+  const [t, d] = INFO[n?.name] || [n?.name || 'Peça', ''];
+  p.innerHTML = ''; const b = document.createElement('b'); b.textContent = t; p.append(b, d); p.hidden = false;
+});
+const tog = (id, f) => $(id).addEventListener('click', () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); });
+tog('bWater', on => water.visible = on);
+tog('bTags', on => showTags = on);
+tog('bSpin', on => ctl.autoRotate = on);
+$('bSide').onclick = () => view(90, 4);
+$('bFront').onclick = () => view(0, 4);
+$('bTop').onclick = () => view(0, 89, 1300);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

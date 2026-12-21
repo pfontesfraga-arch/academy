@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 p02/out/ORLA_P02_1_explodida.glb
 p02/cad/render/node_modules
+p02/pitch/modelo_p02_1.json

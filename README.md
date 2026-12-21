@@ -36,6 +36,7 @@ mesmo núcleo: **ORLA Bottom** (fundo), **ORLA Column** (coluna de água) e **OR
 Evolução da plataforma de superfície P02: corpo Ø160 com tampa solar, **duas asas submersas com microthrusters nas
 pontas** (direção por impulso diferencial, sem leme) e **quilha com gaiola aberta de sensores e lastro**. Documento:
 [p02/docs/P02.1-twin-wing-propulsion.md](p02/docs/P02.1-twin-wing-propulsion.md) · alterações: [CHANGELOG.md](CHANGELOG.md).
+Pitch interativo (modelo 3D, simulador de energia, configurador de custo): [p02/pitch](p02/pitch/README.md).
 
 | Entregável | Onde |
 |---|---|
