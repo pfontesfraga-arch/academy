@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest
-      - name: Testes C (ASan/UBSan)
-        run: make -C firmware test node
+      - run: pip install pytest numpy pyflakes
+      - name: Testes C (ASan/UBSan) — protocolo e navegação P02.1
+        run: make -C firmware test node navlib
       - name: Testes Python + vetores cruzados C/Python
         run: python -m pytest gateway -q
       - name: PoC software-in-the-loop (24 h simuladas)
@@ -21,3 +21,9 @@ jobs:
           python tools/mechanics.py --md > /dev/null
           python tools/acoustic_link.py --md > /dev/null
           python sim/mac_sim.py --md > /dev/null
+      - name: Lint Python
+        run: python -m pyflakes gateway sim tools p02/p02_naval.py p02/p02_params.py p02/p02_station_keeping.py p02/hardware
+      - name: P02.1 — cálculos navais e simulação de manutenção de posição (controlador C via ctypes)
+        run: |
+          python p02/p02_naval.py --md --estudo > /dev/null
+          python p02/p02_station_keeping.py --horas 2 > /dev/null

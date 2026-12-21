@@ -1,0 +1,24 @@
+id;grupo;item;especificacao;qtd;origem;custo_unit_min_EUR;custo_unit_max_EUR;etiqueta;notas
+S01;Estrutura;Tubo do corpo;PVC-U Ø160×4 (SN4) cortado a 300 mm;1;comprado;5;15;E;confirmar ovalização e parede reais
+S02;Estrutura;Tampa inferior;POM Ø160 maquinado: bujão com 2 O-rings, 4 passa-cascos M10, 3 insertos M5;1;maquinado;15;90;E;15 € material em oficina própria, 40–90 € em oficina externa
+S03;Estrutura;O-rings;NBR/EPDM para bujões Ø152 (2 por tampa);4;comprado;0.5;1.5;E;
+S04;Estrutura;Tubo de carbono;CF pultrudido Ø8/6, 1 m (longarinas 2×65 mm + espinha 2×293 mm);1;comprado;6;15;E;
+S05;Estrutura;Lastro;varão de aço S235 Ø50 × 151 mm (2,32 kg) com 2 furos cegos Ø8;1;maquinado;5;15;E;pintura incluída em S08
+S06;Estrutura;Fixações A4;4× M4, 4× M5 passantes, 3× M5, 4× M5 das asas, 2× M6, insertos roscados;1;comprado;8;20;E;kit
+S07;Estrutura;Conectores IP68;3–4 vias M10/M12 (2 motores, sensores, transdutor);4;comprado;5;15;E;profundidade nominal ≥ 10 m
+S08;Estrutura;Consumíveis;epóxi (colagem CF, laminação das células), tinta do lastro, dessecante, silicone;1;comprado;8;20;E;
+P01;Propulsão;Motor BLDC estanque;classe ≈ 45 W 12 V para água (outrunner selado ou microthruster comercial);2;comprado;20;70;E/H;selecionar por ensaio em banco E-P02-02
+P02;Propulsão;Hélice;Ø46 mm 3 pás, laranja;2;comprado/impresso;2;10;E;impressa para ensaio, comprada para operação
+P03;Propulsão;ESC bidirecional;3S, controlo a baixa rotação (arranque suave ou sensores Hall);2;comprado;15;40;E/D;firmware aberto tipo AM32 [D: confirmar]
+E01;Eletrónica;Placa principal ORLA;MCU, RTC, memória, front-end do modem ORLA-AP (herdada de V0.1);1;PCB montada;30;80;E;lote pequeno de PCBA, docs/08
+E02;Eletrónica;GNSS;multi-constelação, antena patch sob a tampa;1;comprado;10;30;E;
+E03;Eletrónica;IMU + magnetómetro;giroscópio obrigatório no controlo de rumo;1;comprado;5;20;E;
+E04;Eletrónica;Comunicações;LoRa (10–25 €) ou LTE-M (25–60 € + cartão);1;comprado;10;60;E;ADR-P02-05
+E05;Eletrónica;Carregador solar MPPT;classe BQ25798 (buck-boost, MPPT);1;comprado;10;30;E/D;
+E06;Eletrónica;Bateria 3S2P;6× 18650 3,5 Ah, BMS 3S, suporte;1;comprado;30;65;E;transporte de Li-ion com regras próprias
+E07;Eletrónica;Interruptores de carga;corte total de ESC/motores na janela silenciosa;1;comprado;5;15;E;
+E08;Eletrónica;Painel solar;52 células cortadas 15,6 mm laminadas (≈ 2,5 Wp);1;comprado/laminado;15;40;E;ou painel circular feito por medida
+A01;Acústica;Transdutor;banda ORLA-AP, envelope Ø36×35;1;comprado/próprio;50;300;E;maior incerteza do orçamento
+N01;Sensores;Temperatura;sonda selada (termístor ou digital);1;comprado;5;15;E;
+N02;Sensores;Pressão;30 bar, classe MS5837;1;comprado;20;60;E/D;
+N03;Sensores;Condutividade;célula própria de 4 elétrodos (20–60 €) ou sonda comercial (150–300 €);1;comprado/próprio;20;300;E;

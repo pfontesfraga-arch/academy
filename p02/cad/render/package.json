@@ -1,0 +1,7 @@
+{
+  "name": "orla-p02-render",
+  "private": true,
+  "description": "Render headless (three.js + Playwright) das montagens GLB da ORLA P02.1",
+  "license": "Apache-2.0",
+  "dependencies": { "three": "0.170.0" }
+}

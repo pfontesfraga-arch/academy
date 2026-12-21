@@ -5,8 +5,20 @@ INC     = -Ilib/orla_proto
 SRC     = lib/orla_proto/orla_proto.c lib/orla_proto/orla_queue.c
 
 .PHONY: test clean
-test: build/test_proto
+test: build/test_proto build/test_nav
 	./build/test_proto
+	./build/test_nav
+
+build/test_nav: lib/orla_nav/orla_nav.c lib/orla_nav/orla_nav.h tests/test_nav.c
+	mkdir -p build
+	$(CC) $(CFLAGS) -Ilib/orla_nav lib/orla_nav/orla_nav.c tests/test_nav.c -lm -o $@
+
+# Biblioteca partilhada para a simulação de manutenção de posição (p02/p02_station_keeping.py)
+build/liborla_nav.so: lib/orla_nav/orla_nav.c lib/orla_nav/orla_nav.h
+	mkdir -p build
+	$(CC) -std=c99 -O2 -fPIC -shared -Wall -Wextra -Werror -Ilib/orla_nav lib/orla_nav/orla_nav.c -lm -o $@
+.PHONY: navlib
+navlib: build/liborla_nav.so
 
 build/test_proto: $(SRC) tests/test_proto.c lib/orla_proto/*.h
 	mkdir -p build

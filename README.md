@@ -29,6 +29,25 @@ mesmo núcleo: **ORLA Bottom** (fundo), **ORLA Column** (coluna de água) e **OR
 | Roadmap | [docs/15](docs/15-roadmap.md) | ✅ |
 | Decisões | [docs/decisoes/](docs/decisoes/) | ✅ ADR-001 … ADR-009 |
 
+## ORLA P02.1 — Twin Wing Propulsion (plataforma de superfície solar)
+
+![ORLA P02.1](p02/out/render_p02_1_linha_agua.png)
+
+Evolução da plataforma de superfície P02: corpo Ø160 com tampa solar, **duas asas submersas com microthrusters nas
+pontas** (direção por impulso diferencial, sem leme) e **quilha com gaiola aberta de sensores e lastro**. Documento:
+[p02/docs/P02.1-twin-wing-propulsion.md](p02/docs/P02.1-twin-wing-propulsion.md) · alterações: [CHANGELOG.md](CHANGELOG.md).
+
+| Entregável | Onde |
+|---|---|
+| Cálculos navais (estabilidade, GZ, arrasto, binário, estrutura, energia) | `p02/p02_naval.py` → [resultados](p02/docs/resultados/p02_1_naval.md) |
+| Controlador de navegação C + testes | `firmware/lib/orla_nav`, `firmware/tests/test_nav.c` |
+| Simulação de manutenção de posição (24 h) | `p02/p02_station_keeping.py` → [resultados](p02/docs/resultados/p02_1_station_keeping.md) |
+| CAD paramétrico, STEP/STL, desenho cotado, vista explodida, renders | `p02/cad/`, `p02/out/` |
+| Lista de materiais com custos estimados [E] | [p02/docs/resultados/p02_1_bom.md](p02/docs/resultados/p02_1_bom.md) |
+| Decisões | [p02/docs/adr/](p02/docs/adr/) |
+
+Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; requer node + playwright).
+
 ## Estrutura do repositório
 
 ```
@@ -39,12 +58,13 @@ sim/             simulações: MAC, camada física FH-BFSK, PoC software-in-the-
 tools/           calculadoras: energia, mecânica, balanço de ligação acústica
 cad/             modelo CAD paramétrico (CadQuery), desenho cotado, saídas STEP/STL/SVG
 hardware/        lista de materiais (CSV)
+p02/             ORLA P02.1: parâmetros, cálculos navais, simulação, CAD, BOM, docs e ADR
 ```
 
 ## Reproduzir
 
 ```bash
-make -C firmware test node                 # testes C (ASan/UBSan) + nó para PC
+make -C firmware test node navlib          # testes C (ASan/UBSan, protocolo + navegação) + nó para PC
 pip install pytest numpy matplotlib cadquery
 python3 -m pytest gateway -q               # testes Python, incluindo vetores cruzados C<->Python
 python3 sim/poc_two_devices.py             # PoC: garrafa (firmware C) <-> gateway, canal emulado

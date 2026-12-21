@@ -2,3 +2,5 @@ firmware/build/
 __pycache__/
 *.pyc
 .pytest_cache/
+p02/out/ORLA_P02_1_explodida.glb
+p02/cad/render/node_modules

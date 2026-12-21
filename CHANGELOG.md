@@ -1,0 +1,62 @@
+# Changelog — ORLA
+
+Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
+Nenhuma versão foi ainda construída nem ensaiada em hardware.
+
+## [P02.1 — Twin Wing Propulsion] — 21-12-2026
+
+Evolução da plataforma de superfície ORLA P02 (solar): nova arquitetura de propulsão e estabilidade com duas asas
+laterais submersas, microthrusters com conduta nas pontas e quilha central com gaiola aberta de sensores e lastro.
+Documento principal: [p02/docs/P02.1-twin-wing-propulsion.md](p02/docs/P02.1-twin-wing-propulsion.md).
+
+> A documentação anterior "ORLA P02 SOLAR" e o render de referência **não foram recebidos**; a base P02 foi assumida
+> (hipótese declarada no §0 do documento) e todo o modelo é paramétrico para ser reajustado.
+
+### Adicionado
+- `p02/p02_params.py`: fonte única de parâmetros para cálculos e CAD.
+- `p02/p02_naval.py`: hidrostática por amostragem volumétrica, CG/CB/GM, curvas GZ 0–175° nos dois eixos,
+  autorrecuperação, períodos naturais, resistência ao avanço e à deriva, deriva por vento, modelo de propulsor,
+  binário diferencial, estudo de envergadura, esforços na raiz das asas, na quilha e na ligação amovível, energia e
+  autonomia, estudo da tampa solar, impacto da propulsão nas medições.
+- `firmware/lib/orla_nav`: controlador de navegação em C99 (TRANSIT/DRIFT/CORRECT/RETURN_HOME/SAFE, PD de rumo com
+  giroscópio, misturador diferencial, geocerca com histerese, janela silenciosa com assentamento) + `tests/test_nav.c`
+  (16 verificações) + alvo `navlib` (biblioteca partilhada).
+- `p02/p02_station_keeping.py`: simulação 3-DOF de 24 h que usa o controlador C via ctypes (correntes, rajadas, maré).
+- `p02/cad/orla_p02_1.py`: modelo CadQuery paramétrico com as cores da identidade; STEP da montagem, GLB, STEP/STL das
+  peças (STL na orientação de impressão); `drawing_p02_1.py` (desenho cotado A3); `exploded_sheet_p02_1.py` (vista
+  explodida com balões); `cad/render/` (render headless three.js).
+- `p02/hardware/bom_p02_1.csv` + `bom_p02_1.py`: lista de materiais com custos **estimados** [E] (sem cotações).
+- `p02/run_all.sh`: regenera todos os resultados pela ordem correta.
+- ADR-P02-01 … ADR-P02-07; plano de ensaios E-P02-01 … 09; riscos R-P02-01 … 10.
+
+### Decisões de dimensionamento
+- Eixos dos propulsores a ±175 mm (folga 1,0 × OD), envergadura 408 mm; asas NACA 0015, corda 100 → 75 mm.
+- Imersão do eixo dos propulsores 209 mm → linha de água a z = 234 mm → lastro 2,30 kg de aço.
+- Massa 5,97 kg; GM ≈ 154 mm; autorrecuperação de 0° a 175°.
+- Quilha com espinha de 2 tubos CF Ø8/6 e carenagens segmentadas; asa ligada por longarina encaixada 22 mm na sapata.
+
+### Corrigido durante o desenvolvimento (rastreabilidade)
+- Malha de rumo só proporcional instável (amortecimento de guinada ≈ 0) → termo do giroscópio obrigatório.
+- Interrupções repetidas das janelas silenciosas em r_hard → histerese (contagem por evento).
+- Cobertura de células solares 65 % → **52 %** medida no CAD (painel 3,2 → 2,5 Wp).
+- Massas das peças impressas no modelo naval acertadas com os volumes do CAD (tampa 0,30 → 0,45 kg).
+- Ligação da asa só por lingueta impressa (55 MPa no manuseamento) → longarina encaixada (5,5 MPa de contacto).
+- Longarina Ø10 não cabia na ponta da asa → Ø8 e corda de ponta 75 mm.
+
+### Conclusões que mudam a operação
+- Manter posição é dominado pela deriva por vento: 18–37 Wh/dia com vento de 3–8 m/s, acima do excedente solar.
+  Operação contínua só com sol limita-se a vento fraco; caso contrário, missões de 1–3 dias ou fundear.
+- Em dezembro o balanço solar da tampa Ø176 é negativo mesmo sem propulsão (ADR-P02-03 provisório).
+
+## [V0.1] — 21-12-2026
+
+Primeira versão do projeto ORLA (garrafa Ø100 × 350 mm, modos Bottom/Column/Drift).
+
+### Adicionado
+- Documentação de engenharia docs/00–15 e ADR-001 … ADR-009 (metodologia [F]/[D]/[H]/[E]/[C]).
+- Protocolo acústico ORLA-AP v0.1 em C99 (firmware/lib/orla_proto, fila store-and-forward) e Python (gateway/),
+  com vetores de teste cruzados e ACK cumulativo + seletivo.
+- Prova de conceito software-in-the-loop garrafa ↔ gateway (sim/poc_two_devices.py), simulações MAC e FH-BFSK.
+- Calculadoras de energia (5/15/30/60 min), mecânica do casco e balanço de ligação acústica.
+- CAD paramétrico CadQuery da garrafa, STEP/STL e desenho cotado.
+- BOM V0.1 sem preços (por cotar) e CI.
