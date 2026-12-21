@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Testes C (ASan/UBSan)
+        run: make -C firmware test node
+      - name: Testes Python + vetores cruzados C/Python
+        run: python -m pytest gateway -q
+      - name: PoC software-in-the-loop (24 h simuladas)
+        run: python sim/poc_two_devices.py --hours 24
+      - name: Calculadoras
+        run: |
+          python tools/energy_budget.py --md > /dev/null
+          python tools/mechanics.py --md > /dev/null
+          python tools/acoustic_link.py --md > /dev/null
+          python sim/mac_sim.py --md > /dev/null

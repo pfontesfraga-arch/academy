@@ -1,0 +1,28 @@
+id,subsistema,funcao,fabricante,referencia,qtd_por_garrafa,essencial,verificacao,fonte,preco_unitario,notas
+U1,MCU,Microcontrolador,STMicroelectronics,STM32L476RG,1,sim,ficha tecnica por reconfirmar,[D],por cotar,Prototipo em NUCLEO-L476RG
+U2,Memoria,Flash NOR 16 MB SPI,Winbond,W25Q128JV,1,sim,por reconfirmar,[D],por cotar,Log circular de registos
+U3,Tempo,RTC baixo consumo,Micro Crystal,RV-3028-C7,1,sim,por reconfirmar,[D],por cotar,
+U4,Sensores,Pressao 30 bar,TE Connectivity,MS5837-30BA,1,sim,por reconfirmar,[D],por cotar,Montado na tampa inferior (passa-cascos)
+U5,Sensores,Temperatura de precisao,TE Connectivity,TSYS01,1,sim,por reconfirmar,[D],por cotar,Em sonda metalica
+U6,Sensores,HR/T interna,Sensirion,SHT40,1,sim,por reconfirmar,[D],por cotar,Detecao precoce de fuga
+U7,Sensores,Acelerometro,STMicroelectronics,LIS2DW12,1,sim,por reconfirmar,[D],por cotar,
+U8,Energia,Indicador de bateria litio primario,Texas Instruments,BQ35100,1,sim,por reconfirmar,[D],por cotar,Alternativa: contagem de coulombs no firmware
+U9,Energia,Buck-boost 3V3,Texas Instruments,TPS63900,1,sim,por reconfirmar,[D],por cotar,
+U10,Energia,LDO analogico,Texas Instruments,TPS7A02,1,sim,por reconfirmar,[D],por cotar,
+U11-U14,Energia,Interruptores de carga (sensores/modem/flash),Texas Instruments,TPS22916,4,sim,por reconfirmar,[D],por cotar,
+C1,Energia,Supercondensador buffer TX,a selecionar,a dimensionar,1,sim,nao selecionado,[H],por cotar,Capacidade em funcao do pico medido
+BT1,Energia,Celula D Li-SOCl2,Saft (classe),LS33600,2,sim,por reconfirmar,[D],por cotar,Mercadoria perigosa UN3090 no transporte
+M1,Comunicacao,Modem acustico de referencia,TUHH (ahoi),ahoi,1,sim,licenca/disponibilidade por verificar,[H],por cotar,Contactar TUHH
+TR1,Comunicacao,Transdutor acustico,a selecionar,a selecionar,1,sim,nao selecionado,[H],por cotar,Comprar vs construir (anel piezo encapsulado)
+J1-J5,Mecanica,Passa-cascos M10,a selecionar,a selecionar,5,sim,nao selecionado,[H],por cotar,1 transdutor + 4 sensores
+V1,Mecanica,Valvula de vacuo/teste,a selecionar,a selecionar,1,sim,nao selecionado,[H],por cotar,Teste de estanquidade por vacuo antes de cada imersao
+OR1-OR4,Mecanica,O-ring NBR 70 sec. 3.53 mm,a selecionar,tamanho a definir,4,sim,nao selecionado,[H],por cotar,2 por tampa
+ME1,Mecanica,Tubo Al 6061-T6 OD100x4x240,oficina,maquinado,1,sim,por cotar,[C],por cotar,Anodizacao dura
+ME2-ME3,Mecanica,Tampas Al 6061-T6,oficina,maquinado,2,sim,por cotar,[C],por cotar,Mesma peca base
+P1-P3,Mecanica,Pecas impressas (gargalo/cabeca/berco),impressao 3D,ASA/PETG,3,sim,—,[C],por cotar,STL em cad/out
+ZN1,Mecanica,Anodo de zinco/aluminio,a selecionar,a selecionar,1,sim,nao selecionado,[H],por cotar,Agua salgada
+OP1,Sensores opcionais,Condutividade,Atlas Scientific (classe),EZO-EC + K1.0,1,nao,por reconfirmar,[D],por cotar,
+OP2,Sensores opcionais,Luminosidade,ams,TSL2591,1,nao,por reconfirmar,[D],por cotar,
+OP3,Sensores opcionais,Oxigenio dissolvido otico,a selecionar,OEM otico,1,nao,nao selecionado,[H],por cotar,
+OP4,Sensores opcionais,pH,a selecionar,eletrodo de vidro,1,nao,nao selecionado,[H],por cotar,Nao recomendado para 6 meses
+OP5,Sensores opcionais,Turbidez IR com limpador,desenvolvimento proprio,—,1,nao,—,[H],por cotar,
