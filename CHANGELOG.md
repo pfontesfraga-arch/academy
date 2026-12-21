@@ -3,6 +3,26 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P03 — Voo e Amaragem (conceito)] — 21-12-2026
+
+Nova versão: a ORLA descola de terra, voa até ao ponto, amara, fica na água a recolher e volta a voar para a base
+quando chamada ([p03/docs/P03-voo-amaragem.md](p03/docs/P03-voo-amaragem.md)). Estudo de conceito: nada construído,
+nenhum componente de voo escolhido (massas e rendimentos por classe [E]/[H]).
+
+### Adicionado
+- `p03/p03_params.py` (herda de `p02_params.py`) e `p03/p03_voo.py` → `p03/docs/resultados/p03_voo.md`: massa,
+  pairar/subir/cruzeiro com vento, estudo hélice × bateria, flutuação e estabilidade, 4 estratégias para manter a
+  posição, missão de referência, raio máximo por dias na água, flexão dos braços.
+- Resultados [C]: MTOM 5,50 kg; pairar 601 W; bateria 6S3P 21700 de alta potência (220 Wh utilizáveis, 79/90 A);
+  cruzeiro 15 m/s a 10 Wh/km; raio 7,1 km (pessimista 4,4 km); GM 216 mm na água; Hs ≤ 0,15 m;
+  **não se autoendireita**; fundeada pela sonda, a estadia é limitada pelo tempo e não pela energia.
+- `p03/cad/orla_p03.py`: modelo de conceito (quadricóptero em X, hélices 18", corpo Ø160 P02.1, 4 flutuadores-pés
+  com túneis dos propulsores aquáticos, guincho e sonda) → STEP, GLB e 2 renders; `p03/run_all.sh`.
+- ADR-P03-01 (configuração quad-trimarã), ADR-P03-02 (bateria única), ADR-P03-03 (sonda-âncora),
+  ADR-P03-04 (regulamentação: VLOS/A3; BVLOS só com autorização da ANAC [D]).
+- Plano de ensaios E-P03-01…10 (+02b), riscos R-P03-01…10, custo indicativo dos acréscimos [E], roteiro P03.0–P03.2.
+- CI: lint e execução de `p03_voo.py`.
+
 ## [P02.1 — corpo estanque impresso] — 21-12-2026
 
 Todos os componentes estruturais passam a ser impressos em 3D, incluindo o tubo do corpo e a tampa inferior

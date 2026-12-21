@@ -49,6 +49,22 @@ Pitch interativo (modelo 3D, simulador de energia, configurador de custo): [p02/
 
 Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; requer node + playwright).
 
+## ORLA P03 — Voo e Amaragem (estudo de conceito)
+
+![ORLA P03 amarada](p03/out/render_p03_amarada.png)
+
+A ORLA passa a **voar**: quadricóptero anfíbio de ≈ 5,5 kg que descola de terra, voa até ao ponto, amara sobre 4
+flutuadores-pés, fica na água a recolher (fundeada pela própria sonda ou a manter a posição com os propulsores do
+P02.1) e volta a voar para a base quando chamada. Documento: [p03/docs/P03-voo-amaragem.md](p03/docs/P03-voo-amaragem.md).
+
+| Entregável | Onde |
+|---|---|
+| Dimensionamento (massa, voo, bateria, flutuação, posição, missão, braços) | `p03/p03_voo.py` → [resultados](p03/docs/resultados/p03_voo.md) |
+| Modelo 3D de conceito (STEP/GLB) e renders | `p03/cad/orla_p03.py`, `p03/out/` |
+| Decisões | [p03/docs/adr/](p03/docs/adr/) |
+
+Regenerar: `bash p03/run_all.sh [--render]`.
+
 ## Estrutura do repositório
 
 ```
@@ -60,6 +76,7 @@ tools/           calculadoras: energia, mecânica, balanço de ligação acústi
 cad/             modelo CAD paramétrico (CadQuery), desenho cotado, saídas STEP/STL/SVG
 hardware/        lista de materiais (CSV)
 p02/             ORLA P02.1: parâmetros, cálculos navais, simulação, CAD, BOM, docs e ADR
+p03/             ORLA P03: voo e amaragem — dimensionamento, modelo de conceito, docs e ADR
 ```
 
 ## Reproduzir
