@@ -1,5 +1,5 @@
-Enchimento do bolbo 3.285 kg → corpo hexagonal de 215 mm
-Caixa envolvente do conjunto: 320 × 408 × 654 mm
+Enchimento do bolbo 3.291 kg → corpo hexagonal de 217 mm
+Caixa envolvente do conjunto: 322 × 408 × 654 mm
 | Peça | Fabrico | Volume (cm³) | Caixa na mesa (mm) |
 |---|---|---:|---|
 | casco_inferior | impresso maciço | 662.6 | 182 × 208 × 165 |
@@ -14,5 +14,5 @@ Caixa envolvente do conjunto: 320 × 408 × 654 mm
 | quilha_segmento_superior | impresso | 86.9 | 116 × 74 × 16 |
 | gaiola_sensores | impresso | 74.0 | 118 × 70 × 110 |
 | quilha_segmento_inferior | impresso | 84.6 | 116 × 72 × 16 |
-| bolbo_vante | impresso maciço | 68.0 | 60 × 69 × 153 |
-| bolbo_re | impresso maciço | 70.4 | 60 × 69 × 168 |
+| bolbo_vante | impresso maciço | 68.4 | 60 × 69 × 154 |
+| bolbo_re | impresso maciço | 70.9 | 60 × 69 × 169 |

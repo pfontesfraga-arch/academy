@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORLA P02.2 GYRINUS pitch</title>
+<meta name="claude:search" content="Pitch interativo da ORLA P02.2 GYRINUS, o redesenho da plataforma aquática de superfície inspirado no besouro-girador: casco hexagonal grafite, carapaça solar facetada com uma sutura laranja, asas com propulsores nas pontas e bolbo de lastro impresso. Roda-se e explode-se o modelo 3D, troca-se a cor, liga-se cada traço do animal às peças, comparam-se P02.1 e P02.2, vê-se a curva de estabilidade, as massas, as 14 peças impressas, os riscos e os ensaios. Página técnica escura e minimalista, grafite e laranja de sinal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef0f2,#0c0e10);--card:light-dark(#ffffff,#15181b);--ink:light-dark(#121518,#e6e9ec);
+ --soft:light-dark(#4f575f,#9aa3ab);--line:light-dark(#cfd4d9,#262b31);--sig:#ff5c00;--sigtext:light-dark(#b23f00,#ff7a2e);
+ --p21:light-dark(#7d8790,#7f8a94);--studio:#111417}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;font-weight:700;line-height:1.05;margin:0 0 .45em;letter-spacing:.01em}
+h1{font-size:clamp(44px,7vw,92px);letter-spacing:.04em}
+h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:19px}
+p{max-width:66ch;margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.mono,.k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.k b{color:var(--sigtext);font-weight:500}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+small,.note{font-size:13px}
+.lab{font:500 11px "IBM Plex Mono",monospace;color:var(--soft);vertical-align:2px}
+/* canto chanfrado: a linguagem do hexágono em cartões */
+.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:22px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font:700 17px "Chakra Petch",sans-serif;letter-spacing:.08em;margin-right:auto;flex:none}
+nav b i{font-style:normal;color:var(--sig)}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 0;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:28px 0 6px}
+.figs div{border-left:2px solid var(--sig);padding-left:12px}
+.figs strong{display:block;font:700 30px/1.05 "Chakra Petch",sans-serif}
+.figs span{font-size:14px;color:var(--soft)}
+#viewer{width:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#2a2f35 0,#14171a 55%,#0a0b0d 100%);color:#e6e9ec}
+#stage{position:relative;aspect-ratio:1/1;max-height:74vh;width:100%}
+#viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#poster{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+#load{position:absolute;left:14px;top:14px;font:500 12px "IBM Plex Mono",monospace;background:#000a;padding:5px 10px}
+.tag{position:absolute;transform:translate(8px,-50%);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none;color:#e6e9ec;padding-left:10px;border-left:1px solid var(--sig);text-shadow:0 1px 3px #000}
+.tag::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;background:var(--sig);transform:rotate(45deg)}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 10px 10px}
+.vbar .grow{flex:1 1 150px;display:flex;align-items:center;gap:8px;background:#0009;padding:0 12px;min-height:44px;font:500 12px "IBM Plex Mono",monospace}
+.vbar .grow input{flex:1}
+button,.seg label{font:600 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#viewer button,#viewer .seg label{background:#0009;color:#e6e9ec;border-color:#3a4047}
+button[aria-pressed=true],#viewer button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#111}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+input[type=range]{accent-color:var(--sig);height:44px}
+.seg{display:inline-flex;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;margin:0 -1px 0 0}
+.seg input:checked+label,#viewer .seg input:checked+label{background:var(--sig);border-color:var(--sig);color:#111}
+.seg input:focus-visible+label{outline:3px solid var(--sig);outline-offset:2px}
+#part{position:absolute;left:10px;top:10px;max-width:min(360px,calc(100% - 20px));background:#000c;border-left:2px solid var(--sig);padding:10px 14px;font-size:14px}
+#part[hidden]{display:none}
+#part b{display:block;font:700 16px "Chakra Petch",sans-serif;letter-spacing:.03em}
+#part small{display:block;color:#9aa3ab;font-family:"IBM Plex Mono",monospace;margin-top:4px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.trait{background:var(--card);padding:18px 16px 16px;display:flex;flex-direction:column;gap:10px;text-align:left;border:0;font-weight:400;min-height:0;cursor:pointer}
+.trait .n{font:700 34px/1 "Chakra Petch",sans-serif;color:var(--sigtext)}
+.trait h3{margin:0}
+.trait p{font-size:14px;margin:0}
+.trait p+p{color:var(--soft)}
+.trait span{margin-top:auto;font:500 12px "IBM Plex Mono",monospace;color:var(--sigtext);letter-spacing:.06em}
+.trait[aria-pressed=true]{outline:2px solid var(--sig);background:var(--card);color:var(--ink)}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:26px;border:1px solid var(--line)}
+.prin div{background:var(--bg);padding:20px}
+.prin b{display:block;font:700 18px "Chakra Petch",sans-serif;margin-bottom:6px}
+.prin b i{font-style:normal;color:var(--sigtext);margin-right:8px}
+.prin p{font-size:15px;margin:0;color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+.pair figure{margin:0;background:var(--card)}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pair figcaption{padding:10px 14px;font-size:14px}
+.pair figcaption b{font-family:"Chakra Petch",sans-serif;font-size:16px;display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+td.v22{color:var(--sigtext);font-weight:600}
+.scroll{overflow-x:auto}
+.cmf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
+.sw{background:var(--card);padding:0 0 14px}
+.sw i{display:block;height:84px;margin-bottom:12px}
+.sw b,.sw p{padding:0 14px}
+.sw b{display:block;font:700 17px "Chakra Petch",sans-serif}
+.sw p{font-size:13px;margin:4px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:22px}
+.chart{background:var(--card);padding:16px 16px 8px}
+.chart .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+#gz{width:100%;height:340px;display:block;touch-action:pan-y}
+#gzread{font:500 13px "IBM Plex Mono",monospace;min-height:1.6em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stats div{background:var(--card);padding:14px 16px}
+.stats strong{display:block;font:700 30px/1.05 "Chakra Petch",sans-serif}
+.stats span{font-size:13px;color:var(--soft)}
+.mass{display:flex;height:46px;margin:20px 0 10px;gap:2px}
+.mass i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--c)}
+.legend em{font-style:normal;font-family:"IBM Plex Mono",monospace;color:var(--soft);margin-left:6px}
+#parts tbody tr{cursor:pointer}
+#parts tbody tr:hover,#parts tbody tr:focus-visible{background:var(--card)}
+#parts th button{all:unset;cursor:pointer;min-height:24px}
+#parts th button:focus-visible{outline:2px solid var(--sig)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:22px}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 14px;font-size:15px}
+.list li b{font:500 12px "IBM Plex Mono",monospace;color:var(--sigtext);padding-top:3px}
+.list li span{grid-column:2;color:var(--soft);font-size:14px}
+.cost{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;background:var(--card);padding:22px 24px;margin-top:30px}
+.cost strong{font:700 clamp(32px,4vw,52px)/1 "Chakra Petch",sans-serif}
+.cost p{margin:0;color:var(--soft);font-size:14px}
+footer{font-size:14px;color:var(--soft)}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 18px}
+footer dt{font-family:"IBM Plex Mono",monospace;color:var(--sigtext)}
+footer dd{margin:0}
+@media(max-width:1000px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.prin{grid-template-columns:repeat(2,minmax(0,1fr))}.cmf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.two,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid5,.prin,.pair{grid-template-columns:minmax(0,1fr)}.figs strong{font-size:26px}#stage{aspect-ratio:3/4}.vbar button,.vbar .seg label{padding:0 10px;font-size:13px}.list li{grid-template-columns:minmax(0,1fr)}.list li span{grid-column:1}.cost{grid-template-columns:minmax(0,1fr)}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>ORLA <i>GYRINUS</i></b><a href="#modelo">Modelo</a><a href="#animal">Animal</a><a href="#forma">Forma</a><a href="#evolucao">P02.1 → P02.2</a><a href="#estabilidade">Estabilidade</a><a href="#fabrico">Fabrico</a><a href="#ensaios">Ensaios</a></div></nav>
+
+<section class="band" id="modelo" style="border-top:0"><div class="in hero">
+ <div>
+  <p class="k">ORLA P02.2 · <b>redesenho de produto</b> · protótipo por fabricar</p>
+  <h1>GYRINUS</h1>
+  <p class="lead">A plataforma de superfície da ORLA, redesenhada a partir do besouro-girador: um corpo escuro e facetado que vive na película de água, com dois élitros solares e um único acento laranja. Tudo impresso em 3D; os propulsores e as hélices compram-se à parte.</p>
+  <p class="soft">Mesma função do P02.1, verificada com o mesmo código: a linha de água, as asas e os propulsores ficam nas mesmas cotas.</p>
+  <div class="figs">
+   <div><strong data-k="impressas">—</strong><span>peças impressas em ASA <span class="lab">[C]</span></span></div>
+   <div><strong data-k="gm">—</strong><span>altura metacêntrica (P02.1: 172 mm) <span class="lab">[C]</span></span></div>
+   <div><strong>5°–175°</strong><span>GZ positivo nos dois eixos: endireita-se sozinha <span class="lab">[C]</span></span></div>
+   <div><strong>2</strong><span>O-rings no corpo (P02.1: 4) <span class="lab">[C]</span></span></div>
+  </div>
+  <p class="note soft">Clique numa peça para ver o que é. Arraste para rodar.</p>
+ </div>
+ <div id="viewer" class="cut" role="region" aria-label="Modelo 3D interativo do GYRINUS">
+  <div id="stage">
+  <img id="poster" src="assets/render_gyrinus_heroi.png" alt="Render do GYRINUS: casco hexagonal grafite, carapaça solar, duas asas com propulsores em condutas hexagonais, gaiola de sensores e bolbo de lastro facetado">
+  <div id="tags"></div>
+  <div id="load">A carregar o modelo 3D…</div>
+  <div id="part" hidden></div>
+  </div>
+  <div class="vbar">
+   <button id="bWater" aria-pressed="true">Água</button>
+   <button id="bTags" aria-pressed="true">Etiquetas</button>
+   <button id="bSpin" aria-pressed="false">Rodar</button>
+   <span class="seg" role="radiogroup" aria-label="Cor do casco">
+    <input type="radio" name="cor" id="corG" value="grafite" checked><label for="corG">Grafite</label>
+    <input type="radio" name="cor" id="corN" value="nevoeiro"><label for="corN">Nevoeiro</label>
+   </span>
+   <label class="grow" for="explode">Explodir <input type="range" id="explode" min="0" max="100" value="0" aria-label="Vista explodida"></label>
+   <button id="bSide">Lado</button><button id="bFront">Proa</button><button id="bTop">Cima</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="animal"><div class="in">
+ <p class="k">01 · biomimética</p>
+ <h2>Porquê o besouro-girador</h2>
+ <p>Dos animais de água doce estudados (lúcio, ditisco, alfaiate, lontra), o <i>Gyrinus</i> é o único que vive, como a plataforma, <b>à superfície</b>: corpo oval rígido e escuro, élitros unidos por uma sutura, olhos divididos entre o ar e a água. Cada traço tem uma tradução funcional. <span class="lab">[F] morfologia da família Gyrinidae</span></p>
+ <p class="soft">Escolha um traço para o ver nas peças do modelo.</p>
+ <div class="grid5" id="traits"></div>
+</div></section>
+
+<section class="band" id="forma"><div class="in">
+ <p class="k">02 · princípios de design</p>
+ <h2>Militar-futurista porque é imprimível</h2>
+ <p>O facetado não é decoração: um chanfro a 45° imprime sem suporte e um boleado virado para baixo não. Uma forma-mãe, o hexágono, repete-se do casco ao bolbo.</p>
+ <div class="prin">
+  <div><b><i>1</i>A forma segue o fabrico</b><p>Todas as faces viradas para baixo a ≥ 45° da horizontal: sapatas a 61°, pontas do bolbo, faceta da carapaça.</p></div>
+  <div><b><i>2</i>Uma forma-mãe</b><p>Hexágono no casco, carapaça, condutas, gaiola e bolbo. Vértices a vante e a ré; faces planas onde as asas encostam.</p></div>
+  <div><b><i>3</i>Um acento</b><p>Grafite e preto mate. Só a sutura e o olho de proa são laranja: marcam a proa e tornam a plataforma visível de cima.</p></div>
+  <div><b><i>4</i>Menos peças, menos vedações</b><p>Fundo integrado: sai a tampa inferior e 2 O-rings. Sapatas no casco: saem as braçadeiras, a aranha e 8 parafusos.</p></div>
+  <div><b><i>5</i>A função não se toca</b><p>Propulsores, asas, quilha, linha de água e eletrónica nas mesmas cotas do P02.1. As asas são intermutáveis.</p></div>
+  <div><b><i>6</i>Gravar em vez de colar</b><p>"ORLA / P02.2 GYRINUS" gravado 0,6 mm na faceta de proa: sai na impressão e não descola.</p></div>
+ </div>
+ <h3 style="margin-top:40px">Cor, material e acabamento</h3>
+ <div class="cmf" id="cmf"></div>
+ <div class="pair">
+  <figure><img src="assets/render_gyrinus_topo.png" alt="Vista de cima: os dois laminados solares separados pela sutura laranja" loading="lazy"><figcaption><b>De cima</b>Os 2 élitros solares são 2 strings independentes: a sombra num não apaga o outro.</figcaption></figure>
+  <figure><img src="assets/render_gyrinus_linha_agua.png" alt="Na linha de água: só a carapaça e o topo do casco ficam à vista, com a marcação ORLA P02.2 GYRINUS gravada" loading="lazy"><figcaption><b>Na linha de água</b>Só a carapaça e o topo do casco à vista; a marcação está acima da água.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="evolucao"><div class="in">
+ <p class="k">03 · evolução</p>
+ <h2>Do P02.1 ao GYRINUS</h2>
+ <p>O redesenho troca a forma, a cor e a arquitetura das peças e mantém tudo o que foi dimensionado. O lastro passa a ser um bolbo impresso cheio de granalha de aço e epóxi, que funciona como cofragem perdida.</p>
+ <div class="pair">
+  <figure><img src="p021/render_p02_1_linha_agua.png" alt="ORLA P02.1: tubo cilíndrico branco com tampa solar laranja, asas e quilha azul-marinho" loading="lazy"><figcaption><b>P02.1 Twin Wing Propulsion</b>Tubo Ø160, tampa solar circular, varão de aço no lastro.</figcaption></figure>
+  <figure><img src="assets/render_gyrinus_estudio_claro.png" alt="ORLA P02.2 GYRINUS em estúdio claro: casco hexagonal grafite e bolbo facetado" loading="lazy"><figcaption><b>P02.2 GYRINUS</b>Casco hexagonal com 160 mm entre faces, carapaça facetada, bolbo impresso.</figcaption></figure>
+ </div>
+ <div class="scroll"><table id="comp"><thead><tr><th>Grandeza <span class="lab">[C]</span></th><th>P02.1</th><th>P02.2 GYRINUS</th><th>Diferença</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="estabilidade"><div class="in">
+ <p class="k">04 · engenharia <b>[C] a partir do CAD</b></p>
+ <h2>Endireita-se sozinha, de qualquer ângulo</h2>
+ <p>Cada peça do modelo é voxelizada; massas, centro de gravidade, volume deslocado e braço de endireitamento (GZ) saem da geometria de fabrico, com o mesmo código de equilíbrio do P02.1.</p>
+ <div class="two">
+  <div class="chart">
+   <div class="top">
+    <span class="seg" role="radiogroup" aria-label="Eixo de inclinação">
+     <input type="radio" name="eixo" id="eixoT" value="t" checked><label for="eixoT">Transversal</label>
+     <input type="radio" name="eixo" id="eixoL" value="l"><label for="eixoL">Longitudinal</label>
+    </span>
+    <span id="gzread" aria-live="polite"></span>
+   </div>
+   <svg id="gz" role="img" aria-label="Curva de braço de endireitamento GZ em função do ângulo, P02.2 e P02.1"></svg>
+  </div>
+  <div>
+   <div class="stats" id="stats"></div>
+   <h3>Onde está o peso</h3>
+   <div class="mass" id="mass" role="img"></div>
+   <div class="legend" id="massleg"></div>
+   <h3 style="margin-top:28px">Facetas planas do casco</h3>
+   <p class="soft" style="font-size:14px">Placa encastrada nas arestas, vão 88 mm, 4 mm de ASA molhado. Admissível 8 MPa <span class="lab">[H]</span>.</p>
+   <div class="scroll"><table id="facetas"><thead><tr><th>Caso</th><th class="n">kPa</th><th class="n">MPa</th><th class="n">SF</th></tr></thead><tbody></tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="fabrico"><div class="in">
+ <p class="k">05 · fabrico</p>
+ <h2>14 peças, uma impressora de mesa</h2>
+ <p>Mesa ≥ 220 × 220 mm, Z ≥ 170 mm, cerca de 2 kg de ASA, sem suportes. O bolbo imprime-se em duas metades de pé sobre o corte. Compra-se só o que não se imprime: propulsores e hélices, 4 tubos de carbono, granalha e epóxi, laminados solares, eletrónica, bateria, LED, O-rings e parafusos inox.</p>
+ <p class="soft">Clique numa linha para ver a peça no modelo.</p>
+ <div class="scroll"><table id="parts"><thead><tr><th><button data-s="peca">Peça</button></th><th><button data-s="fabrico">Perfil</button></th><th class="n"><button data-s="kg">Massa (kg)</button></th><th class="n"><button data-s="vol_cm3">Volume (cm³)</button></th><th class="n">Caixa na mesa (mm)</th></tr></thead><tbody></tbody></table></div>
+ <div class="pair">
+  <figure><img src="assets/render_gyrinus_explodida.png" alt="Vista explodida das peças do GYRINUS" loading="lazy"><figcaption><b>Vista explodida</b>Carapaça, casco em 2 segmentos colados, esterno, asas, condutas, quilha, gaiola e as 2 metades do bolbo.</figcaption></figure>
+  <figure><img src="assets/prancha_design_gyrinus.png" alt="Prancha de design do GYRINUS com o animal, as vistas, o CMF e os números principais" loading="lazy" style="object-fit:contain;background:#111417"><figcaption><b>Prancha de design</b>Animal, forma, CMF e números de verificação numa página.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="ensaios"><div class="in">
+ <p class="k">06 · o que falta provar</p>
+ <h2>Riscos e ensaios</h2>
+ <p>Nada disto foi fabricado nem ensaiado. Os números acima são cálculos sobre o CAD; estes ensaios decidem se ficam.</p>
+ <div class="cols">
+  <div><h3>Ensaios novos</h3><ol class="list" id="tests"></ol></div>
+  <div><h3>Riscos novos</h3><ol class="list" id="risks"></ol></div>
+ </div>
+ <div class="cost cut">
+  <strong id="cost">—</strong>
+  <p>Custo do protótipo, classe de estimativa <span class="lab">[E]</span>. É a lista de materiais do P02.1: o redesenho não muda a ordem de grandeza (sai o varão de aço, o bujão e 2 O-rings; entram granalha, epóxi, um LED e um segundo laminado solar pequeno) e não se recalculou. Nenhuma referência comercial está escolhida.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p class="k">fontes e etiquetas</p>
+ <dl>
+  <dt>[F]</dt><dd>facto verificado em fonte</dd>
+  <dt>[C]</dt><dd>calculado pelo projeto (aqui: hidrostática a partir do CAD build123d)</dd>
+  <dt>[H]</dt><dd>hipótese de projeto, a confirmar em ensaio</dd>
+  <dt>[E]</dt><dd>estimativa de classe</dd>
+  <dt>[D]</dt><dd>valor típico por confirmar</dd>
+ </dl>
+ <p>Todos os números desta página vêm de <span class="mono">data.json</span>, gerado por <span class="mono">p02_2/pitch/export_pitch_data.py</span> a partir de <span class="mono">p02_2/docs/resultados/</span>, do CAD e do documento de design <span class="mono">P02.2-gyrinus-design.md</span>. Ferramentas de código aberto: build123d (OpenCascade), three.js, numpy, matplotlib.</p>
+ <p>ORLA é um instrumento científico de monitorização. O aspeto é industrial e não imita equipamento militar real (R-P02.2-03).</p>
+</div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $ = id => document.getElementById(id);
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const f = (n, d = 0) => n.toLocaleString('pt-PT', {minimumFractionDigits: d, maximumFractionDigits: d});
+const D = await (await fetch('data.json')).json();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- números da página ---------- */
+const nImp = D.pecas.length;
+document.querySelector('[data-k=impressas]').textContent = nImp;
+document.querySelector('[data-k=gm]').textContent = f(D.ponto.gm_mm) + ' mm';
+$('cost').textContent = `${f(D.custo_EUR.min)}–${f(D.custo_EUR.max)} €`;
+
+/* ---------- informação das peças ---------- */
+const INFO = {
+  casco_inferior: ['Casco, segmento inferior', 'Copo hexagonal com fundo integrado, sapatas das asas (raiz NACA + reforço a 61°) e 4 passa-cascos M10. ASA maciço.'],
+  casco_superior: ['Casco, segmento superior', 'Colado ao inferior por uma junta de 15 mm. Leva a marcação gravada na faceta de proa.'],
+  carapaca: ['Carapaça', 'Hexágono alongado a vante (115 mm vs 102 mm à popa), faceta a 45°, 2 rebaixos solares e bujão com 2 O-rings.'],
+  friso_sutura: ['Sutura', 'Friso laranja de sinal entre os dois élitros solares: o único acento.'],
+  laminados_solares: ['Élitros solares', '2 laminados solares comprados, 2 strings independentes.'],
+  olho_LED: ['Olho de proa', 'LED de sinalização estanque, acima da água: marca a proa.'],
+  esterno: ['Esterno', 'Placa hexagonal sob o fundo, abas trapezoidais e raiz da quilha. Trava a rotação do casco.'],
+  asa_BB: ['Asa bombordo', 'NACA 0015 do P02.1, intermutável. Lingueta e 2 M5 são o fusível: partem antes da sapata.'],
+  asa_EB: ['Asa estibordo', 'NACA 0015 do P02.1, intermutável. Lingueta e 2 M5 são o fusível: partem antes da sapata.'],
+  longarina_CF_BB: ['Longarina de carbono', 'Tubo Ø8/6 comprado: leva a carga da ligação da asa.'],
+  longarina_CF_EB: ['Longarina de carbono', 'Tubo Ø8/6 comprado: leva a carga da ligação da asa.'],
+  conduta_BB: ['Conduta bombordo', 'Exterior hexagonal, Ø interior 50 mm, entradas chanfradas. Protege a hélice.'],
+  conduta_EB: ['Conduta estibordo', 'Exterior hexagonal, Ø interior 50 mm, entradas chanfradas. Protege a hélice.'],
+  propulsor_BB: ['Propulsor bombordo', 'Comprado. Classe do P02.1: BLDC selado Ø28; modelo por escolher.'],
+  propulsor_EB: ['Propulsor estibordo', 'Comprado. Classe do P02.1: BLDC selado Ø28; modelo por escolher.'],
+  helice_BB: ['Hélice bombordo', 'Comprada com o propulsor. Classe: 3 pás, Ø46 mm.'],
+  helice_EB: ['Hélice estibordo', 'Comprada com o propulsor. Classe: 3 pás, Ø46 mm.'],
+  quilha_segmento_superior: ['Quilha, segmento superior', 'Carenagem impressa enfiada na espinha de carbono.'],
+  quilha_segmento_inferior: ['Quilha, segmento inferior', 'Carenagem impressa enfiada na espinha de carbono.'],
+  espinha_tubos_CF: ['Espinha da quilha', '2 tubos de carbono Ø8/6 que levam a carga ao bolbo.'],
+  gaiola_sensores: ['Gaiola de sensores', 'O "olho inferior": pratos hexagonais com janelas em favo e 4 montantes hexagonais.'],
+  transdutor_envelope: ['Transdutor acústico', 'Envelope reservado para o modem ORLA-AP.'],
+  sensores_envelope: ['Sensores', 'Envelope reservado para pressão, temperatura e condutividade.'],
+  bolbo_vante: ['Bolbo, metade de vante', 'Casca ASA facetada, cheia de granalha de aço + epóxi.'],
+  bolbo_re: ['Bolbo, metade de ré', 'Casca ASA facetada, cheia de granalha de aço + epóxi.']
+};
+const kgOf = Object.fromEntries(D.massas.map(m => [m.peca, m.kg]));
+
+/* ---------- cena ---------- */
+const box = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+box.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(800, 1400, 1000); scene.add(key);
+const rim = new THREE.DirectionalLight(0xd8e6ff, 1.6); rim.position.set(-1200, 500, -1000); scene.add(rim);
+const cam = new THREE.PerspectiveCamera(28, 1, 10, 20000);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = !reduce; ctl.autoRotateSpeed = 1.2; ctl.minDistance = 500; ctl.maxDistance = 5000;
+const C = new THREE.Vector3(0, -20, 0);
+let R0 = 1750;
+const view = (az, elv, r = 1750) => { az *= Math.PI / 180; elv *= Math.PI / 180; if (box.clientWidth / box.clientHeight < 0.85) r *= 1.2;
+  R0 = r; ctl.target.copy(C);
+  cam.position.set(C.x + r * Math.cos(elv) * Math.cos(az), C.y + r * Math.sin(elv), C.z - r * Math.cos(elv) * Math.sin(az)); ctl.update(); };
+view(35, 14);
+
+const water = new THREE.Mesh(new THREE.PlaneGeometry(1300, 1300), new THREE.MeshPhysicalMaterial({color: 0x0e2a30, transparent: true, opacity: 0.55, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false}));
+water.rotation.x = -Math.PI / 2; water.position.y = D.ponto.z_wl_mm; water.renderOrder = 2; scene.add(water);
+
+// etiquetas: coordenadas do CAD (x vante, y bombordo, z cima) → cena (x, z, −y)
+const TAGS = [['Élitros solares', [0, 340, 0]], ['Olho de proa', [118, 309, 0]], ['Propulsor', [0, 25, -175]], ['Linha de água', [150, D.ponto.z_wl_mm, 150]], ['Gaiola de sensores', [50, -154, 0]], ['Bolbo de lastro', [60, -301, 0]]];
+const tagEls = TAGS.map(([t]) => $('tags').appendChild(el('span', 'tag', t)));
+let root = null, showTags = true, exploded = 0;
+const parts = {};          // nome → {node, meshes[]}
+function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(box); size();
+function frame() {
+  ctl.update(); renderer.render(scene, cam);
+  const w = box.clientWidth, h = box.clientHeight;
+  TAGS.forEach(([, p], i) => { const v = new THREE.Vector3(...p).project(cam), e = tagEls[i];
+    e.style.display = showTags && root && exploded === 0 && v.z < 1 ? '' : 'none';
+    e.style.left = (v.x + 1) / 2 * w + 'px'; e.style.top = (1 - v.y) / 2 * h + 'px'; });
+  requestAnimationFrame(frame);
+}
+frame();
+
+const sig = new THREE.Color(0xff5c00);
+function setCor(v) {
+  const alt = D.cmf_nevoeiro.grafite;
+  for (const [n, p] of Object.entries(parts)) {
+    if (D.material_peca[n]?.cmf !== 'grafite') continue;
+    for (const m of p.meshes) m.userData.mat.color.setRGB(...(v === 'nevoeiro' ? alt : D.cmf.grafite.rgb), THREE.SRGBColorSpace);  // CMF em sRGB
+  }
+}
+let focus = null, ghost = false;
+function apply() {
+  for (const [n, p] of Object.entries(parts)) {
+    const on = focus?.has(n);
+    for (const m of p.meshes) {
+      const mt = m.userData.mat;
+      mt.emissive.copy(on ? sig : m.userData.em); mt.emissiveIntensity = on ? 0.35 : m.userData.ei;
+      const g = ghost && focus && !on;
+      mt.transparent = g; mt.opacity = g ? 0.1 : 1; mt.depthWrite = !g;
+      if (m.userData.edge) m.userData.edge.visible = !g;
+    }
+  }
+}
+function showPart(n) {
+  const p = $('part');
+  if (!n) { p.hidden = true; return; }
+  const [t, d] = INFO[n] || [n, ''];
+  p.replaceChildren(el('b', '', t), document.createTextNode(d));
+  if (kgOf[n] != null) p.append(el('small', '', `${f(kgOf[n], 3)} kg · ${D.massas.find(m => m.peca === n).origem}`));
+  p.hidden = false;
+}
+window.gyrFocus = (names, withGhost, info) => { focus = names ? new Set(names) : null; ghost = !!withGhost; apply(); showPart(info || null); };
+
+async function loadModel() {
+  // o modelo vem em JSON (glTF + binário em base64) e volta a ser montado como GLB
+  const r = await fetch('modelo_gyrinus.json');
+  if (!r.ok) throw new Error(r.status);
+  const rd = r.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+    $('load').textContent = `A carregar o modelo 3D… ${(got / 1048576).toFixed(1)} MB`; }
+  const o = JSON.parse(await new Blob(chunks).text());
+  const bs = atob(o.bin), bin = new Uint8Array(bs.length);
+  for (let i = 0; i < bs.length; i++) bin[i] = bs.charCodeAt(i);
+  const js = new TextEncoder().encode(JSON.stringify(o.gltf));
+  const jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
+  const glb = new Uint8Array(28 + jl + bl), dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); glb.fill(0x20, 20, 20 + jl); glb.set(js, 20);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); glb.set(bin, 28 + jl);
+  const g = await new GLTFLoader().parseAsync(glb.buffer, '');
+  root = g.scene; root.scale.setScalar(1000);          // o glTF do build123d está em metros, Y para cima
+  root.traverse(m => { if (!m.isMesh) return;
+    let n = m; while (n && !D.material_peca[n.name]) n = n.parent;
+    if (!n) return;
+    const s = D.material_peca[n.name];
+    const mat = new THREE.MeshPhysicalMaterial({color: m.material.color.clone(), roughness: s.rough, metalness: s.metal,
+      clearcoat: s.clearcoat || 0, clearcoatRoughness: 0.15, side: THREE.DoubleSide,
+      emissive: s.emissive ? m.material.color.clone() : new THREE.Color(0), emissiveIntensity: s.emissive || 0});
+    m.material = mat; m.userData = {mat, em: mat.emissive.clone(), ei: mat.emissiveIntensity};
+    if (s.edges) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), new THREE.LineBasicMaterial({color: 0x6b7178, transparent: true, opacity: 0.5}));
+      m.add(l); m.userData.edge = l; }
+    (parts[n.name] ||= {node: n, meshes: [], base: n.position.clone()}).meshes.push(m);
+  });
+  scene.add(root);
+  setCor(document.querySelector('input[name=cor]:checked').value); explode(+$('explode').value); apply();
+  $('poster').style.opacity = 0; $('load').remove();
+}
+loadModel().catch(() => { $('load').textContent = 'Modelo 3D indisponível; imagem estática.'; });
+
+function explode(v) {
+  exploded = v;
+  for (const [n, p] of Object.entries(parts)) {
+    const d = D.explodida_mm[n] || [0, 0, 0];
+    p.node.position.set(p.base.x + d[0] / 1000 * v / 100, p.base.y + d[1] / 1000 * v / 100, p.base.z + d[2] / 1000 * v / 100);
+  }
+  // afasta a câmara para a vista explodida caber
+  const dir = cam.position.clone().sub(ctl.target); dir.setLength(R0 * (1 + 0.45 * v / 100)); cam.position.copy(ctl.target).add(dir);
+}
+$('explode').addEventListener('input', e => explode(+e.target.value));
+document.querySelectorAll('input[name=cor]').forEach(r => r.addEventListener('change', () => setCor(r.value)));
+
+const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!root || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mv, cam);
+  const hit = ray.intersectObjects(Object.values(parts).flatMap(p => p.meshes.filter(m => m.userData.mat.opacity === 1)), false)[0];
+  clearTraits();
+  if (!hit) { window.gyrFocus(null); return; }
+  let n = hit.object; while (n && !parts[n.name]) n = n.parent;
+  window.gyrFocus([n.name], false, n.name);
+});
+const tog = (id, fn) => $(id).addEventListener('click', () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); fn(on); });
+tog('bWater', on => water.visible = on);
+tog('bTags', on => showTags = on);
+tog('bSpin', on => ctl.autoRotate = on);
+$('bSide').onclick = () => view(90, 4);
+$('bFront').onclick = () => view(0, 4);
+$('bTop').onclick = () => view(0, 89, 1300);
+const toModel = () => { const r = $('viewer').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $('viewer').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); };
+
+/* ---------- biomimética ---------- */
+const traitBtns = D.biomimetica.map((t, i) => {
+  const b = el('button', 'trait cut'); b.setAttribute('aria-pressed', 'false');
+  b.append(el('span', 'n', String(i + 1).padStart(2, '0')), el('h3', '', t.titulo), el('p', '', t.animal), el('p', '', '→ ' + t.produto), el('span', '', 'VER NO MODELO'));
+  b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; clearTraits(); b.setAttribute('aria-pressed', on);
+    window.gyrFocus(on ? t.pecas : null, on); if (on) toModel(); };
+  $('traits').append(b); return b;
+});
+function clearTraits() { traitBtns.forEach(b => b.setAttribute('aria-pressed', 'false')); }
+
+/* ---------- CMF ---------- */
+for (const k of ['grafite', 'preto', 'sinal', 'solar']) {
+  const c = D.cmf[k], d = el('div', 'sw cut'), sw = el('i');
+  sw.style.background = `rgb(${c.rgb.map(x => Math.round(x * 255)).join(',')})`;
+  d.append(sw, el('b', '', {grafite: 'Grafite', preto: 'Preto', sinal: 'Laranja de sinal', solar: 'Solar'}[k]), el('p', '', c.desc), el('p', 'mono', `rugosidade ${f(c.rough, 2)}`));
+  $('cmf').append(d);
+}
+
+/* ---------- comparação ---------- */
+const dec = t => t.replace(/(\d)\.(\d)/g, '$1,$2');   // tabelas do relatório em ponto decimal → pt-PT
+for (const r of D.comparacao) {
+  const tr = el('tr'); tr.append(el('td', '', r.grandeza), el('td', '', dec(r.p021)), el('td', 'v22', dec(r.p022)), el('td', 'soft', dec(r.dif)));
+  $('comp').tBodies[0].append(tr);
+}
+
+/* ---------- estabilidade ---------- */
+const gmax = D.gz.reduce((a, b) => b.t22 > a.t22 ? b : a);
+const st = [[f(D.ponto.gm_mm) + ' mm', 'GM (P02.1: 172 mm)'], [f(gmax.t22) + ' mm', `GZ máximo, a ${f(gmax.ang)}°`],
+  [f(D.ponto.massa_kg, 2) + ' kg', 'deslocamento total'], [f(D.ponto.cb_mm - D.ponto.cg_mm) + ' mm', 'CG abaixo do centro de impulsão']];
+for (const [a, b] of st) { const d = el('div', 'cut'); d.append(el('strong', '', a), el('span', '', b)); $('stats').append(d); }
+for (const r of D.facetas) { const tr = el('tr'); tr.append(el('td', '', r.caso), el('td', 'n', f(r.kPa, 1)), el('td', 'n', f(r.MPa, 2)), el('td', 'n v22', f(r.SF, 1))); $('facetas').tBodies[0].append(tr); }
+
+const NS = 'http://www.w3.org/2000/svg', svg = $('gz');
+const sv = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+let axis = 't';
+function gz() {
+  svg.replaceChildren();
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 340, L = 44, R = W < 420 ? 14 : 70, T = 12, B = 34;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const x = a => L + a / 180 * (W - L - R), y = v => T + (1 - v / 275) * (H - T - B);
+  const css = getComputedStyle(document.body), soft = css.getPropertyValue('--soft'), line = css.getPropertyValue('--line'), p21 = css.getPropertyValue('--p21');
+  for (let v = 0; v <= 250; v += 50) { sv('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: line});
+    sv('text', {x: L - 8, y: y(v) + 4, 'text-anchor': 'end', fill: soft, 'font-size': 12, 'font-family': 'IBM Plex Mono'}).textContent = v; }
+  for (let a = 0; a <= 180; a += 30) sv('text', {x: x(a), y: H - 12, 'text-anchor': 'middle', fill: soft, 'font-size': 12, 'font-family': 'IBM Plex Mono'}).textContent = a + '°';
+  sv('text', {x: L, y: T + 2, fill: soft, 'font-size': 11, 'font-family': 'IBM Plex Mono', dy: 10, dx: 6}).textContent = 'GZ (mm)';
+  const k22 = axis + '22', k21 = axis + '21';
+  const path = k => 'M' + D.gz.map(p => `${x(p.ang)},${y(p[k])}`).join('L');
+  sv('path', {d: path(k21), fill: 'none', stroke: p21, 'stroke-width': 2, 'stroke-dasharray': '5 4'});
+  sv('path', {d: path(k22), fill: 'none', stroke: '#ff5c00', 'stroke-width': 2.5});
+  for (const p of D.gz) sv('circle', {cx: x(p.ang), cy: y(p[k22]), r: 3, fill: '#ff5c00'});
+  const g120 = D.gz.find(p => p.ang === 120), g150 = D.gz.find(p => p.ang === 150);
+  if (R > 20) { sv('text', {x: x(120) + 10, y: y(g120[k22]) - 6, fill: 'currentColor', 'font-size': 12, 'font-weight': 600}).textContent = 'P02.2';
+    sv('text', {x: x(150) - 12, y: y(g150[k21]) + 4, 'text-anchor': 'end', fill: p21, 'font-size': 12}).textContent = 'P02.1'; }
+  const cur = sv('line', {y1: T, y2: H - B, stroke: soft, 'stroke-width': 1, visibility: 'hidden'});
+  const dot = sv('circle', {r: 5, fill: 'none', stroke: '#ff5c00', 'stroke-width': 2, visibility: 'hidden'});
+  const read = p => { $('gzread').textContent = `${f(p.ang)}° · P02.2 ${f(p[k22], 1)} mm · P02.1 ${f(p[k21], 1)} mm`;
+    cur.setAttribute('x1', x(p.ang)); cur.setAttribute('x2', x(p.ang)); cur.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', x(p.ang)); dot.setAttribute('cy', y(p[k22])); dot.setAttribute('visibility', 'visible'); };
+  svg.onpointermove = e => { const r = svg.getBoundingClientRect(), a = ((e.clientX - r.left) / r.width * W - L) / (W - L - R) * 180;
+    read(D.gz.reduce((b, p) => Math.abs(p.ang - a) < Math.abs(b.ang - a) ? p : b)); };
+  read(gmax);
+}
+document.querySelectorAll('input[name=eixo]').forEach(r => r.addEventListener('change', () => { axis = r.value; gz(); }));
+new ResizeObserver(gz).observe(svg);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', gz);
+
+/* ---------- massas ---------- */
+const grp = [['Lastro: granalha + epóxi', m => /4900/.test(m.origem), '#ff5c00'],
+  ['Impresso em ASA', m => /ASA/.test(m.origem), '#6b7680'],
+  ['Comprado: eletrónica, bateria, propulsores, sensores', m => /comprado|P02\.1/.test(m.origem), '#a9b2ba'],
+  ['Tubos de carbono', m => /CF/.test(m.origem), '#3a4047']];
+const tot = D.ponto.massa_kg, used = new Set();
+const sums = grp.map(([nome, fn, c]) => { let s = 0; for (const m of D.massas) if (!used.has(m) && fn(m)) { used.add(m); s += m.kg; } return [nome, s, c]; });
+for (const [nome, s, c] of sums) {
+  const i = el('i'); i.style.flex = s; i.style.background = c; i.title = `${nome}: ${f(s, 2)} kg`; $('mass').append(i);
+  const l = el('span', '', nome); l.style.setProperty('--c', c); l.append(el('em', '', `${f(s, 2)} kg · ${f(s / tot * 100)} %`)); $('massleg').append(l);
+}
+$('mass').setAttribute('aria-label', sums.map(([n, s]) => `${n} ${f(s, 2)} kg`).join('; '));
+
+/* ---------- peças ---------- */
+let sortK = null, sortDir = 1;
+function partsTable() {
+  const rows = [...D.pecas];
+  if (sortK) rows.sort((a, b) => (typeof a[sortK] === 'number' ? a[sortK] - b[sortK] : String(a[sortK]).localeCompare(b[sortK], 'pt')) * sortDir);
+  const tb = $('parts').tBodies[0]; tb.replaceChildren();
+  for (const p of rows) {
+    const tr = el('tr'); tr.tabIndex = 0;
+    tr.append(el('td', '', (INFO[p.peca] || [p.peca])[0]), el('td', 'soft', p.fabrico), el('td', 'n', p.kg != null ? f(p.kg, 3) : '—'), el('td', 'n', f(p.vol_cm3, 1)), el('td', 'n', p.caixa.replace(/×/g, ' × ')));
+    const go = () => { clearTraits(); window.gyrFocus([p.peca], true, p.peca); toModel(); };
+    tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    tb.append(tr);
+  }
+}
+document.querySelectorAll('#parts th button').forEach(b => b.onclick = () => { const k = b.dataset.s; sortDir = sortK === k ? -sortDir : (k === 'kg' || k === 'vol_cm3' ? -1 : 1); sortK = k; partsTable(); });
+partsTable();
+const kgImp = D.pecas.reduce((s, p) => s + (p.kg || 0), 0);
+$('parts').insertAdjacentHTML('beforeend', `<tfoot><tr><td colspan="2"><b>Total impresso</b> <span class="lab">[C] bolbo sem enchimento</span></td><td class="n"><b>${f(kgImp, 2)}</b></td><td colspan="2"></td></tr></tfoot>`);
+
+/* ---------- riscos e ensaios ---------- */
+for (const t of D.ensaios) { const li = el('li'); li.append(el('b', '', t.id), document.createTextNode(t.ensaio), el('span', '', 'Critério: ' + t.criterio)); $('tests').append(li); }
+for (const r of D.riscos) { const li = el('li'); li.append(el('b', '', r.id), document.createTextNode(r.risco), el('span', '', 'Mitigação: ' + r.mitigacao)); $('risks').append(li); }
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

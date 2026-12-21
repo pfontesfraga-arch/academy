@@ -5,7 +5,7 @@
 ## 1. Ponto de projeto (herdado do P02.1)
 
 * Linha de água de projeto z = **234 mm** (a mesma do P02.1): a imersão dos propulsores, que a fixa, não muda — os propulsores, as asas e o plano das asas estão nas mesmas cotas.
-* Enchimento do bolbo resolvido pelo equilíbrio: **3.29 kg** de granalha de aço + epóxi (ρ 4900 kg/m³ [H]) → bolbo hexagonal de 60 mm entre faces, corpo de **215 mm** + pontas 45/60 mm.
+* Enchimento do bolbo resolvido pelo equilíbrio: **3.29 kg** de granalha de aço + epóxi (ρ 4900 kg/m³ [H]) → bolbo hexagonal de 60 mm entre faces, corpo de **217 mm** + pontas 45/60 mm.
 
 ## 2. Massas (do CAD) e centros
 
@@ -37,27 +37,27 @@
 | Fixações inox A4 | 0.080 | 20 | P02.1 / [H] |
 | Transdutor acústico (comunicação ORLA-AP), na gaiola | 0.150 | -172 | P02.1 / [H] |
 | Sensores (P, T, condutividade) na gaiola | 0.150 | -120 | P02.1 / [H] |
-| bolbo_lastro | 0.148 | -301 | CAD × ASA maciço |
-| Enchimento do bolbo: granalha de aço + epóxi | 3.265 | -301 | CAD × 4900 kg/m³ [H] |
-| **Total** | **6.72** | **-117** | |
+| bolbo_lastro | 0.149 | -301 | CAD × ASA maciço |
+| Enchimento do bolbo: granalha de aço + epóxi | 3.291 | -301 | CAD × 4900 kg/m³ [H] |
+| **Total** | **6.74** | **-118** | |
 
-* Deslocamento 6.72 kg (6.55 L); CG z = -117 mm; CB z = 53 mm (CG 170 mm abaixo do CB).
-* **GM ≈ 176 mm** (da inclinação da curva GZ a 5°).
+* Deslocamento 6.74 kg (6.58 L); CG z = -118 mm; CB z = 53 mm (CG 171 mm abaixo do CB).
+* **GM ≈ 177 mm** (da inclinação da curva GZ a 5°).
 
 ## 3. Estabilidade e autorrecuperação (P02.2 vs P02.1, mesmo código)
 
 | Ângulo (°) | GZ transv. P02.2 (mm) | GZ transv. P02.1 (mm) | GZ long. P02.2 (mm) | GZ long. P02.1 (mm) |
 |---:|---:|---:|---:|---:|
 | 0 | +0.1 | -0.0 | +0.6 | -0.1 |
-| 5 | +15.4 | +15.0 | +15.9 | +14.9 |
-| 10 | +30.6 | +29.9 | +31.1 | +29.9 |
-| 20 | +60.3 | +59.1 | +60.8 | +59.0 |
-| 30 | +88.4 | +86.6 | +88.8 | +86.6 |
-| 45 | +127.0 | +125.1 | +128.2 | +125.0 |
-| 60 | +161.8 | +158.6 | +159.9 | +155.7 |
-| 90 | +212.0 | +208.9 | +230.4 | +217.1 |
-| 120 | +249.7 | +227.5 | +250.1 | +228.6 |
-| 150 | +143.2 | +131.1 | +144.7 | +132.9 |
+| 5 | +15.5 | +15.0 | +16.0 | +14.9 |
+| 10 | +30.7 | +29.9 | +31.3 | +29.9 |
+| 20 | +60.6 | +59.1 | +61.1 | +59.0 |
+| 30 | +88.8 | +86.6 | +89.3 | +86.6 |
+| 45 | +128.1 | +125.1 | +128.5 | +125.0 |
+| 60 | +162.5 | +158.6 | +160.6 | +155.7 |
+| 90 | +212.4 | +208.9 | +230.9 | +217.1 |
+| 120 | +250.0 | +227.5 | +250.4 | +228.6 |
+| 150 | +143.3 | +131.1 | +144.8 | +132.9 |
 | 170 | +48.7 | +44.4 | +49.7 | +46.1 |
 | 175 | +24.2 | +22.3 | +24.4 | +23.0 |
 
@@ -68,14 +68,14 @@
 | Grandeza | P02.1 | P02.2 GYRINUS | Diferença |
 |---|---|---|---|
 | Linha de água / imersão dos propulsores | 234 mm | 234 mm | igual (critério de projeto) |
-| Deslocamento | 6.02 kg | 6.72 kg | +12 % |
+| Deslocamento | 6.02 kg | 6.74 kg | +12 % |
 | Lastro | 2.63 kg (varão de aço comprado) | 3.29 kg (granalha no bolbo impresso) |  |
-| GM | 172 mm | 176 mm | +2 % |
+| GM | 172 mm | 177 mm | +3 % |
 | GZ máximo | 227 mm a 120° | 250 mm a 120° |  |
 | Área ao vento de través (acima da LA) | 144 cm² | 173 cm² | +21 % [C, aprox.] |
 | Peças impressas (ASA) | 16 peças, ≈ 2,19 kg (BOM P02.1) | 14 peças, 1.98 kg |  |
 | Vedações (O-rings) do corpo | 4 (2 tampas) | 2 (só a carapaça) | o fundo passa a ser integral |
-| Comprimento do lastro (com pontas) | ≈ 251 mm (varão 171 + cones 34/46) | 320 mm | granalha é menos densa que o aço maciço |
+| Comprimento do lastro (com pontas) | ≈ 251 mm (varão 171 + cones 34/46) | 322 mm | granalha é menos densa que o aço maciço |
 
 ## 5. Estrutura das facetas planas do casco
 

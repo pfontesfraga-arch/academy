@@ -442,7 +442,11 @@ def bulb_L_for_mass(m_fill_kg):
     tips = (BU["nose"] + BU["tail"]) * A * (1 + k + k * k) / 3          # troncos de pirâmide
     v_needed = m_fill_kg / BU["rho_fill"] * 1e9
     del a
-    return max((v_needed - tips) / A + 2 * BU["wall"], 40.0)
+    L = max((v_needed - tips) / A + 2 * BU["wall"], 40.0)
+    # a fórmula dos troncos é aproximada (fundo plano, chanfros): acerta-se pelo volume do próprio sólido de enchimento
+    for _ in range(3):
+        L += (v_needed - bulb_fill(L).volume) / A
+    return L
 
 
 # ======================================================================== montagem
@@ -573,7 +577,7 @@ def write_cmf(parts, path=os.path.join(os.path.dirname(HERE), "render", "cmf.jso
     spec = {}
     for n, (_, col, _) in parts.items():
         _, rough, metal, _ = G.CMF[col]
-        d = dict(rough=rough, metal=metal, edges=n.startswith(FACETED))
+        d = dict(cmf=col, rough=rough, metal=metal, edges=n.startswith(FACETED))
         if col == "solar":
             d["clearcoat"] = 1.0
         if col == "sinal":

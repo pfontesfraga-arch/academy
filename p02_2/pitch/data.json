@@ -1,0 +1,940 @@
+{
+ "fonte": "gerado por p02_2/pitch/export_pitch_data.py a partir de resultados/gyrinus_*.md, gyrinus_params, render/cmf.json, cad/gyrinus.py (EXPLODE), documento de design e BOM do P02.1",
+ "ponto": {
+  "z_wl_mm": 234.0,
+  "massa_kg": 6.74,
+  "cg_mm": -118.0,
+  "cb_mm": 53.0,
+  "gm_mm": 177.0,
+  "lastro_kg": 3.29,
+  "caixa_mm": "322 × 408 × 654"
+ },
+ "massas": [
+  {
+   "peca": "casco_inferior",
+   "kg": 0.709,
+   "z_mm": 45.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "casco_superior",
+   "kg": 0.366,
+   "z_mm": 236.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "carapaca",
+   "kg": 0.325,
+   "z_mm": 311.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "friso_sutura",
+   "kg": 0.002,
+   "z_mm": 323.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "laminados_solares",
+   "kg": 0.07,
+   "z_mm": 323.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "olho_LED",
+   "kg": 0.01,
+   "z_mm": 309.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "esterno",
+   "kg": 0.148,
+   "z_mm": -5.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "asa_BB",
+   "kg": 0.023,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "asa_EB",
+   "kg": 0.023,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "longarina_CF_BB",
+   "kg": 0.002,
+   "z_mm": 25.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "longarina_CF_EB",
+   "kg": 0.002,
+   "z_mm": 25.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "conduta_BB",
+   "kg": 0.038,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "conduta_EB",
+   "kg": 0.038,
+   "z_mm": 25.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "propulsor_BB",
+   "kg": 0.12,
+   "z_mm": 25.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "propulsor_EB",
+   "kg": 0.12,
+   "z_mm": 25.0,
+   "origem": "comprado, classe P02.1 [H]"
+  },
+  {
+   "peca": "quilha_segmento_superior",
+   "kg": 0.056,
+   "z_mm": -53.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "gaiola_sensores",
+   "kg": 0.048,
+   "z_mm": -154.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "quilha_segmento_inferior",
+   "kg": 0.054,
+   "z_mm": -236.0,
+   "origem": "CAD × ASA enchimento 60%"
+  },
+  {
+   "peca": "espinha_tubos_CF",
+   "kg": 0.019,
+   "z_mm": -145.0,
+   "origem": "CAD × CF 1550 kg/m³"
+  },
+  {
+   "peca": "Bateria 3S2P 18650 + BMS + suporte",
+   "kg": 0.34,
+   "z_mm": 45.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Eletrónica V0.1 + GNSS + LTE-M/LoRa + IMU + MPPT",
+   "kg": 0.2,
+   "z_mm": 120.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "2× ESC bidirecional",
+   "kg": 0.06,
+   "z_mm": 90.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Cablagem, conectores IP68, dessecante",
+   "kg": 0.15,
+   "z_mm": 80.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Fixações inox A4",
+   "kg": 0.08,
+   "z_mm": 20.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Transdutor acústico (comunicação ORLA-AP), na gaiola",
+   "kg": 0.15,
+   "z_mm": -172.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "Sensores (P, T, condutividade) na gaiola",
+   "kg": 0.15,
+   "z_mm": -120.0,
+   "origem": "P02.1 / [H]"
+  },
+  {
+   "peca": "bolbo_lastro",
+   "kg": 0.149,
+   "z_mm": -301.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "Enchimento do bolbo: granalha de aço + epóxi",
+   "kg": 3.291,
+   "z_mm": -301.0,
+   "origem": "CAD × 4900 kg/m³ [H]"
+  }
+ ],
+ "gz": [
+  {
+   "ang": 0.0,
+   "t22": 0.1,
+   "t21": -0.0,
+   "l22": 0.6,
+   "l21": -0.1
+  },
+  {
+   "ang": 5.0,
+   "t22": 15.5,
+   "t21": 15.0,
+   "l22": 16.0,
+   "l21": 14.9
+  },
+  {
+   "ang": 10.0,
+   "t22": 30.7,
+   "t21": 29.9,
+   "l22": 31.3,
+   "l21": 29.9
+  },
+  {
+   "ang": 20.0,
+   "t22": 60.6,
+   "t21": 59.1,
+   "l22": 61.1,
+   "l21": 59.0
+  },
+  {
+   "ang": 30.0,
+   "t22": 88.8,
+   "t21": 86.6,
+   "l22": 89.3,
+   "l21": 86.6
+  },
+  {
+   "ang": 45.0,
+   "t22": 128.1,
+   "t21": 125.1,
+   "l22": 128.5,
+   "l21": 125.0
+  },
+  {
+   "ang": 60.0,
+   "t22": 162.5,
+   "t21": 158.6,
+   "l22": 160.6,
+   "l21": 155.7
+  },
+  {
+   "ang": 90.0,
+   "t22": 212.4,
+   "t21": 208.9,
+   "l22": 230.9,
+   "l21": 217.1
+  },
+  {
+   "ang": 120.0,
+   "t22": 250.0,
+   "t21": 227.5,
+   "l22": 250.4,
+   "l21": 228.6
+  },
+  {
+   "ang": 150.0,
+   "t22": 143.3,
+   "t21": 131.1,
+   "l22": 144.8,
+   "l21": 132.9
+  },
+  {
+   "ang": 170.0,
+   "t22": 48.7,
+   "t21": 44.4,
+   "l22": 49.7,
+   "l21": 46.1
+  },
+  {
+   "ang": 175.0,
+   "t22": 24.2,
+   "t21": 22.3,
+   "l22": 24.4,
+   "l21": 23.0
+  }
+ ],
+ "comparacao": [
+  {
+   "grandeza": "Linha de água / imersão dos propulsores",
+   "p021": "234 mm",
+   "p022": "234 mm",
+   "dif": "igual (critério de projeto)"
+  },
+  {
+   "grandeza": "Deslocamento",
+   "p021": "6.02 kg",
+   "p022": "6.74 kg",
+   "dif": "+12 %"
+  },
+  {
+   "grandeza": "Lastro",
+   "p021": "2.63 kg (varão de aço comprado)",
+   "p022": "3.29 kg (granalha no bolbo impresso)",
+   "dif": ""
+  },
+  {
+   "grandeza": "GM",
+   "p021": "172 mm",
+   "p022": "177 mm",
+   "dif": "+3 %"
+  },
+  {
+   "grandeza": "GZ máximo",
+   "p021": "227 mm a 120°",
+   "p022": "250 mm a 120°",
+   "dif": ""
+  },
+  {
+   "grandeza": "Área ao vento de través (acima da LA)",
+   "p021": "144 cm²",
+   "p022": "173 cm²",
+   "dif": "+21 % [C, aprox.]"
+  },
+  {
+   "grandeza": "Peças impressas (ASA)",
+   "p021": "16 peças, ≈ 2,19 kg (BOM P02.1)",
+   "p022": "14 peças, 1.98 kg",
+   "dif": ""
+  },
+  {
+   "grandeza": "Vedações (O-rings) do corpo",
+   "p021": "4 (2 tampas)",
+   "p022": "2 (só a carapaça)",
+   "dif": "o fundo passa a ser integral"
+  },
+  {
+   "grandeza": "Comprimento do lastro (com pontas)",
+   "p021": "≈ 251 mm (varão 171 + cones 34/46)",
+   "p022": "322 mm",
+   "dif": "granalha é menos densa que o aço maciço"
+  }
+ ],
+ "facetas": [
+  {
+   "caso": "operação (base a 234 mm)",
+   "kPa": 2.4,
+   "MPa": 0.57,
+   "SF": 14.1,
+   "flecha_mm": 0.05
+  },
+  {
+   "caso": "projeto (coluna de 1 m)",
+   "kPa": 10.1,
+   "MPa": 2.42,
+   "SF": 3.3,
+   "flecha_mm": 0.21
+  }
+ ],
+ "pecas": [
+  {
+   "peca": "casco_inferior",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 662.6,
+   "caixa": "182×208×165",
+   "kg": 0.709
+  },
+  {
+   "peca": "casco_superior",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 342.3,
+   "caixa": "182×160×150",
+   "kg": 0.366
+  },
+  {
+   "peca": "carapaca",
+   "fabrico": "impresso",
+   "vol_cm3": 506.5,
+   "caixa": "213×176×42",
+   "kg": 0.325
+  },
+  {
+   "peca": "friso_sutura",
+   "fabrico": "impresso",
+   "vol_cm3": 1.5,
+   "caixa": "205×4×2",
+   "kg": 0.002
+  },
+  {
+   "peca": "esterno",
+   "fabrico": "impresso",
+   "vol_cm3": 230.9,
+   "caixa": "182×184×16",
+   "kg": 0.148
+  },
+  {
+   "peca": "asa_BB",
+   "fabrico": "impresso",
+   "vol_cm3": 36.3,
+   "caixa": "93×66×14",
+   "kg": 0.023
+  },
+  {
+   "peca": "asa_EB",
+   "fabrico": "impresso",
+   "vol_cm3": 36.3,
+   "caixa": "93×66×14",
+   "kg": 0.023
+  },
+  {
+   "peca": "conduta_BB",
+   "fabrico": "impresso",
+   "vol_cm3": 58.7,
+   "caixa": "65×58×60",
+   "kg": 0.038
+  },
+  {
+   "peca": "conduta_EB",
+   "fabrico": "impresso",
+   "vol_cm3": 58.7,
+   "caixa": "65×58×60",
+   "kg": 0.038
+  },
+  {
+   "peca": "quilha_segmento_superior",
+   "fabrico": "impresso",
+   "vol_cm3": 86.9,
+   "caixa": "116×74×16",
+   "kg": 0.056
+  },
+  {
+   "peca": "gaiola_sensores",
+   "fabrico": "impresso",
+   "vol_cm3": 74.0,
+   "caixa": "118×70×110",
+   "kg": 0.048
+  },
+  {
+   "peca": "quilha_segmento_inferior",
+   "fabrico": "impresso",
+   "vol_cm3": 84.6,
+   "caixa": "116×72×16",
+   "kg": 0.054
+  },
+  {
+   "peca": "bolbo_vante",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 68.4,
+   "caixa": "60×69×154",
+   "kg": 0.073
+  },
+  {
+   "peca": "bolbo_re",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 70.9,
+   "caixa": "60×69×169",
+   "kg": 0.076
+  }
+ ],
+ "cmf": {
+  "grafite": {
+   "rgb": [
+    0.17,
+    0.18,
+    0.19
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "desc": "ASA cinzento-escuro mate (casco, carapaça, bolbo)"
+  },
+  "preto": {
+   "rgb": [
+    0.055,
+    0.058,
+    0.062
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "desc": "ASA preto mate (asas, condutas, quilha, gaiola, esterno)"
+  },
+  "sinal": {
+   "rgb": [
+    1.0,
+    0.36,
+    0.0
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "desc": "ASA laranja de sinal (friso da sutura, olho de proa) — único acento"
+  },
+  "solar": {
+   "rgb": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "rough": 0.18,
+   "metal": 0.2,
+   "desc": "laminado solar (comprado)"
+  },
+  "carbono": {
+   "rgb": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rough": 0.35,
+   "metal": 0.1,
+   "desc": "tubo de carbono (comprado)"
+  },
+  "motor": {
+   "rgb": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "rough": 0.45,
+   "metal": 0.6,
+   "desc": "propulsor comprado"
+  },
+  "helice": {
+   "rgb": [
+    0.09,
+    0.09,
+    0.1
+   ],
+   "rough": 0.4,
+   "metal": 0.1,
+   "desc": "hélice comprada"
+  },
+  "sensor": {
+   "rgb": [
+    0.45,
+    0.48,
+    0.52
+   ],
+   "rough": 0.4,
+   "metal": 0.5,
+   "desc": "envelope de sensor (comprado)"
+  }
+ },
+ "cmf_nevoeiro": {
+  "grafite": [
+   0.62,
+   0.64,
+   0.66
+  ]
+ },
+ "material_peca": {
+  "casco_inferior": {
+   "cmf": "grafite",
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "casco_superior": {
+   "cmf": "grafite",
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "carapaca": {
+   "cmf": "grafite",
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "friso_sutura": {
+   "cmf": "sinal",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": true,
+   "emissive": 0.25
+  },
+  "laminados_solares": {
+   "cmf": "solar",
+   "rough": 0.18,
+   "metal": 0.2,
+   "edges": false,
+   "clearcoat": 1.0
+  },
+  "olho_LED": {
+   "cmf": "sinal",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  },
+  "esterno": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "asa_BB": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "asa_EB": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "longarina_CF_BB": {
+   "cmf": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "longarina_CF_EB": {
+   "cmf": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "conduta_BB": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "conduta_EB": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "propulsor_BB": {
+   "cmf": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "propulsor_EB": {
+   "cmf": "motor",
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "helice_BB": {
+   "cmf": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "helice_EB": {
+   "cmf": "helice",
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "quilha_segmento_superior": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "gaiola_sensores": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "quilha_segmento_inferior": {
+   "cmf": "preto",
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "espinha_tubos_CF": {
+   "cmf": "carbono",
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "transdutor_envelope": {
+   "cmf": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "sensores_envelope": {
+   "cmf": "sensor",
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "bolbo_vante": {
+   "cmf": "grafite",
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "bolbo_re": {
+   "cmf": "grafite",
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  }
+ },
+ "biomimetica": [
+  {
+   "titulo": "Corpo",
+   "animal": "Corpo oval, rígido, liso e escuro, que flutua na película de água",
+   "produto": "Casco hexagonal grafite + carapaça facetada que fica toda acima da linha de água",
+   "pecas": [
+    "casco_inferior",
+    "casco_superior",
+    "carapaca"
+   ]
+  },
+  {
+   "titulo": "Élitros",
+   "animal": "Élitros: dois escudos simétricos unidos por uma sutura",
+   "produto": "Carapaça com 2 laminados solares (2 strings independentes) separados por uma sutura com friso laranja",
+   "pecas": [
+    "laminados_solares",
+    "friso_sutura"
+   ]
+  },
+  {
+   "titulo": "Olhos divididos",
+   "animal": "Olhos compostos divididos: metade vê o ar, metade vê a água",
+   "produto": "Olho de proa (luz de sinalização acima da água) e gaiola hexagonal de sensores (olho inferior, submerso)",
+   "pecas": [
+    "olho_LED",
+    "gaiola_sensores"
+   ]
+  },
+  {
+   "titulo": "Patas-remo",
+   "animal": "Patas médias e posteriores curtas e achatadas em remo",
+   "produto": "Asas curtas com propulsores nas pontas; direção por impulso diferencial",
+   "pecas": [
+    "asa_BB",
+    "asa_EB",
+    "conduta_BB",
+    "conduta_EB"
+   ]
+  },
+  {
+   "titulo": "Proa legível",
+   "animal": "Cabeça e proa distinguíveis de cima",
+   "produto": "Vértice de proa alongado (115 mm vs 102 mm à popa): a orientação lê-se de um drone ou de um barco",
+   "pecas": [
+    "carapaca",
+    "olho_LED"
+   ]
+  }
+ ],
+ "explodida_mm": {
+  "carapaca": [
+   0,
+   0,
+   170
+  ],
+  "friso_sutura": [
+   0,
+   0,
+   200
+  ],
+  "laminados_solares": [
+   0,
+   0,
+   200
+  ],
+  "olho_LED": [
+   60,
+   0,
+   170
+  ],
+  "casco_superior": [
+   0,
+   0,
+   70
+  ],
+  "asa_BB": [
+   0,
+   120,
+   0
+  ],
+  "asa_EB": [
+   0,
+   -120,
+   0
+  ],
+  "longarina_CF_BB": [
+   0,
+   120,
+   0
+  ],
+  "longarina_CF_EB": [
+   0,
+   -120,
+   0
+  ],
+  "conduta_BB": [
+   0,
+   200,
+   0
+  ],
+  "conduta_EB": [
+   0,
+   -200,
+   0
+  ],
+  "propulsor_BB": [
+   0,
+   200,
+   0
+  ],
+  "propulsor_EB": [
+   0,
+   -200,
+   0
+  ],
+  "helice_BB": [
+   -60,
+   200,
+   0
+  ],
+  "helice_EB": [
+   -60,
+   -200,
+   0
+  ],
+  "esterno": [
+   0,
+   0,
+   -70
+  ],
+  "quilha_segmento_superior": [
+   0,
+   0,
+   -120
+  ],
+  "espinha_tubos_CF": [
+   0,
+   0,
+   -160
+  ],
+  "gaiola_sensores": [
+   0,
+   0,
+   -200
+  ],
+  "transdutor_envelope": [
+   0,
+   0,
+   -200
+  ],
+  "sensores_envelope": [
+   0,
+   0,
+   -200
+  ],
+  "quilha_segmento_inferior": [
+   0,
+   0,
+   -240
+  ],
+  "bolbo_vante": [
+   40,
+   0,
+   -290
+  ],
+  "bolbo_re": [
+   -40,
+   0,
+   -290
+  ]
+ },
+ "riscos": [
+  {
+   "id": "R-P02.2-01",
+   "risco": "Cor escura aquece o topo ao sol (eletrónica, adesivos dos laminados)",
+   "mitigacao": "Grafite em vez de preto; ensaio E-P02.2-07; variante clara sem mudar peças"
+  },
+  {
+   "id": "R-P02.2-02",
+   "risco": "Visibilidade reduzida para embarcações",
+   "mitigacao": "Sutura laranja + LED de proa; confirmar a sinalização exigida localmente [D]; bandeirola opcional"
+  },
+  {
+   "id": "R-P02.2-03",
+   "risco": "Aspeto \"militar\" mal interpretado em águas públicas",
+   "mitigacao": "Marcação \"ORLA\" e contacto visíveis; etiqueta de instrumento científico; nada que imite equipamento militar real"
+  },
+  {
+   "id": "R-P02.2-04",
+   "risco": "Sapata integrada partida = casco inferior novo (pior reparação)",
+   "mitigacao": "A asa é o fusível: a lingueta e os 2 M5 partem antes da sapata (E-P02.2-06); STEP do casco disponível para reimprimir"
+  },
+  {
+   "id": "R-P02.2-05",
+   "risco": "Arestas verticais e costuras do hexágono mais porosas",
+   "mitigacao": "Perfil maciço, costura alinhada numa aresta, revestimento interior a epóxi, E-P02-03"
+  },
+  {
+   "id": "R-P02.2-06",
+   "risco": "Densidade e vazios do enchimento do bolbo diferentes do previsto",
+   "mitigacao": "Provete de granalha + epóxi pesado antes de encher (E-P02.2-05); acertar a massa ao pesar"
+  },
+  {
+   "id": "R-P02.2-07",
+   "risco": "+21 % de área ao vento e bolbo mais largo → mais energia para manter a posição",
+   "mitigacao": "Rever com E-P02-08; alternativa do varão de aço no bolbo (ADR-P02-10)"
+  }
+ ],
+ "ensaios": [
+  {
+   "id": "E-P02.2-01",
+   "ensaio": "Provetes de faceta (4 mm, ASA maciço) à flexão, secos e após 7 dias em água",
+   "criterio": "≥ 8 MPa admissíveis confirmados"
+  },
+  {
+   "id": "E-P02.2-02",
+   "ensaio": "Estanquidade do casco hexagonal colado (vácuo + 24 h submerso), antes da eletrónica",
+   "criterio": "sem entrada de água"
+  },
+  {
+   "id": "E-P02.2-03",
+   "ensaio": "Pesagem, linha de água e GM por inclinação",
+   "criterio": "LA 234 ± 10 mm; GM ≥ 150 mm"
+  },
+  {
+   "id": "E-P02.2-04",
+   "ensaio": "Autorrecuperação a partir de 180° em piscina",
+   "criterio": "endireita sozinha"
+  },
+  {
+   "id": "E-P02.2-05",
+   "ensaio": "Provete de granalha + epóxi: densidade e vazios",
+   "criterio": "ρ ≥ 4 700 kg/m³ ou refazer o cálculo"
+  },
+  {
+   "id": "E-P02.2-06",
+   "ensaio": "Carga na ponta da asa até à rotura: onde parte",
+   "criterio": "parte a asa/lingueta, não a sapata"
+  },
+  {
+   "id": "E-P02.2-07",
+   "ensaio": "Temperatura interior ao sol (grafite vs claro), 1 dia de verão",
+   "criterio": "eletrónica < limite do fabricante [D]"
+  },
+  {
+   "id": "E-P02.2-08",
+   "ensaio": "Visibilidade a 50/100 m a partir de um barco, de dia e ao crepúsculo",
+   "criterio": "avistada sem binóculos"
+  }
+ ],
+ "custo_EUR": {
+  "min": 397,
+  "max": 1506,
+  "nota": "BOM do P02.1 [E]; o P02.2 não recalculou a BOM"
+ }
+}

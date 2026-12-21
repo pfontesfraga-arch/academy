@@ -19,6 +19,6 @@ dimensionada e não deve mudar.
   (saem as 2 braçadeiras e a aranha). Asas com a interface do P02.1.
 
 **Consequências [C, p02_2/docs/resultados].** 14 peças impressas em vez de 16; 2 vedações do corpo em vez de 4;
-deslocamento +12 %, GM 176 mm, autorrecuperação mantida; +21 % de área ao vento. Reparação pior numa sapata partida
+deslocamento +12 %, GM 177 mm, autorrecuperação mantida; +21 % de área ao vento. Reparação pior numa sapata partida
 (é preciso reimprimir o casco inferior), mitigada por a asa ser o elemento fusível (E-P02.2-06). Cor escura: mais
 aquecimento e menos visibilidade (R-P02.2-01/02).

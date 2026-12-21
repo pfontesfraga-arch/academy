@@ -23,4 +23,5 @@ if [[ "${1:-}" == "--render" ]]; then
   for v in heroi linha_agua topo explodida estudio_claro; do mv $R/$v.png p02_2/out/render_gyrinus_$v.png; done
   $PY p02_2/design_board.py                                         # prancha de design (renders + CMF + biomimética)
 fi
-echo "P02.2 GYRINUS: resultados em $RES e p02_2/out"
+$PY p02_2/pitch/export_pitch_data.py > /dev/null                   # dados e modelo do pitch interativo
+echo "P02.2 GYRINUS: resultados em $RES, p02_2/out e p02_2/pitch"

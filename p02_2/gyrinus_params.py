@@ -85,6 +85,10 @@ CMF = {
     "sensor": ((0.45, 0.48, 0.52), 0.40, 0.5, "envelope de sensor (comprado)"),
 }
 
+# Variante de cor "nevoeiro" (R-P02.2-01): troca só o grafite por cinzento claro, sem mudar nenhuma peça.
+# Cor de visualização [H]; a referência do filamento não está escolhida.
+CMF_NEVOEIRO = {"grafite": (0.62, 0.64, 0.66)}
+
 # ------------------------------------------------------------------ mapeamento animal → produto (para o documento)
 BIOMIMETICS = [
     ("Corpo oval, rígido, liso e escuro, que flutua na película de água",

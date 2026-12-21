@@ -65,6 +65,7 @@ Documento: [p02_2/docs/P02.2-gyrinus-design.md](p02_2/docs/P02.2-gyrinus-design.
 | Hidrostática e GZ a partir do CAD, comparação com o P02.1 | `p02_2/gyrinus_hidro.py` → [resultados](p02_2/docs/resultados/gyrinus_hidro.md) |
 | Pacote de impressão (STL + 3MF + STEP + LEIA-ME) | `p02_2/out/ORLA_P02_2_GYRINUS_impressao_3D.zip` |
 | Renders PBR (three.js) e prancha de design | `p02_2/render/`, `p02_2/out/render_gyrinus_*.png` |
+| Pitch interativo (modelo 3D, biomimética, GZ, peças, ensaios) | [p02_2/pitch/](p02_2/pitch/README.md) |
 | Decisões | ADR-P02-09/10/11 em [p02/docs/adr/](p02/docs/adr/) |
 
 Regenerar: `bash p02_2/run_all.sh [--render]`.

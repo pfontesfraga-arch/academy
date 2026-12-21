@@ -3,6 +3,21 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.2 GYRINUS — pitch interativo] — 21-12-2026
+
+### Acrescentado
+- `p02_2/pitch/`: pitch interativo do GYRINUS (modelo 3D com vista explodida, cor grafite/nevoeiro e informação por
+  peça; traços do besouro-girador ligados às peças; CMF; P02.1 → P02.2; curva GZ; massas; 14 peças impressas;
+  riscos, ensaios e custo [E] do P02.1). Os números vêm de `data.json`, gerado por `export_pitch_data.py` a partir
+  dos resultados, dos parâmetros, do CAD e do documento de design; corre no fim de `p02_2/run_all.sh`.
+- `cmf.json` passa a dizer o material CMF de cada peça; `CMF_NEVOEIRO` (variante clara do R-P02.2-01) em `gyrinus_params`.
+
+### Corrigido
+- O comprimento do bolbo vinha de uma fórmula aproximada e o sólido levava 3,265 kg de enchimento em vez dos 3,29 kg
+  pedidos pelo equilíbrio (−0,6 %). Agora acerta-se pelo volume do próprio sólido: corpo 215 → 217 mm (bolbo
+  320 → 322 mm), deslocamento 6,72 → 6,74 kg, GM 176 → 177 mm, CG 170 → 171 mm abaixo do CB. STL, 3MF, STEP, renders,
+  prancha, documento de design e ADR-P02-09/10 regenerados ou atualizados.
+
 ## [P02.2 GYRINUS — redesenho de produto] — 21-12-2026
 
 Regresso à plataforma de superfície sem voo (o P03 fica como estudo arquivado). Redesenho de produto da P02.1
@@ -15,7 +30,7 @@ aberto. A função do P02.1 não muda: mesma linha de água (234 mm), propulsore
   carapaça facetada com 2 rebaixos solares e sutura, friso laranja, esterno, condutas hexagonais, gaiola em favo,
   bolbo impresso em 2 metades; STEP e glTF com cores, STL na orientação de impressão, 6 placas 3MF com cor.
 - `p02_2/gyrinus_hidro.py`: hidrostática e curvas GZ calculadas a partir do sólido de fabrico (voxelização), com o
-  código de equilíbrio do P02.1; o lastro é resolvido e volta ao CAD. Resultados [C]: deslocamento 6,72 kg, GM 176 mm,
+  código de equilíbrio do P02.1; o lastro é resolvido e volta ao CAD. Resultados [C]: deslocamento 6,74 kg, GM 177 mm,
   GZ máx. 250 mm a 120°, autorrecuperação de 5° a 175°; facetas SF 3,3 com 1 m de coluna.
 - Pacote `ORLA_P02_2_GYRINUS_impressao_3D.zip` (14 STL fechadas, 6 × 3MF, STEP, LEIA-ME).
 - Estúdio de render PBR headless (`p02_2/render/studio.html`, three.js) e prancha de design gerada dos resultados.
@@ -25,7 +40,7 @@ aberto. A função do P02.1 não muda: mesma linha de água (234 mm), propulsore
 
 ### Alterado face ao P02.1
 - 16 → 14 peças impressas; 4 → 2 O-rings no corpo (fundo integrado); saem as braçadeiras, a aranha e ≈ 8 parafusos.
-- Lastro 2,63 kg de aço maciço → 3,29 kg de granalha + epóxi num bolbo impresso de 320 mm; área ao vento +21 %.
+- Lastro 2,63 kg de aço maciço → 3,29 kg de granalha + epóxi num bolbo impresso de 322 mm; área ao vento +21 %.
 - Hélices de ensaio impressas → hélices compradas com os propulsores.
 
 ## [P03 — Voo e Amaragem (conceito)] — 21-12-2026
