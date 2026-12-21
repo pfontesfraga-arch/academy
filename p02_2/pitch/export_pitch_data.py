@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "p02", "pitch"))
 
 import gyrinus_params as G  # noqa: E402
 from export_pitch_data import glb_to_json, md_table, num  # noqa: E402  (mesmo formato do pitch do P02.1)
+import p02_params as P  # noqa: E402  (p02/ já está no caminho, pelo módulo acima)
 
 RES = os.path.join(P022, "docs", "resultados")
 DOC = os.path.join(P022, "docs", "P02.2-gyrinus-design.md")
@@ -118,13 +119,20 @@ def main():
         "facetas": [dict(caso=r[0], kPa=num(r[1]), MPa=num(r[2]), SF=num(r[3]), flecha_mm=num(r[4])) for r in facetas],
         "pecas": pecas,
         "cmf": {k: dict(rgb=v[0], rough=v[1], metal=v[2], desc=v[3]) for k, v in G.CMF.items()},
-        "cmf_nevoeiro": G.CMF_NEVOEIRO,
+        "libre": G.LIBRE, "libres": G.LIBRES,
         "material_peca": cmf,
+        "mastro_mm": dict(acima_agua=round(G.HULL["H"] + G.CARAPACE["t"] + G.MAST["h"] + G.MAST["beacon_h"]
+                                           + G.MAST["lens_h"] - zwl), bandeira=[G.MAST["flag_w"], G.MAST["flag_h"]]),
         "biomimetica": [dict(titulo=t, animal=a, produto=p, pecas=pc)
                         for t, (a, p), pc in zip(TRACO_TITULO, G.BIOMIMETICS, TRACO_PECAS)],
         "explodida_mm": {k: list(v) for k, v in explode_offsets().items()},
         "riscos": [dict(id=r[0], risco=r[1], mitigacao=r[2]) for r in riscos],
         "ensaios": [dict(id=r[0], ensaio=r[1], criterio=r[2]) for r in ensaios],
+        "casco_mm": dict(entre_faces=2 * G.HULL["apo"], altura=G.HULL["H"]),
+        "energia": dict(bateria_util_Wh=round(P.ENERGY["batt_Wh"] * P.ENERGY["batt_usable"], 1),
+                        hotel_W=P.ENERGY["hotel_W"], nota="P02.1 (mesma eletrónica e bateria)"),
+        "propulsor": dict(helice_mm=round(P.THR["prop_D"] * 1e3), T_max_N=P.THR["T_max"],
+                          P_max_W=P.THR["P_max"], nota="classe do P02.1 [H]; modelo por escolher"),
         "custo_EUR": dict(min=round(cmin), max=round(cmax), nota="BOM do P02.1 [E]; o P02.2 não recalculou a BOM"),
     }
     out = os.path.join(HERE, "data.json")

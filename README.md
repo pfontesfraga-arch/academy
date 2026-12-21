@@ -53,8 +53,9 @@ Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; r
 
 ![ORLA P02.2 GYRINUS](p02_2/out/prancha_design_gyrinus.png)
 
-A P02.1 redesenhada como produto: linguagem **militar-futurista e minimalista** inspirada no **besouro-girador**
-(Gyrinus), casco hexagonal grafite, carapaça com 2 élitros solares e uma sutura laranja de sinal; **14 peças, todas
+A P02.1 redesenhada como produto: linguagem **futurista e minimalista** inspirada no **besouro-girador**
+(Gyrinus), casco hexagonal facetado, carapaça com 2 élitros solares e sutura; **libré civil de sinalização amarelo e
+preto**, mastro com **bandeira laranja e branca** e **farol LED** (grafite e nevoeiro como alternativas); **17 peças, todas
 impressas** (incluindo o lastro, um bolbo cheio de granalha), propulsores e hélices comprados. A função do P02.1 não
 muda (mesma linha de água e propulsores) e a hidrostática é calculada **a partir do próprio CAD** (build123d).
 Documento: [p02_2/docs/P02.2-gyrinus-design.md](p02_2/docs/P02.2-gyrinus-design.md).
@@ -66,7 +67,7 @@ Documento: [p02_2/docs/P02.2-gyrinus-design.md](p02_2/docs/P02.2-gyrinus-design.
 | Pacote de impressão (STL + 3MF + STEP + LEIA-ME) | `p02_2/out/ORLA_P02_2_GYRINUS_impressao_3D.zip` |
 | Renders PBR (three.js) e prancha de design | `p02_2/render/`, `p02_2/out/render_gyrinus_*.png` |
 | Pitch interativo (modelo 3D, biomimética, GZ, peças, ensaios) | [p02_2/pitch/](p02_2/pitch/README.md) |
-| Decisões | ADR-P02-09/10/11 em [p02/docs/adr/](p02/docs/adr/) |
+| Decisões | ADR-P02-09/10/11/12 em [p02/docs/adr/](p02/docs/adr/) |
 
 Regenerar: `bash p02_2/run_all.sh [--render]`.
 

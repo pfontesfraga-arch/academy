@@ -105,9 +105,10 @@ def in_hull_envelope(p):
 FILL = {  # fração de material: maciço (estanque) ou enchimento alagável [H, como P02.1]
     "casco_inferior": MAT["solid"], "casco_superior": MAT["solid"], "bolbo_lastro": MAT["solid"],
     "friso_sutura": MAT["solid"], "carapaca": MAT["fill"], "esterno": MAT["fill"],
+    "base_mastro": MAT["solid"], "bandeira_laranja": MAT["solid"], "bandeira_branca": MAT["solid"],
 }
 MASS_FIXED = {  # componentes comprados (kg) [H, classes do P02.1]
-    "laminados_solares": 0.07, "olho_LED": 0.01,
+    "laminados_solares": 0.07, "olho_LED": 0.01, "farol_LED": 0.05, "farol_lente": 0.0,   # farol: classe [H]
     "propulsor_BB": P.THR["mass"], "propulsor_EB": P.THR["mass"], "helice_BB": 0.0, "helice_EB": 0.0,
 }
 SKIP = ("transdutor_envelope", "sensores_envelope")      # já estão nas massas pontuais do P02.1 (EQUIP)
@@ -129,7 +130,7 @@ def part_cloud(name, shape, fab):
     if name in MASS_FIXED:
         mass = MASS_FIXED[name]
         disp = np.full(len(pts), vol / max(len(pts), 1)) if name.startswith("propulsor") else np.zeros(len(pts))
-    elif name.startswith(("longarina", "espinha")):
+    elif name.startswith(("longarina", "espinha", "mastro")):
         mass = vol * MAT["rho_CF"]
         src = "CAD × CF 1550 kg/m³"
         disp = np.full(len(pts), vol / max(len(pts), 1))
@@ -255,6 +256,16 @@ def windage(apo, cap_bow, cap_stern, z_wl):
     return hull_len * (G.HULL["H"] - z_wl) + (cap_bow + cap_stern) * G.CARAPACE["t"]
 
 
+def windage_mast():
+    """Área ao vento do mastro, do farol e da bandeira (mm²): (bandeira alinhada com o vento, bandeira de través).
+    A bandeira roda livre no mastro: alinha-se com o vento e só a manga fica de frente [H, como um cata-vento]."""
+    M = G.MAST
+    mast = M["D"] * M["h"] + M["collar_apo"] * 2 * M["collar_h"]
+    lamp = M["beacon_D"] * M["beacon_h"] + M["lens_D"] * M["lens_h"]
+    sleeve = 2 * M["sleeve_apo"] / G.COS30 * M["flag_h"]
+    return mast + lamp + sleeve, mast + lamp + sleeve + M["flag_w"] * M["flag_h"]
+
+
 def report():
     s = solve()
     ref, clouds, z_wl = s["ref"], s["clouds"], s["z_wl"]
@@ -310,6 +321,7 @@ def report():
     m_print = sum(c.mass for c in printed)
     w_new = windage(G.HULL["apo"], G.CARAPACE["bow"], G.CARAPACE["stern"], zw)
     w_old = 160 * (300 - zw) + 176 * 22
+    wm = windage_mast()
     rows = [
         ("Linha de água / imersão dos propulsores", f"{zw:.0f} mm", f"{zw:.0f} mm", "igual (critério de projeto)"),
         ("Deslocamento", f"{ref['m']:.2f} kg", f"{m:.2f} kg", f"{(m / ref['m'] - 1) * 100:+.0f} %"),
@@ -318,6 +330,10 @@ def report():
         ("GZ máximo", f"{gzmax_r[0] * 1e3:.0f} mm a {gzmax_r[1]}°", f"{gzmax[0] * 1e3:.0f} mm a {gzmax[1]}°", ""),
         ("Área ao vento de través (acima da LA)", f"{w_old / 100:.0f} cm²", f"{w_new / 100:.0f} cm²",
          f"{(w_new / w_old - 1) * 100:+.0f} % [C, aprox.]"),
+        ("+ mastro, farol e bandeira alinhada com o vento", "—", f"{(w_new + wm[0]) / 100:.0f} cm²",
+         f"{((w_new + wm[0]) / w_old - 1) * 100:+.0f} % [C, aprox.]"),
+        ("+ bandeira de través (pior caso, presa)", "—", f"{(w_new + wm[1]) / 100:.0f} cm²",
+         f"{((w_new + wm[1]) / w_old - 1) * 100:+.0f} % [C, aprox.]"),
         ("Peças impressas (ASA)", "16 peças, ≈ 2,19 kg (BOM P02.1)", f"{len(printed) + 1} peças, {m_print:.2f} kg", ""),
         ("Vedações (O-rings) do corpo", "4 (2 tampas)", "2 (só a carapaça)", "o fundo passa a ser integral"),
         ("Comprimento do lastro (com pontas)", "≈ 251 mm (varão 171 + cones 34/46)",

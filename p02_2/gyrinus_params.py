@@ -83,18 +83,43 @@ CMF = {
     "motor": ((0.12, 0.12, 0.13), 0.45, 0.6, "propulsor comprado"),
     "helice": ((0.09, 0.09, 0.10), 0.40, 0.1, "hélice comprada"),
     "sensor": ((0.45, 0.48, 0.52), 0.40, 0.5, "envelope de sensor (comprado)"),
+    "amarelo": ((1.0, 0.76, 0.0), 0.60, 0.0, "ASA amarelo de sinalização (casco superior e carapaça, libré Sinal)"),
+    "branco": ((0.93, 0.94, 0.93), 0.60, 0.0, "ASA branco (metade inferior da bandeira)"),
+    "farol": ((0.95, 0.95, 0.95), 0.35, 0.1, "corpo do farol LED (comprado)"),
+    "nevoeiro": ((0.62, 0.64, 0.66), 0.78, 0.0, "ASA cinzento-claro mate (variante Nevoeiro do grafite)"),
 }
 
-# Variante de cor "nevoeiro" (R-P02.2-01): troca só o grafite por cinzento claro, sem mudar nenhuma peça.
-# Cor de visualização [H]; a referência do filamento não está escolhida.
-CMF_NEVOEIRO = {"grafite": (0.62, 0.64, 0.66)}
+# ------------------------------------------------------------------ librés (ADR-P02-12): as mesmas peças, cores diferentes
+# Cada libré troca a cor de base de algumas peças. "sinal" é a de referência: amarelo e preto de sinalização acima da
+# água, para não parecer equipamento militar em águas públicas; as outras ficam como alternativas.
+_GRAFITE = ("casco_inferior", "casco_superior", "carapaca", "bolbo_vante", "bolbo_re")
+LIBRES = {
+    "sinal": {"casco_superior": "amarelo", "carapaca": "amarelo", "friso_sutura": "preto",
+              "casco_inferior": "preto", "bolbo_vante": "preto", "bolbo_re": "preto"},
+    "grafite": {},
+    "nevoeiro": {n: "nevoeiro" for n in _GRAFITE},
+}
+LIBRE = "sinal"
+
+# ------------------------------------------------------------------ mastro, bandeira e farol (ADR-P02-12)
+MAST = dict(
+    x=-80.0,            # na popa da carapaça, entre a faceta de 45° e os rebaixos solares (fora dos painéis)
+    collar_apo=8.0, collar_h=20.0,   # base hexagonal impressa, colada na carapaça
+    socket=16.0,        # o tubo entra 16 mm na carapaça + 20 mm na base
+    D=6.0, d=4.0,       # tubo de carbono Ø6/4 comprado
+    h=420.0,            # altura do mastro acima da carapaça → farol ≈ 0,5 m acima da água
+    bore=6.6,           # folga: a bandeira roda livre no mastro (cata-vento)
+    sleeve_apo=5.5,
+    flag_w=120.0, flag_h=80.0, flag_t=1.6,   # bandeira rígida impressa: metade de cima laranja, de baixo branca
+    beacon_D=28.0, beacon_h=22.0, lens_D=24.0, lens_h=16.0,   # envelope do farol LED estanque comprado [H]
+)
 
 # ------------------------------------------------------------------ mapeamento animal → produto (para o documento)
 BIOMIMETICS = [
     ("Corpo oval, rígido, liso e escuro, que flutua na película de água",
-     "Casco hexagonal grafite + carapaça facetada que fica toda acima da linha de água"),
+     "Casco hexagonal rígido + carapaça facetada que fica toda acima da linha de água"),
     ("Élitros: dois escudos simétricos unidos por uma sutura",
-     "Carapaça com 2 laminados solares (2 strings independentes) separados por uma sutura com friso laranja"),
+     "Carapaça com 2 laminados solares (2 strings independentes) separados por uma sutura com friso de contraste"),
     ("Olhos compostos divididos: metade vê o ar, metade vê a água",
      "Olho de proa (luz de sinalização acima da água) e gaiola hexagonal de sensores (olho inferior, submerso)"),
     ("Patas médias e posteriores curtas e achatadas em remo",

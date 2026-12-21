@@ -27,7 +27,7 @@ OUT = os.path.join(os.path.dirname(HERE), "out")
 PRINT_DIR = os.path.join(OUT, "impressao")
 
 mm = 1000.0
-HU, CA, PD, DU, ST, CG_, BU = G.HULL, G.CARAPACE, G.PAD, G.DUCT, G.STERNUM, G.CAGE, G.BULB
+HU, CA, PD, DU, ST, CG_, BU, MS = G.HULL, G.CARAPACE, G.PAD, G.DUCT, G.STERNUM, G.CAGE, G.BULB, G.MAST
 T, W, K = P.THR, P.WING, P.KEEL
 H = HU["H"]
 APO, APO_I = HU["apo"], HU["apo"] - HU["wall"]
@@ -220,6 +220,7 @@ def carapace():
         c -= cyl(4.0, H + CA["cavity_top"] - 1, ztop, -20, sg * 22)          # saída dos fios de cada laminado
     c -= box(-200, 200, -CA["suture_w"] / 2, CA["suture_w"] / 2, ztop - CA["suture_d"], ztop + 1)
     c -= cyl_x(CA["eye_d"] / 2, 60, CA["bow"] + 5, 0, H + CA["eye_z"])       # olho de proa
+    c -= cyl(MS["D"] / 2 + 0.15, ztop - MS["socket"], ztop + 1, MS["x"], 0)  # encaixe do mastro
     return c
 
 
@@ -227,7 +228,47 @@ def suture_strip():
     """Friso laranja de sinal (impresso à parte, colado na ranhura): único acento de cor, marca a proa."""
     ztop = H + CA["t"]
     s = box(-200, 200, -CA["suture_w"] / 2 + 0.15, CA["suture_w"] / 2 - 0.15, ztop - CA["suture_d"], ztop)
-    return s & carapace_envelope()
+    return (s & carapace_envelope()) - box(-200, MS["x"] + MS["collar_apo"] / G.COS30 + 1, -5, 5, ztop - 5, ztop + 1)
+
+
+# ======================================================================== mastro, bandeira e farol (ADR-P02-12)
+ZTOP = H + CA["t"]
+Z_MAST = ZTOP + MS["h"]
+
+
+def mast_collar():
+    """Base hexagonal impressa (a forma-mãe), colada sobre a sutura na popa da carapaça; chanfro de 45° no topo."""
+    a, h, x = MS["collar_apo"], MS["collar_h"], MS["x"]
+    sec = lambda ap, z: [Vector(px + x, py, z) for px, py in hexagon(ap)]   # noqa: E731
+    c = loft([sec(a, ZTOP), sec(a, ZTOP + h - 3), sec(a - 3, ZTOP + h)])
+    return c - cyl(MS["D"] / 2 + 0.15, ZTOP - 1, ZTOP + h + 1, x, 0)
+
+
+def mast():
+    z0 = ZTOP - MS["socket"]
+    return cyl(MS["D"] / 2, z0, Z_MAST, MS["x"], 0) - cyl(MS["d"] / 2, z0 - 1, Z_MAST + 1, MS["x"], 0)
+
+
+def flag_half(upper):
+    """Meia bandeira rígida impressa: manga hexagonal que roda no mastro + placa para ré. A face y = −apo é plana
+    (manga e placa à face): imprime deitada sem suportes. As duas metades colam-se topo a topo."""
+    x, sa, t = MS["x"], MS["sleeve_apo"], MS["flag_t"]
+    zt = Z_MAST - 10
+    zm = zt - MS["flag_h"] / 2
+    z0, z1 = (zm, zt) if upper else (zt - MS["flag_h"], zm)
+    sleeve = Pos(x, 0, 0) * prism(hexagon(sa), z0, z1)
+    plate = box(x - sa - MS["flag_w"], x - sa + 1, -sa, -sa + t, z0, z1)
+    return (sleeve + plate) - cyl(MS["bore"] / 2, z0 - 1, z1 + 1, x, 0)
+
+
+def beacon():
+    return cyl(MS["beacon_D"] / 2, Z_MAST, Z_MAST + MS["beacon_h"], MS["x"], 0)
+
+
+def beacon_lens():
+    z = Z_MAST + MS["beacon_h"]
+    r = MS["lens_D"] / 2
+    return cyl(r, z, z + MS["lens_h"] - 4, MS["x"], 0) + Pos(MS["x"], 0, z + MS["lens_h"] - 4) * Solid.make_cone(r, r - 4, 4)
 
 
 def solar_laminates():
@@ -482,8 +523,20 @@ def build(L_mid=170.0):
         "sensores_envelope": (sensors(), "sensor", "comprado"),
         "bolbo_vante": (bulb_half(L_mid, True), "grafite", "impresso maciço"),
         "bolbo_re": (bulb_half(L_mid, False), "grafite", "impresso maciço"),
+        "base_mastro": (mast_collar(), "preto", "impresso maciço"),
+        "mastro_CF": (mast(), "carbono", "comprado"),
+        "bandeira_laranja": (flag_half(True), "sinal", "impresso maciço"),
+        "bandeira_branca": (flag_half(False), "branco", "impresso maciço"),
+        "farol_LED": (beacon(), "farol", "comprado"),
+        "farol_lente": (beacon_lens(), "sinal", "comprado"),
     }
     return parts
+
+
+def apply_libre(parts, libre=None):
+    """As mesmas peças com as cores de uma libré (G.LIBRES)."""
+    over = G.LIBRES[libre or G.LIBRE]
+    return {n: (s, over.get(n, col), fab) for n, (s, col, fab) in parts.items()}
 
 
 EXPLODE = {
@@ -495,6 +548,8 @@ EXPLODE = {
     "esterno": (0, 0, -70), "quilha_segmento_superior": (0, 0, -120), "espinha_tubos_CF": (0, 0, -160),
     "gaiola_sensores": (0, 0, -200), "transdutor_envelope": (0, 0, -200), "sensores_envelope": (0, 0, -200),
     "quilha_segmento_inferior": (0, 0, -240), "bolbo_vante": (40, 0, -290), "bolbo_re": (-40, 0, -290),
+    "base_mastro": (0, 0, 230), "mastro_CF": (0, 0, 290), "bandeira_laranja": (-50, 0, 340), "bandeira_branca": (-50, 0, 310),
+    "farol_LED": (0, 0, 370), "farol_lente": (0, 0, 390),
 }
 
 PRINT_ORIENT = {  # (eixo, ângulo): camadas no plano de maior esforço, superfícies visíveis sem marcas de suporte
@@ -506,6 +561,7 @@ PRINT_ORIENT = {  # (eixo, ângulo): camadas no plano de maior esforço, superf�
     "asa_BB": ((1, 0, 0), 0), "asa_EB": ((1, 0, 0), 0),
     "bolbo_vante": ((0, 1, 0), -90),        # de pé sobre a face de corte: pirâmide para cima, sem suportes
     "bolbo_re": ((0, 1, 0), 90),
+    "bandeira_laranja": ((1, 0, 0), 90), "bandeira_branca": ((1, 0, 0), 90),   # face plana na mesa
 }
 
 
@@ -538,6 +594,7 @@ PLATES = {  # agrupamento por mesa de impressão (≥ 220 × 220 mm)
     "4_asas_condutas": ["asa_BB", "asa_EB", "conduta_BB", "conduta_EB"],
     "5_quilha_esterno": ["esterno", "quilha_segmento_superior", "quilha_segmento_inferior", "gaiola_sensores"],
     "6_bolbo": ["bolbo_vante", "bolbo_re"],
+    "7_mastro_bandeira": ["base_mastro", "bandeira_laranja", "bandeira_branca"],
 }
 
 
@@ -568,23 +625,25 @@ def export_print(parts):
     return info
 
 
-FACETED = ("casco", "carapaca", "esterno", "conduta", "bolbo", "gaiola", "friso")
+FACETED = ("casco", "carapaca", "esterno", "conduta", "bolbo", "gaiola", "friso", "base_mastro")
 
 
-def write_cmf(parts, path=os.path.join(os.path.dirname(HERE), "render", "cmf.json")):
-    """Mapa peça → material PBR (rugosidade, metalicidade) para o estúdio de render, a partir da tabela CMF."""
+def write_cmf(parts, base, path=os.path.join(os.path.dirname(HERE), "render", "cmf.json")):
+    """Mapa peça → material PBR (rugosidade, metalicidade) para o estúdio de render, a partir da tabela CMF; guarda
+    também a cor de base de cada peça e as librés, para o pitch trocar de cores."""
     import json
     spec = {}
     for n, (_, col, _) in parts.items():
         _, rough, metal, _ = G.CMF[col]
-        d = dict(cmf=col, rough=rough, metal=metal, edges=n.startswith(FACETED))
+        d = dict(cmf=col, base=base[n][1], rough=rough, metal=metal, edges=n.startswith(FACETED))
         if col == "solar":
             d["clearcoat"] = 1.0
-        if col == "sinal":
+        if col == "sinal" and n != "bandeira_laranja":
             d["emissive"] = 0.25
         spec[n] = d
     with open(path, "w") as f:
-        json.dump({"parts": spec}, f, indent=1)
+        json.dump({"parts": spec, "libre": G.LIBRE, "libres": G.LIBRES,
+                   "cmf": {k: dict(rgb=v[0], rough=v[1], metal=v[2]) for k, v in G.CMF.items()}}, f, indent=1)
 
 
 def main():
@@ -597,7 +656,8 @@ def main():
         import gyrinus_hidro as HY
         a.lastro = HY.solve()["m_fill"]
     L_mid = bulb_L_for_mass(a.lastro)
-    parts = build(L_mid)
+    base = build(L_mid)
+    parts = apply_libre(base)                          # cores da libré de referência (G.LIBRE)
     for n, (s, _, _) in parts.items():
         if not s.is_valid:
             print("AVISO: sólido inválido:", n)
@@ -607,7 +667,7 @@ def main():
     export_gltf(asm, os.path.join(OUT, "GYRINUS_conjunto.glb"), binary=True, linear_deflection=0.05, angular_deflection=0.2)
     export_gltf(assembly(parts, EXPLODE), os.path.join(OUT, "GYRINUS_explodida.glb"), binary=True,
                 linear_deflection=0.05, angular_deflection=0.2)
-    write_cmf(parts)
+    write_cmf(parts, base)
     info = {} if a.sem_impressao else export_print(parts)
     bb = asm.bounding_box()
     print(f"Enchimento do bolbo {a.lastro:.3f} kg → corpo hexagonal de {L_mid:.0f} mm")

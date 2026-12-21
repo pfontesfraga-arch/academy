@@ -3,6 +3,33 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.2 GYRINUS rev. B — libré de sinalização e pitch de lançamento] — 21-12-2026
+
+Pedido: tirar o aspeto militar por operar em águas públicas; bandeira de sinalização, luz branca e laranja, amarelo
+e preto; e uma página de apresentação mais vendável.
+
+### Alterado
+- Libré de referência **"Sinal"**: casco superior e carapaça amarelos, resto preto; grafite (rev. A) e nevoeiro passam
+  a librés alternativas (`LIBRES` em `gyrinus_params.py`; `cmf.json` com a cor de base de cada peça por libré).
+- `p02_2/pitch/` reescrito como página de lançamento: cena acima/abaixo de água, explorador 3D com librés, vista
+  explodida e traços do animal, engenharia (GZ, ganhos e custos), especificações, estado dos ensaios e pedidos.
+  Os números continuam a vir de `data.json`.
+- Linguagem "militar" retirada do documento de design, README e prancha (ADR-P02-09 marcado como revisto).
+
+### Acrescentado
+- CAD: `base_mastro`, `mastro_CF` (tubo Ø6/4, comprado), `bandeira_laranja` e `bandeira_branca` (impressas, rodam
+  livres no mastro), `farol_LED` + lente (envelope, comprado); placa 3MF `7_mastro_bandeira`.
+- Hidrostática: área ao vento com mastro e bandeira (alinhada e de través).
+- [ADR-P02-12](p02/docs/adr/ADR-P02-12-libre-sinalizacao.md); risco R-P02.2-08; ensaio E-P02.2-09; §6.1 do documento.
+
+### Resultados [C] (rev. A → rev. B)
+- Deslocamento 6,74 → 6,72 kg; lastro 3,29 → 3,18 kg (bolbo 322 → 314 mm).
+- **GM 177 → 165 mm** (P02.1: 172).
+- GZ máximo 250 → 241 mm; autorrecuperação de 5° a 175° mantida.
+- Peças impressas 14 → 17 (1,98 → 2,00 kg).
+- Área ao vento 222 cm² com a bandeira alinhada (+54 % face ao P02.1).
+- Cor e ritmo da luz por confirmar com a autoridade local [D].
+
 ## [P02.2 GYRINUS — pitch interativo] — 21-12-2026
 
 ### Acrescentado

@@ -62,9 +62,9 @@ def main():
     t.axis("off")
     t.text(0.02, 0.955, "ORLA P02.2", color=FG, fontsize=26, weight="bold", va="center")
     t.text(0.165, 0.955, "GYRINUS", color=ACC, fontsize=26, weight="bold", va="center")
-    t.text(0.30, 0.955, "plataforma de superfície · redesenho de produto da P02.1 · tudo impresso, "
-           "propulsores e hélices comprados", color=MUTED, fontsize=11, va="center")
-    t.text(0.48, 0.475, "carapaça: 2 élitros solares + sutura de sinal", color=MUTED, fontsize=9)
+    t.text(0.30, 0.955, "plataforma de superfície · libré de sinalização amarelo e preto · bandeira e farol · "
+           "tudo impresso, propulsores e hélices comprados", color=MUTED, fontsize=11, va="center")
+    t.text(0.48, 0.475, "carapaça: 2 élitros solares + sutura; mastro com bandeira e farol", color=MUTED, fontsize=9)
     t.text(0.74, 0.475, f"linha de água {n['wl']} mm: só a carapaça e o topo do casco à vista", color=MUTED, fontsize=9)
     # biomimética
     y = 0.425
@@ -76,12 +76,12 @@ def main():
     # CMF
     x = 0.50
     t.text(x, 0.118, "CMF", color=FG, fontsize=11, weight="bold")
-    for k in ("grafite", "preto", "sinal", "solar"):
+    for k in ("amarelo", "preto", "sinal", "branco", "solar"):
         rgb = G.CMF[k][0]
         t.add_patch(Rectangle((x + 0.035, 0.103), 0.028, 0.035, color=rgb, ec="#3a3f45", lw=0.8))
         t.text(x + 0.068, 0.126, k, color=FG, fontsize=8.5)
         t.text(x + 0.068, 0.107, f"rug. {G.CMF[k][1]:.2f}", color=MUTED, fontsize=7.5)
-        x += 0.105
+        x += 0.092
     # números
     kv = [("deslocamento", f"{n['disp']} kg"), ("GM", f"{n['gm']} mm"), ("GZ máx.", n["gzmax"]),
           ("lastro impresso", f"{n['fill']} kg granalha"), ("peças impressas", n["parts"])]

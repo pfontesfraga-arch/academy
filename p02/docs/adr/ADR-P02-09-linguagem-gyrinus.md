@@ -1,6 +1,6 @@
 # ADR-P02-09 — Linguagem de produto GYRINUS (P02.2)
 
-Estado: **proposta (P02.2, conceito)** · Data: 21-12-2026
+Estado: **proposta (P02.2, conceito); CMF substituído pelo [ADR-P02-12](ADR-P02-12-libre-sinalizacao.md)** · Data: 21-12-2026
 
 **Contexto.** Pedido: voltar à plataforma de superfície sem voo (P02.1) e torná-la mais militar-futurista e
 minimalista, inspirada num animal de água doce, toda impressa em 3D, com propulsores e hélices comprados, usando
@@ -22,3 +22,6 @@ dimensionada e não deve mudar.
 deslocamento +12 %, GM 177 mm, autorrecuperação mantida; +21 % de área ao vento. Reparação pior numa sapata partida
 (é preciso reimprimir o casco inferior), mitigada por a asa ser o elemento fusível (E-P02.2-06). Cor escura: mais
 aquecimento e menos visibilidade (R-P02.2-01/02).
+
+**Revisão (ADR-P02-12).** A forma mantém-se; a cor de referência passa a libré civil amarelo/preto com mastro,
+bandeira e farol. Com o mastro: 17 peças impressas, GM 165 mm.
