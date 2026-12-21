@@ -1,12 +1,11 @@
 id;grupo;item;especificacao;qtd;origem;custo_unit_min_EUR;custo_unit_max_EUR;etiqueta;notas
-S01;Estrutura;Tubo do corpo;PVC-U Ø160×4 (SN4) cortado a 300 mm;1;comprado;5;15;E;confirmar ovalização e parede reais
-S02;Estrutura;Tampa inferior;POM Ø160 maquinado: bujão com 2 O-rings, 4 passa-cascos M10, 3 insertos M5;1;maquinado;15;90;E;15 € material em oficina própria, 40–90 € em oficina externa
 S03;Estrutura;O-rings;NBR/EPDM para bujões Ø152 (2 por tampa);4;comprado;0.5;1.5;E;
 S04;Estrutura;Tubo de carbono;CF pultrudido Ø8/6, 1 m (longarinas 2×65 mm + espinha 2×293 mm);1;comprado;6;15;E;
 S05;Estrutura;Lastro;varão de aço S235 Ø50 × 151 mm (2,32 kg) com 2 furos cegos Ø8;1;maquinado;5;15;E;pintura incluída em S08
 S06;Estrutura;Fixações A4;4× M4, 4× M5 passantes, 3× M5, 4× M5 das asas, 2× M6, insertos roscados;1;comprado;8;20;E;kit
 S07;Estrutura;Conectores IP68;3–4 vias M10/M12 (2 motores, sensores, transdutor);4;comprado;5;15;E;profundidade nominal ≥ 10 m
 S08;Estrutura;Consumíveis;epóxi (colagem CF, laminação das células), tinta do lastro, dessecante, silicone;1;comprado;8;20;E;
+S09;Estrutura;Selagem do corpo impresso;epóxi de laminação para colar a junta dos 2 segmentos e revestir o interior do tubo e da tampa inferior;1;comprado;5;15;E;só necessário com o corpo impresso (ADR-P02-08)
 P01;Propulsão;Motor BLDC estanque;classe ≈ 45 W 12 V para água (outrunner selado ou microthruster comercial);2;comprado;20;70;E/H;selecionar por ensaio em banco E-P02-02
 P02;Propulsão;Hélice;Ø46 mm 3 pás, laranja;2;comprado/impresso;2;10;E;impressa para ensaio, comprada para operação
 P03;Propulsão;ESC bidirecional;3S, controlo a baixa rotação (arranque suave ou sensores Hall);2;comprado;15;40;E/D;firmware aberto tipo AM32 [D: confirmar]

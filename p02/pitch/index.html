@@ -117,12 +117,12 @@ footer{font-size:14px}
   <h1>ORLA P02.1: uma garrafa autónoma que mede a água e volta sozinha ao seu ponto</h1>
   <p class="lead">Plataforma aberta e imprimível em 3D para albufeiras, lagoas e rios. Duas asas submersas com um propulsor em cada ponta dão rumo sem leme; a quilha leva os sensores e o lastro que a endireita de qualquer posição.</p>
   <div class="figs">
-   <div><strong>5,97 kg</strong><span>corpo Ø160 × 300 mm</span></div>
+   <div><strong>6,02 kg</strong><span>corpo Ø160 × 300 mm, impresso</span></div>
    <div><strong>0,79 m/s</strong><span>velocidade máxima (2 × 45 W)</span></div>
-   <div><strong>175°</strong><span>autorrecupera, GM 154 mm</span></div>
+   <div><strong>175°</strong><span>autorrecupera, GM 172 mm</span></div>
    <div><strong>2,5 Wp</strong><span>tampa solar, 52 células</span></div>
    <div><strong>2,31 N·m</strong><span>binário de rotação no lugar</span></div>
-   <div><strong>386–1 552 €</strong><span>protótipo, estimativa sem cotações</span></div>
+   <div><strong>397–1 506 €</strong><span>protótipo, estimativa sem cotações</span></div>
   </div>
   <p class="note soft">Valores calculados no projeto (p02_naval, CAD, BOM). Nenhum foi ainda medido em água.</p>
  </div>
@@ -144,8 +144,8 @@ footer{font-size:14px}
  <h2>Quatro ideias fazem o conjunto funcionar</h2>
  <div class="steps">
   <div><img src="assets/render_p02_1_re.png" alt="Vista de ré com as duas hélices laranja nas pontas das asas"><h3>Rumo por impulso diferencial</h3><p>Dois microthrusters reversíveis com conduta, a 175 mm do eixo. Um a vante e outro a ré rodam a garrafa no lugar; não há leme nem veio a atravessar o casco.</p></div>
-  <div><img src="assets/render_p02_1_linha_agua.png" alt="Linha de água a 66 mm do topo do corpo"><h3>Hélices fundas, corpo à tona</h3><p>Linha de água a 234 mm: as hélices ficam 209 mm abaixo da superfície e não aspiram ar com ondas curtas. O lastro de aço de 2,30 kg fixa esse calado.</p></div>
-  <div><img src="explodida_recorte.png" alt="Vista explodida: tampa, corpo, braçadeiras, asas, condutas, quilha em segmentos e lastro"><h3>Peças pequenas e trocáveis</h3><p>13 peças impressas em ASA (1 145 g), longarinas de carbono, tubo PVC comercial. Asa, conduta e hélice trocam-se com 2 parafusos cada.</p></div>
+  <div><img src="assets/render_p02_1_linha_agua.png" alt="Linha de água a 66 mm do topo do corpo"><h3>Hélices fundas, corpo à tona</h3><p>Linha de água a 234 mm: as hélices ficam 209 mm abaixo da superfície e não aspiram ar com ondas curtas. O lastro de aço de 2,63 kg fixa esse calado.</p></div>
+  <div><img src="explodida_recorte.png" alt="Vista explodida: tampa, corpo, braçadeiras, asas, condutas, quilha em segmentos e lastro"><h3>Tudo o que é estrutura é impresso</h3><p>16 peças em ASA (≈ 2,2 kg), incluindo o corpo estanque em 2 segmentos colados e as duas tampas. Só o lastro de aço e os tubos de carbono não são impressos. Asa, conduta e hélice trocam-se com 2 parafusos cada.</p></div>
   <div><img src="assets/render_p02_1_tampa_solar.png" alt="Tampa solar laranja com células no topo"><h3>Medir em silêncio</h3><p>Deriva e corrige: sai da geocerca, regressa à velocidade económica e desliga os motores. As medições e o modem acústico correm com os ESC sem corrente.</p></div>
  </div>
 </div></section>
@@ -189,7 +189,7 @@ footer{font-size:14px}
 </div></section>
 
 <section class="band" id="custo"><div class="in">
- <h2>O protótipo custa entre umas centenas e pouco mais de mil euros</h2>
+ <h2>O protótipo custa entre 400 e 1 500 euros, conforme as opções</h2>
  <p class="soft">Estimativas de ordem de grandeza [E] sem nenhuma cotação, sem IVA, portes, mão de obra nem ensaios. Escolha as opções que mais pesam.</p>
  <div class="cost">
   <div class="ctl">
@@ -199,8 +199,6 @@ footer{font-size:14px}
    <div class="seg"><input type="radio" name="cd" id="cd0" value="0" checked><label for="cd0">Célula própria</label><input type="radio" name="cd" id="cd1" value="1"><label for="cd1">Sonda comercial</label></div>
    <label>Rádio à superfície</label>
    <div class="seg"><input type="radio" name="rf" id="rf0" value="0" checked><label for="rf0">LoRa</label><input type="radio" name="rf" id="rf1" value="1"><label for="rf1">LTE-M</label></div>
-   <label>Tampa inferior em POM</label>
-   <div class="seg"><input type="radio" name="sh" id="sh0" value="0"><label for="sh0">Oficina própria</label><input type="radio" name="sh" id="sh1" value="1" checked><label for="sh1">Oficina externa</label></div>
   </div>
   <div>
    <div class="tot"><strong id="cTot"></strong> <span class="soft" id="cMid"></span></div>
@@ -221,6 +219,7 @@ footer{font-size:14px}
    <li>Ligação amovível asa ↔ braçadeira<b>SF &gt; 2,9</b><small>longarina de carbono leva 94 % da carga, 209 MPa no caso extremo</small></li>
    <li>Quilha impressa nas zonas contínuas<b>≤ 3,8 MPa</b><small>limite de projeto 8 MPa para ASA na água; espinha de 2 tubos CF</small></li>
    <li>Jato dos propulsores vs. sensores<b>fora do cone</b><small>244 mm do eixo à gaiola, semiabertura do jato ≈ 12°</small></li>
+   <li>Corpo estanque impresso<b>SF 4</b><small>encurvadura a 1 m de coluna de água; tensão 0,2 MPa. O que decide é a estanquidade (ensaio E-P02-03)</small></li>
    <li>Resistência a 0,5 m/s<b>6,4 N</b><small>velocidade económica 0,27 m/s, 3,09 Wh/km</small></li>
    <li>Controlador de navegação em C<b>16/16</b><small>testes automáticos; protocolo acústico ORLA-AP: 40/40</small></li>
    <li>Período de balanço e arfagem<b>1,2–1,3 s</b><small>na gama das ondas curtas: risco de ressonância a medir em tanque</small></li>
@@ -245,7 +244,7 @@ footer{font-size:14px}
    <li>E-P02-08 Consumo real 24 h<span>decide o diâmetro da tampa solar</span></li></ol></div>
  </div>
  <div class="ask">
-  <div><strong>≈ 840 €</strong><span class="soft">ponto médio da configuração provável do primeiro protótipo (411–1 277 € [E]): acústica incluída, célula de condutividade própria, LoRa</span></div>
+  <div><strong>≈ 810 €</strong><span class="soft">ponto médio da configuração provável do primeiro protótipo (397–1 231 € [E]): acústica incluída, célula de condutividade própria, LoRa</span></div>
   <div><strong>Piscina + albufeira</strong><span class="soft">acesso para os ensaios de rumo, silêncio e consumo real, que decidem a tampa solar</span></div>
   <div><strong>Transdutor acústico</strong><span class="soft">um parceiro ou fornecedor para a peça com maior incerteza de custo e desempenho</span></div>
  </div>
@@ -305,8 +304,7 @@ function sim() {
 const OPT = {
   ac: {A01: [[0, 0], null]},
   cd: {N03: [[20, 60], [150, 300]]},
-  rf: {E04: [[10, 25], [25, 60]]},
-  sh: {S02: [[15, 15], [40, 90]]}
+  rf: {E04: [[10, 25], [25, 60]]}
 };
 function cost() {
   const pick = n => +document.querySelector(`input[name=${n}]:checked`).value;
@@ -314,7 +312,6 @@ function cost() {
   over.A01 = pick('ac') ? null : [0, 0];
   over.N03 = OPT.cd.N03[pick('cd')];
   over.E04 = OPT.rf.E04[pick('rf')];
-  over.S02 = OPT.sh.S02[pick('sh')];
   const g = {};
   D.bom.forEach(b => { const r = over[b.id] || [b.min, b.max]; (g[b.grupo] = g[b.grupo] || [0, 0]); g[b.grupo][0] += r[0]; g[b.grupo][1] += r[1]; });
   const rows = Object.entries(g).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1]));
@@ -365,8 +362,9 @@ const INFO = {
   tampa_solar: ['Tampa solar', 'ASA laranja impressa, Ø176 mm, 52 células cortadas (≈ 2,5 Wp).'],
   celulas_solares: ['Células solares', '52 células de 15,6 mm em grelha desfasada, 52 % do disco.'],
   laminado_solar: ['Laminado solar', 'Base das células, colada no rebaixo Ø153 da tampa.'],
-  corpo_tubo_PVC160: ['Corpo estanque', 'Tubo PVC-U Ø160 × 4 mm, 300 mm. Bateria 3S2P, eletrónica e modem.'],
-  tampa_inferior_POM: ['Tampa inferior', 'POM maquinado com 2 O-rings e passa-cascos M10.'],
+  corpo_segmento_inferior: ['Corpo, segmento inferior', 'ASA maciço impresso, Ø160 × 4 mm. Bateria 3S2P, eletrónica e modem.'],
+  corpo_segmento_superior: ['Corpo, segmento superior', 'ASA maciço impresso, colado ao inferior por uma junta de 15 mm.'],
+  tampa_inferior: ['Tampa inferior', 'ASA maciço impresso, 2 O-rings e 4 passa-cascos M10.'],
   marcacao_ORLA_P02_SOLAR: ['Marcação', 'Texto em relevo acima da linha de água.'],
   bracadeira_BB: ['Braçadeira bombordo', 'Meio anel impresso: aperta o corpo e recebe a asa.'],
   bracadeira_EB: ['Braçadeira estibordo', 'Meio anel impresso: aperta o corpo e recebe a asa.'],
@@ -387,7 +385,7 @@ const INFO = {
   gaiola_sensores: ['Gaiola de sensores', 'Aberta, longe do jato das hélices: temperatura, pressão, condutividade.'],
   transdutor_envelope: ['Transdutor acústico', 'Envelope Ø36 × 35 mm para o modem ORLA-AP.'],
   sensores_envelope: ['Sensores', 'Envelope reservado para as sondas.'],
-  lastro_aco: ['Lastro', 'Aço S235 Ø50, 2,30 kg: dá o calado e a autorrecuperação.'],
+  lastro_aco: ['Lastro', 'Aço S235 Ø50 × 171 mm, 2,63 kg: dá o calado e a autorrecuperação.'],
   cone_lastro_vante: ['Cone de vante', 'Carenagem impressa do lastro.'],
   cone_lastro_re: ['Cone de ré', 'Carenagem impressa do lastro.']
 };

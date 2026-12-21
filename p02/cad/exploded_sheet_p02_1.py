@@ -22,23 +22,24 @@ NAVY = "#13204a"
 ITEMS = [
     (1, ["tampa_solar"], "Tampa solar com bujão e 2 O-rings", 1, "ASA laranja, impressa"),
     (2, ["laminado_solar", "celulas_solares"], "Laminado solar (células cortadas 15,6 mm)", 1, "comprado / laminado em epóxi"),
-    (3, ["corpo_tubo_PVC160"], "Corpo estanque, tubo Ø160×4 L300", 1, "PVC-U, comprado"),
-    (4, ["tampa_inferior_POM"], "Tampa inferior, 2 O-rings, 4 passa-cascos M10", 1, "POM, maquinada"),
-    (5, ["bracadeira_BB", "bracadeira_EB"], "Meia-braçadeira com sapata da asa (BB/EB)", 2, "ASA navy, impressa"),
-    (6, ["asa_BB", "asa_EB"], "Asa NACA 0015 amovível com lingueta", 2, "ASA navy, impressa deitada"),
-    (7, ["longarina_CF_BB", "longarina_CF_EB"], "Longarina/conduta de cabo Ø8/6", 2, "tubo de carbono"),
-    (8, ["conduta_BB", "conduta_EB"], "Conduta com estator de 3 braços", 2, "ASA navy, impressa"),
-    (9, ["motor_BB", "motor_EB"], "Motor BLDC selado (envelope)", 2, "comprado"),
-    (10, ["helice_BB", "helice_EB"], "Hélice 3 pás Ø46", 2, "laranja, comprada ou impressa"),
-    (11, ["aranha_inferior"], "Aranha inferior / raiz da quilha", 1, "ASA navy, impressa"),
-    (12, ["quilha_segmento_superior"], "Carenagem superior da quilha", 1, "ASA navy, impressa deitada"),
-    (13, ["espinha_tubos_CF"], "Espinha da quilha, 2 tubos Ø8/6 L293", 2, "tubo de carbono"),
-    (14, ["gaiola_sensores"], "Gaiola de sensores aberta", 1, "ASA navy, impressa"),
-    (15, ["transdutor_envelope"], "Transdutor acústico ORLA-AP (envelope)", 1, "a selecionar"),
-    (16, ["sensores_envelope"], "Sensores C/T/P (envelopes)", 1, "comprados"),
-    (17, ["quilha_segmento_inferior"], "Carenagem inferior da quilha", 1, "ASA navy, impressa deitada"),
-    (18, ["lastro_aco"], "Lastro, varão Ø50 cortado à medida", 1, "aço S235 pintado"),
-    (19, ["cone_lastro_vante", "cone_lastro_re"], "Cones do bolbo (vante laranja, ré navy)", 2, "ASA, impressos"),
+    (3, ["corpo_segmento_superior"], "Corpo, segmento superior Ø160×4 L150 (fêmea)", 1, "ASA branco maciço, impresso"),
+    (4, ["corpo_segmento_inferior"], "Corpo, segmento inferior Ø160×4 L165 (macho)", 1, "ASA branco maciço, impresso; colado a epóxi"),
+    (5, ["tampa_inferior"], "Tampa inferior, 2 O-rings, 4 passa-cascos M10", 1, "ASA maciço, impressa"),
+    (6, ["bracadeira_BB", "bracadeira_EB"], "Meia-braçadeira com sapata da asa (BB/EB)", 2, "ASA navy, impressa"),
+    (7, ["asa_BB", "asa_EB"], "Asa NACA 0015 amovível com lingueta", 2, "ASA navy, impressa deitada"),
+    (8, ["longarina_CF_BB", "longarina_CF_EB"], "Longarina/conduta de cabo Ø8/6", 2, "tubo de carbono"),
+    (9, ["conduta_BB", "conduta_EB"], "Conduta com estator de 3 braços", 2, "ASA navy, impressa"),
+    (10, ["motor_BB", "motor_EB"], "Motor BLDC selado (envelope)", 2, "comprado"),
+    (11, ["helice_BB", "helice_EB"], "Hélice 3 pás Ø46", 2, "laranja, comprada ou impressa"),
+    (12, ["aranha_inferior"], "Aranha inferior / raiz da quilha", 1, "ASA navy, impressa"),
+    (13, ["quilha_segmento_superior"], "Carenagem superior da quilha", 1, "ASA navy, impressa deitada"),
+    (14, ["espinha_tubos_CF"], "Espinha da quilha, 2 tubos Ø8/6 L293", 2, "tubo de carbono"),
+    (15, ["gaiola_sensores"], "Gaiola de sensores aberta", 1, "ASA navy, impressa"),
+    (16, ["transdutor_envelope"], "Transdutor acústico ORLA-AP (envelope)", 1, "a selecionar"),
+    (17, ["sensores_envelope"], "Sensores C/T/P (envelopes)", 1, "comprados"),
+    (18, ["quilha_segmento_inferior"], "Carenagem inferior da quilha", 1, "ASA navy, impressa deitada"),
+    (19, ["lastro_aco"], "Lastro, varão Ø50 cortado à medida", 1, "aço S235 pintado"),
+    (20, ["cone_lastro_vante", "cone_lastro_re"], "Cones do bolbo (vante laranja, ré navy)", 2, "ASA, impressos"),
 ]
 
 
@@ -84,7 +85,7 @@ def main(img_path, pos_path):
         tx.text(0.07, y, name, fontsize=8.3, va="top")
         tx.text(0.97, y, str(q), fontsize=8.3, va="top", ha="right")
         tx.text(0.07, y - 0.018, mat, fontsize=7.2, va="top", color="#666")
-        y -= 0.045
+        y -= 0.042
     y -= 0.01
     notes = ("Fixações (A4): braçadeiras ↔ aranha 4× M4; aranha ↔ tampa inferior 3× M5 em insertos;\n"
              "aperto das braçadeiras 4× M5 passantes; asa ↔ sapata 2× M5 verticais por asa (insertos);\n"

@@ -93,9 +93,10 @@ def build(ballast_mass=1.0, h=0.004):
     parts.append(Part("Corpo estanque (envelope)", p, dv, 1.0, mass=0.0))
     tube_m = math.pi * B["D"] * B["t"] * H * B["rho"]
     p, dv = cyl_z(rb - B["t"], rb, 0, H, h / 2)
-    parts.append(Part("Tubo PVC-U Ø160", p, dv, 0.0, mass=tube_m))
+    parts.append(Part("Tubo do corpo, ASA impresso maciço", p, dv, 0.0, mass=tube_m))
     p, dv = cyl_z(0, rb, 0, B["cap_bottom_t"], h / 2)
-    parts.append(Part("Tampa inferior POM", p, dv, 0.0, mass=math.pi * rb ** 2 * B["cap_bottom_t"] * 1410 * 0.85))
+    parts.append(Part("Tampa inferior, ASA impresso maciço", p, dv, 0.0,
+                      mass=math.pi * rb ** 2 * B["cap_bottom_t"] * B["cap_bottom_rho"] * 0.85))
     p, dv = cyl_z(0, B["cap_top_D"] / 2, H, H + B["cap_top_t"], h / 2)
     parts.append(Part("Tampa solar (ASA laranja + laminado)", p, dv, 1.0, mass=B["cap_top_mass"]))
     p, dv = cyl_z(rb, rb + R["t"], R["z0"], R["z0"] + R["h"], h / 2)
@@ -318,6 +319,43 @@ def naca_section(c, tc, hole_d=0.0, hole_x=0.30, n=400):
 
 
 # =============================================================== relatório
+def corpo_impresso(z_wl, m):
+    """Verificação do corpo estanque impresso (tubo em 2 segmentos + tampa inferior) — ADR-P02-08."""
+    out("### 6d. Corpo e tampa inferior impressos (ADR-P02-08)")
+    out()
+    r, t, D = B["D"] / 2, B["t"], B["D"]
+    rm = r - t / 2
+    h_op = z_wl                    # base do corpo abaixo da linha de água, flutuação direita
+    h_des = 1.0                    # [H] coluna de projeto: ondas, virar e endireitar, manuseamento
+    E_wet, nu = 1.2e9, 0.35        # [D] ASA ≈ 2 GPa seco; [H] −40 % para água, temperatura e fluência
+    sig_lim = 40e6 * 0.6 / 3       # mesmo critério das asas (8 MPa)
+    p_cr = 2 * E_wet / (1 - nu ** 2) * (t / D) ** 3   # encurvadura de tubo longo sob pressão exterior
+    out("| Verificação | Valor | Limite / margem |")
+    out("|---|---:|---|")
+    for name, h in (("operação (base a %.0f mm)" % (h_op * 1e3), h_op), ("projeto (coluna 1,0 m)", h_des)):
+        p = RHO * G * h
+        out(f"| Pressão exterior, {name} | {p / 1e3:.1f} kPa | encurvadura {p_cr / 1e3:.0f} kPa → SF {p_cr / p:.0f} |")
+        out(f"| Tensão circunferencial, {name} | {p * r / t / 1e6:.2f} MPa | {sig_lim / 1e6:.0f} MPa |")
+    # flexão do corpo acima da braçadeira: arrasto lateral do corpo a 0,5 m/s distribuído entre z = 0,05 e a LA
+    f_body = 0.5 * RHO * 0.5 ** 2 * 1.0 * D * (z_wl - R["h"])   # Cd 1,0, como em drag_components
+    M = f_body * (z_wl - R["h"]) / 2
+    Zs = math.pi * rm ** 2 * t
+    out(f"| Flexão do corpo acima da braçadeira (0,5 m/s) | {M / Zs / 1e6:.3f} MPa entre camadas | {sig_lim / 2e6:.0f} MPa (½ entre camadas) |")
+    lap_A = 2 * math.pi * rm * B["lap"]
+    F_lift = 2 * m * G                      # [H] levantar pela tampa solar com fator dinâmico 2
+    out(f"| Junta colada (levantar {m:.1f} kg pela tampa, ×2) | {F_lift / lap_A / 1e3:.0f} kPa de corte | "
+        f"epóxi em ASA ≥ 2 MPa [H] |")
+    out()
+    out(f"Os esforços no corpo são muito baixos: a carga das asas e da quilha passa pelas braçadeiras e pela aranha, não pelo "
+        f"tubo. O que decide o corpo impresso é a **estanquidade**, não a resistência: parede maciça de {t * 1e3:.0f} mm "
+        "(8 perímetros de 0,5 mm, sem enchimento), camada 0,2 mm, fluxo ligeiramente acima do nominal, interior revestido "
+        "a epóxi; zonas dos O-rings lixadas (as linhas de camada ficam paralelas ao O-ring e não abrem caminho axial); "
+        "face dos passa-cascos impressa contra a mesa. Validar com vácuo + 24 h em água (E-P02-03). "
+        f"Com ASA ({B['rho']:.0f} kg/m³) em vez de PVC-U (1400) o corpo fica mais leve e o lastro sobe para manter a "
+        "imersão dos propulsores (ver §2). **Só para a plataforma de superfície P02**: a garrafa V0.1 a 50 m não pode usar "
+        "um corpo impresso.")
+
+
 def report(md, study):
     yt = P.thruster_y()
     y_root = P.R_BODY + R["t"]
@@ -330,7 +368,8 @@ def report(md, study):
 
     out("## 1. Arquitetura dimensional (resultado do dimensionamento)")
     out()
-    out(f"* Corpo: tubo PVC-U Ø{B['D'] * 1e3:.0f} × {B['t'] * 1e3:.1f} mm, altura {B['H'] * 1e3:.0f} mm; tampa solar Ø{B['cap_top_D'] * 1e3:.0f} mm.")
+    out(f"* Corpo: tubo impresso em ASA maciço Ø{B['D'] * 1e3:.0f} × {B['t'] * 1e3:.1f} mm, altura {B['H'] * 1e3:.0f} mm, em 2 segmentos "
+        f"colados; tampa inferior impressa; tampa solar Ø{B['cap_top_D'] * 1e3:.0f} mm.")
     out(f"* Eixo dos propulsores a y = ±{yt * 1e3:.0f} mm → **distância entre eixos {2 * yt * 1e3:.0f} mm**, "
         f"envergadura total (exterior das condutas) **{2 * (yt + T['duct_OD'] / 2) * 1e3:.0f} mm**.")
     out(f"* Asas NACA 00{int(W['tc'] * 100)}: corda {W['c_root'] * 1e3:.0f} → {W['c_tip'] * 1e3:.0f} mm, espessura máx. "
@@ -618,6 +657,8 @@ def report(md, study):
         "carga nas juntas; a carenagem é feita em segmentos enfiados nos tubos (impressão deitada, sem suportes) e fica a "
         f"≤ {k_worst / 1e6:.1f} MPa nas zonas contínuas. Os tubos entram 20 mm em furos cegos do lastro, "
         "colados com epóxi; lastro pintado/epoxi para isolar o contacto carbono–aço em água salgada (corrosão galvânica).")
+    out()
+    corpo_impresso(z_wl, m)
     out()
     # ---- energia
     out("## 7. Energia e autonomia")

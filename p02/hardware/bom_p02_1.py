@@ -48,7 +48,8 @@ def main():
     for n, v in printed_parts():
         if n.startswith("helice"):
             continue  # hélices contadas em P02
-        g = v * fill * rho / 1000 * PRINT_WASTE
+        f = 1.0 if n.startswith(P.PRINT["solid"]) else fill   # corpo e tampa inferior estanques: maciços
+        g = v * f * rho / 1000 * PRINT_WASTE
         cmin = g / 1000 * ASA_EUR_KG[0] + ENERGY_EUR[0]
         cmax = g / 1000 * ASA_EUR_KG[1] + ENERGY_EUR[1]
         pm += g

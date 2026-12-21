@@ -6,6 +6,9 @@
 
 | Peça | Volume CAD (cm³) | Massa ASA (g) | Custo material (€) |
 |---|---:|---:|---:|
+| corpo_segmento_inferior | 308 | 379 | 9.8–15.9 |
+| corpo_segmento_superior | 279 | 343 | 8.9–14.5 |
+| tampa_inferior | 259 | 319 | 8.3–13.6 |
 | tampa_solar | 595 | 440 | 11.3–18.4 |
 | bracadeira_BB | 124 | 91 | 2.6–4.5 |
 | bracadeira_EB | 124 | 91 | 2.6–4.5 |
@@ -19,20 +22,19 @@
 | quilha_segmento_inferior | 90 | 67 | 2.0–3.5 |
 | cone_lastro_vante | 26 | 19 | 0.8–1.6 |
 | cone_lastro_re | 36 | 26 | 1.0–1.9 |
-| **Total impressos** | | **1145** | **33–56** |
+| **Total impressos** | | **2185** | **59–100** |
 
 ## Componentes comprados e maquinados
 
 | Id | Grupo | Item | Especificação | Qtd | Origem | € unit. [E] | € total [E] | Notas |
 |---|---|---|---|---:|---|---:|---:|---|
-| S01 | Estrutura | Tubo do corpo | PVC-U Ø160×4 (SN4) cortado a 300 mm | 1 | comprado | 5–15 | 5–15 | confirmar ovalização e parede reais |
-| S02 | Estrutura | Tampa inferior | POM Ø160 maquinado: bujão com 2 O-rings, 4 passa-cascos M10, 3 insertos M5 | 1 | maquinado | 15–90 | 15–90 | 15 € material em oficina própria, 40–90 € em oficina externa |
 | S03 | Estrutura | O-rings | NBR/EPDM para bujões Ø152 (2 por tampa) | 4 | comprado | 0.5–1.5 | 2–6 |  |
 | S04 | Estrutura | Tubo de carbono | CF pultrudido Ø8/6, 1 m (longarinas 2×65 mm + espinha 2×293 mm) | 1 | comprado | 6–15 | 6–15 |  |
 | S05 | Estrutura | Lastro | varão de aço S235 Ø50 × 151 mm (2,32 kg) com 2 furos cegos Ø8 | 1 | maquinado | 5–15 | 5–15 | pintura incluída em S08 |
 | S06 | Estrutura | Fixações A4 | 4× M4, 4× M5 passantes, 3× M5, 4× M5 das asas, 2× M6, insertos roscados | 1 | comprado | 8–20 | 8–20 | kit |
 | S07 | Estrutura | Conectores IP68 | 3–4 vias M10/M12 (2 motores, sensores, transdutor) | 4 | comprado | 5–15 | 20–60 | profundidade nominal ≥ 10 m |
 | S08 | Estrutura | Consumíveis | epóxi (colagem CF, laminação das células), tinta do lastro, dessecante, silicone | 1 | comprado | 8–20 | 8–20 |  |
+| S09 | Estrutura | Selagem do corpo impresso | epóxi de laminação para colar a junta dos 2 segmentos e revestir o interior do tubo e da tampa inferior | 1 | comprado | 5–15 | 5–15 | só necessário com o corpo impresso (ADR-P02-08) |
 | P01 | Propulsão | Motor BLDC estanque | classe ≈ 45 W 12 V para água (outrunner selado ou microthruster comercial) | 2 | comprado | 20–70 | 40–140 | selecionar por ensaio em banco E-P02-02 |
 | P02 | Propulsão | Hélice | Ø46 mm 3 pás, laranja | 2 | comprado/impresso | 2–10 | 4–20 | impressa para ensaio, comprada para operação |
 | P03 | Propulsão | ESC bidirecional | 3S, controlo a baixa rotação (arranque suave ou sensores Hall) | 2 | comprado | 15–40 | 30–80 | firmware aberto tipo AM32 [D: confirmar] |
@@ -53,12 +55,12 @@
 
 | Grupo | € [E] | % do ponto médio |
 |---|---:|---:|
-| Eletrónica | 115–340 | 23% |
+| Eletrónica | 115–340 | 24% |
 | Sensores | 45–375 | 22% |
 | Acústica | 50–300 | 18% |
 | Propulsão | 74–240 | 16% |
-| Estrutura | 69–241 | 16% |
-| Impressos (ASA) | 33–56 | 5% |
-| **Total protótipo** | **386–1552** | 100% |
+| Estrutura | 54–151 | 11% |
+| Impressos (ASA) | 59–100 | 8% |
+| **Total protótipo** | **397–1506** | 100% |
 
 Leitura: o intervalo é largo sobretudo por três itens — **transdutor acústico**, **sensor de condutividade** e **propulsores**. Sem o transdutor/modem acústico (P02 a operar só como plataforma de superfície) e com sensores de gama baixa, o protótipo fica na metade inferior do intervalo. Mão de obra, ensaios e ferramentas não estão incluídos. Próximo passo: 3 cotações para P01, P03, A01, N03 e S02 (ver docs P02.1 §12).

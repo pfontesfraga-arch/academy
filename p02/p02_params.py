@@ -22,11 +22,15 @@ ENV = dict(
 
 # ------------------------------------------------------------------ corpo (câmara estanque)
 BODY = dict(
-    D=0.160,             # tubo PVC-U Ø160 (diâmetro normalizado EN 1401/1452) — escolhido no estudo de dimensionamento
-    t=0.0040,            # parede (série SN4 típica para Ø160 [D: confirmar com fornecedor])
+    D=0.160,             # Ø160 (diâmetro do PVC-U normalizado, mantido para a alternativa de tubo comprado)
+    t=0.0040,            # parede impressa maciça: 8 perímetros de 0,5 mm (= parede SN4 do PVC)
     H=0.300,             # altura do corpo cilíndrico (sem tampa)
-    rho=1400.0,          # PVC-U
-    cap_bottom_t=0.015,  # tampa inferior POM (bujão + flange), 2 O-rings
+    rho=1070.0,          # ASA maciço, 100 % [D] — corpo IMPRESSO (ADR-P02-08); era PVC-U 1400
+    split_z=0.150,       # o tubo imprime-se em 2 segmentos (≤ 165 mm de altura cada) ...
+    lap=0.015,           # ... unidos por junta de meia-espessura (2 + 2 mm) de 15 mm, colada a epóxi
+    glue_gap=0.0001,     # folga radial por face para a cola
+    cap_bottom_t=0.015,  # tampa inferior (bujão + flange), 2 O-rings
+    cap_bottom_rho=1070.0,  # ASA maciço impresso (ADR-P02-08); era POM 1410
     cap_top_D=0.176,     # tampa circular laranja com painel solar (aba de 8 mm sobre o tubo)
     cap_top_t=0.022,
     cap_top_mass=0.45,   # tampa ASA (595 cm³ no CAD × 60 % × 1070 = 0,38 kg) + laminado solar ≈ 0,07 kg
@@ -78,7 +82,8 @@ KEEL = dict(
 )
 
 # ------------------------------------------------------------------ impressão 3D
-PRINT = dict(rho_ASA=1070.0, rho_PETG=1270.0, fill=0.60)   # fração de material efetiva (perímetros + enchimento) [H]
+PRINT = dict(rho_ASA=1070.0, rho_PETG=1270.0, fill=0.60,   # fração de material efetiva (perímetros + enchimento) [H]
+             solid=("corpo_", "tampa_inferior"))           # peças estanques impressas maciças (100 %)
 
 # ------------------------------------------------------------------ massas internas e equipamentos [H] (kg, z do CG)
 EQUIP = [

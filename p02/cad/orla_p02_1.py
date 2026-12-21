@@ -96,11 +96,27 @@ def cyl_z(r, z0, z1, x=0.0, y=0.0):
 
 # ======================================================================== corpo estanque
 def body_tube():
+    """Tubo inteiro (alternativa: PVC-U comprado, ou impressão numa só peça em impressoras com Z ≥ 300 mm)."""
     return cq.Workplane("XY").circle(RB).circle(RI).extrude(H)
 
 
+def ring_z(ro, ri, z0, z1):
+    return cyl_z(ro, z0, z1).cut(cyl_z(ri, z0, z1))
+
+
+def body_segment(lower):
+    """Tubo impresso em 2 segmentos (ADR-P02-08), junta de meia-espessura colada a epóxi: o segmento inferior tem o
+    macho do lado de dentro (diâmetro interior contínuo para a bateria e o bujão), o superior a fêmea do lado de fora
+    (diâmetro exterior contínuo para a tampa e a marcação)."""
+    zs, lap, g = B["split_z"] * mm, B["lap"] * mm, B["glue_gap"] * mm
+    rm = (RB + RI) / 2
+    if lower:
+        return ring_z(RB, RI, 0, zs).union(ring_z(rm - g, RI, zs - 0.5, zs + lap))
+    return ring_z(RB, RI, zs + lap, H).union(ring_z(RB, rm + g, zs, zs + lap + 0.5))
+
+
 def bottom_cap():
-    """Bujão POM com 2 O-rings radiais (ranhuras) e 4 passa-cascos M10 (motores BB/EB, sensores, transdutor);
+    """Bujão impresso em ASA maciço (era POM maquinado) com 2 O-rings radiais (ranhuras) e 4 passa-cascos M10 (motores BB/EB, sensores, transdutor);
     3 insertos M5 na face inferior para a aranha."""
     t = B["cap_bottom_t"] * mm
     cap = cq.Workplane("XY").circle(RI - 0.1).extrude(t)
@@ -374,12 +390,13 @@ def build(ballast_mass):
     keel_top = -SPIDER_T - 6
     parts = {
         # nome: (sólido, cor, fabrico)
-        "corpo_tubo_PVC160": (body_tube(), "branco", "comprado"),
-        "tampa_inferior_POM": (bottom_cap(), "pom", "maquinado"),
+        "corpo_segmento_inferior": (body_segment(True), "branco", "impresso"),
+        "corpo_segmento_superior": (body_segment(False), "branco", "impresso"),
+        "tampa_inferior": (bottom_cap(), "pom", "impresso"),
         "tampa_solar": (solar_cap(), "laranja", "impresso"),
         "laminado_solar": (solar_panel()[0], "backsheet", "comprado"),
         "celulas_solares": (solar_panel()[1], "solar", "comprado"),
-        "marcacao_ORLA_P02_SOLAR": (marking(), "marca", "vinil"),
+        "marcacao_ORLA_P02_SOLAR": (marking(), "marca", "relevo no corpo (pintar)"),
         "bracadeira_BB": (ring_half(+1), "navy", "impresso"),
         "bracadeira_EB": (ring_half(-1), "navy", "impresso"),
         "aranha_inferior": (spider(), "navy", "impresso"),
@@ -411,8 +428,8 @@ def build(ballast_mass):
 
 
 EXPLODE = {  # deslocamentos da vista explodida (mm)
-    "tampa_solar": (0, 0, 120), "laminado_solar": (0, 0, 150), "celulas_solares": (0, 0, 150), "marcacao_ORLA_P02_SOLAR": (0, 0, 0),
-    "tampa_inferior_POM": (0, 0, -60),
+    "tampa_solar": (0, 0, 150), "laminado_solar": (0, 0, 180), "celulas_solares": (0, 0, 180),
+    "tampa_inferior": (0, 0, -60), "corpo_segmento_superior": (0, 0, 60), "marcacao_ORLA_P02_SOLAR": (0, 0, 60),
     "bracadeira_BB": (0, 70, 0), "bracadeira_EB": (0, -70, 0),
     "asa_BB": (0, 150, 0), "asa_EB": (0, -150, 0), "longarina_CF_BB": (0, 150, 0), "longarina_CF_EB": (0, -150, 0),
     "conduta_BB": (0, 230, 0), "conduta_EB": (0, -230, 0), "motor_BB": (0, 230, 0), "motor_EB": (0, -230, 0),
@@ -442,8 +459,10 @@ def ballast_from_design():
 
 def export_parts(parts):
     for n, (s, _, fab) in parts.items():
-        if n.startswith(("motor_", "laminado", "celulas", "marcacao", "transdutor", "sensores", "espinha", "longarina", "corpo")):
+        if n.startswith(("motor_", "laminado", "celulas", "marcacao", "transdutor", "sensores", "espinha", "longarina")):
             continue
+        if n == "corpo_segmento_superior":
+            s = s.union(parts["marcacao_ORLA_P02_SOLAR"][0])      # marcação em relevo de 0,4 mm, impressa com o tubo
         cq.exporters.export(s, os.path.join(OUT, f"{n}.step"))
         if "impresso" in fab:
             shp = s
@@ -453,6 +472,10 @@ def export_parts(parts):
             bb = shp.val().BoundingBox()
             shp = shp.translate((-bb.center.x, -bb.center.y, -bb.zmin))
             cq.exporters.export(shp, os.path.join(OUT, f"{n}.stl"), tolerance=0.05, angularTolerance=0.15)
+    # alternativa: tubo numa só peça, para impressoras com Z ≥ 300 mm
+    whole = body_tube().union(parts["marcacao_ORLA_P02_SOLAR"][0])
+    cq.exporters.export(whole, os.path.join(OUT, "corpo_tubo_inteiro.step"))
+    cq.exporters.export(whole, os.path.join(OUT, "corpo_tubo_inteiro.stl"), tolerance=0.05, angularTolerance=0.15)
 
 
 def assembly(parts, offsets=None, name="ORLA_P02_1"):

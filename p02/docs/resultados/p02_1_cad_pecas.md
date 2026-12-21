@@ -1,13 +1,14 @@
 Células solares: 52 → 52% da área do disco da tampa
-Lastro 2.300 kg → varão Ø50 × 149 mm
+Lastro 2.631 kg → varão Ø50 × 171 mm
 | Peça | Fabrico | Volume (cm³) | Caixa envolvente (mm) |
 |---|---|---:|---|
-| corpo_tubo_PVC160 | comprado | 588.1 | 160 × 160 × 300 |
-| tampa_inferior_POM | maquinado | 259.3 | 152 × 152 × 15 |
+| corpo_segmento_inferior | impresso | 307.8 | 160 × 160 × 165 |
+| corpo_segmento_superior | impresso | 278.8 | 160 × 160 × 150 |
+| tampa_inferior | impresso | 259.3 | 152 × 152 × 15 |
 | tampa_solar | impresso | 595.4 | 176 × 176 × 40 |
 | laminado_solar | comprado | 23.9 | 153 × 153 × 1 |
 | celulas_solares | comprado | 3.8 | 132 × 132 × 0 |
-| marcacao_ORLA_P02_SOLAR | vinil | 0.2 | 20 × 54 × 25 |
+| marcacao_ORLA_P02_SOLAR | relevo no corpo (pintar) | 0.2 | 20 × 54 × 25 |
 | bracadeira_BB | impresso | 123.7 | 200 × 104 × 50 |
 | bracadeira_EB | impresso | 123.7 | 200 × 104 × 50 |
 | aranha_inferior | impresso | 230.3 | 176 × 176 × 16 |
@@ -25,7 +26,7 @@ Lastro 2.300 kg → varão Ø50 × 149 mm
 | espinha_tubos_CF | comprado | 12.9 | 53 × 8 × 293 |
 | transdutor_envelope | comprado | 35.1 | 36 × 36 × 35 |
 | sensores_envelope | comprado | 11.6 | 16 × 40 × 44 |
-| lastro_aco | maquinado | 290.2 | 149 × 50 × 50 |
+| lastro_aco | maquinado | 332.4 | 171 × 50 × 50 |
 | cone_lastro_vante | impresso | 26.4 | 34 × 50 × 50 |
 | cone_lastro_re | impresso | 35.8 | 46 × 50 × 50 |
 | longarina_CF_BB | comprado | 1.4 | 8 × 65 × 8 |

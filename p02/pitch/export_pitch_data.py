@@ -73,7 +73,7 @@ def main():
                for r in csv.DictReader(f, delimiter=";")]
     imp = md_table(os.path.join(res, "p02_1_bom.md"), "Peça")
     tot = [r for r in imp if "Total" in r[0]][0][3].strip("*").replace("–", "-").split("-")
-    bom.append(dict(id="IMP", grupo="Impressos", item="Peças impressas em ASA (13)", qtd=1,
+    bom.append(dict(id="IMP", grupo="Impressos", item="Peças impressas em ASA (16, incluindo o corpo estanque e as tampas)", qtd=1,
                     min=float(tot[0]), max=float(tot[1]), notas="massa a partir do CAD"))
     data["bom"] = bom
     out = os.path.join(HERE, "data.json")

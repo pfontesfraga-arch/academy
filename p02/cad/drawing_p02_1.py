@@ -253,7 +253,7 @@ def title_block(s, d, mb, ox, oy):
         ("CG / CB", f"z = {d['cg'][2] * mm:.0f} / {d['cb'][2] * mm:.0f} mm"),
         ("GM (transv. = longit.)", f"≈ {gm:.0f} mm; autorrecuperação 0–175°" if gm else "-"),
         ("Linha de água", f"z = {d['z_wl'] * mm:.0f} mm (água salgada); +8 mm em água doce"),
-        ("Materiais", "corpo PVC-U Ø160×4; tampa inf. POM; impressos ASA;"),
+        ("Materiais", "impresso ASA (corpo e tampas maciços, 2 segm. colados);"),
         ("", "tubos CF Ø8/6 (longarinas, espinha); lastro aço S235 pintado"),
         ("Estado", "PRÉ-DIMENSIONAMENTO — validar em tanque (E-P02-01…08)"),
         ("Licença", "CERN-OHL-W-2.0"),

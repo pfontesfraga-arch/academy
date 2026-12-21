@@ -3,6 +3,27 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.1 — corpo estanque impresso] — 21-12-2026
+
+Todos os componentes estruturais passam a ser impressos em 3D, incluindo o tubo do corpo e a tampa inferior
+([ADR-P02-08](p02/docs/adr/ADR-P02-08-corpo-impresso.md)).
+
+### Alterado
+- Tubo do corpo: PVC-U comprado → ASA maciço impresso, Ø160 × 4 mm, em 2 segmentos (165 + 150 mm) com junta de
+  meia-espessura de 15 mm colada a epóxi; alternativa numa só peça para impressoras com Z ≥ 300 mm.
+- Tampa inferior: POM maquinado → ASA maciço impresso, mesma geometria.
+- Marcação "ORLA P02 / SOLAR" em relevo impresso com o tubo.
+- Corpo 0,28 kg mais leve → lastro 2,30 → **2,63 kg** (varão Ø50 × 171 mm); deslocamento 6,02 kg;
+  GM 154 → **172 mm**; GZ máx. 210 → 228 mm a 120°.
+- BOM: saem o tubo PVC e o bujão POM, entra a selagem a epóxi; peças impressas 1,1 → 2,2 kg de ASA;
+  total estimado [E] 386–1 552 € → **397–1 506 €**.
+- Pacote de impressão: 19 STL (16 peças estruturais, 2 hélices de ensaio e o tubo inteiro como alternativa),
+  STEP e LEIA-ME com parâmetros das peças estanques e montagem do corpo. Vista explodida com 20 itens.
+
+### Adicionado
+- `p02_naval.py` §6d: verificação do corpo impresso (pressão exterior, encurvadura, flexão entre camadas, junta colada).
+- Risco R-P02-11 (fuga pelo corpo impresso), mitigado pelo ensaio E-P02-03 antes da eletrónica.
+
 ## [P02.1 — pitch interativo e pacote de impressão 3D] — 21-12-2026
 
 ### Adicionado
