@@ -427,6 +427,7 @@ PRINT_ORIENT = {  # rotação para a orientação de impressão (eixo, ângulo) 
     "quilha_segmento_superior": ((1, 0, 0), 90), "quilha_segmento_inferior": ((1, 0, 0), 90),
     "conduta_BB": ((0, 1, 0), 90), "conduta_EB": ((0, 1, 0), 90),
     "tampa_solar": ((1, 0, 0), 180),
+    "helice_BB": ((0, 1, 0), 90), "helice_EB": ((0, 1, 0), 90),
 }
 
 

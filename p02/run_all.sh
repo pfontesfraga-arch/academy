@@ -11,6 +11,7 @@ $PY p02/p02_naval.py --md --estudo > "$RES/p02_1_naval.md"
 $PY p02/cad/orla_p02_1.py > "$RES/p02_1_cad_pecas.md"
 $PY p02/cad/drawing_p02_1.py
 $PY p02/hardware/bom_p02_1.py > "$RES/p02_1_bom.md"
+$PY p02/cad/pack_print_p02_1.py > /dev/null   # zip das peças impressas (STL + STEP + LEIA-ME)
 (cd p02 && $PY p02_station_keeping.py > docs/resultados/p02_1_station_keeping.md)
 $PY p02/pitch/export_pitch_data.py   # dados e modelo 3D do pitch interativo (p02/pitch)
 if [[ "${1:-}" == "--render" ]]; then

@@ -3,7 +3,7 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
-## [P02.1 — pitch interativo] — 21-12-2026
+## [P02.1 — pitch interativo e pacote de impressão 3D] — 21-12-2026
 
 ### Adicionado
 - `p02/pitch/index.html`: pitch interativo (página única) com modelo 3D rodável e clicável, simulador de balanço de
@@ -11,6 +11,13 @@ Nenhuma versão foi ainda construída nem ensaiada em hardware.
   verificações estruturais e plano de ensaios E-P02-01…09.
 - `p02/pitch/export_pitch_data.py`: gera `data.json` a partir de `p02_naval`, `p02_params`, dos resultados e do BOM
   (nenhum número escrito à mão) e `modelo_p02_1.json` (o GLB em JSON, não versionado) para a página.
+
+- `p02/cad/pack_print_p02_1.py` → `p02/out/ORLA_P02_1_impressao_3D.zip`: 15 STL na orientação de impressão
+  (verificadas como sólidos fechados), STEP editáveis e LEIA-ME com material, cor, orientação, dimensões, massa e
+  fixações.
+
+### Alterado
+- Hélices exportadas com o eixo na vertical para impressão (`PRINT_ORIENT`).
 
 ### Notas
 - O simulador usa o modelo estacionário do relatório naval (§7) e reproduz a sua tabela (ex.: 5 cm/s → 13 Wh/dia;
