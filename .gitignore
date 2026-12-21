@@ -5,3 +5,7 @@ __pycache__/
 p02/out/ORLA_P02_1_explodida.glb
 p02/cad/render/node_modules
 p02/pitch/modelo_p02_1.json
+p02_2/out/impressao/
+p02_2/out/GYRINUS_explodida.glb
+p02_2/render/node_modules
+p02_2/render/*.glb

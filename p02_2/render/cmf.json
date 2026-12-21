@@ -1,0 +1,132 @@
+{
+ "parts": {
+  "casco_inferior": {
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "casco_superior": {
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "carapaca": {
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "friso_sutura": {
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": true,
+   "emissive": 0.25
+  },
+  "laminados_solares": {
+   "rough": 0.18,
+   "metal": 0.2,
+   "edges": false,
+   "clearcoat": 1.0
+  },
+  "olho_LED": {
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false,
+   "emissive": 0.25
+  },
+  "esterno": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "asa_BB": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "asa_EB": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "longarina_CF_BB": {
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "longarina_CF_EB": {
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "conduta_BB": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "conduta_EB": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "propulsor_BB": {
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "propulsor_EB": {
+   "rough": 0.45,
+   "metal": 0.6,
+   "edges": false
+  },
+  "helice_BB": {
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "helice_EB": {
+   "rough": 0.4,
+   "metal": 0.1,
+   "edges": false
+  },
+  "quilha_segmento_superior": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "gaiola_sensores": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": true
+  },
+  "quilha_segmento_inferior": {
+   "rough": 0.7,
+   "metal": 0.0,
+   "edges": false
+  },
+  "espinha_tubos_CF": {
+   "rough": 0.35,
+   "metal": 0.1,
+   "edges": false
+  },
+  "transdutor_envelope": {
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "sensores_envelope": {
+   "rough": 0.4,
+   "metal": 0.5,
+   "edges": false
+  },
+  "bolbo_vante": {
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  },
+  "bolbo_re": {
+   "rough": 0.78,
+   "metal": 0.0,
+   "edges": true
+  }
+ }
+}

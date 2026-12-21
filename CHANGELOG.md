@@ -3,6 +3,31 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.2 GYRINUS — redesenho de produto] — 21-12-2026
+
+Regresso à plataforma de superfície sem voo (o P03 fica como estudo arquivado). Redesenho de produto da P02.1
+([p02_2/docs/P02.2-gyrinus-design.md](p02_2/docs/P02.2-gyrinus-design.md)): linguagem militar-futurista e minimalista
+inspirada no besouro-girador (Gyrinus), tudo impresso em 3D, propulsores e hélices comprados, ferramentas de código
+aberto. A função do P02.1 não muda: mesma linha de água (234 mm), propulsores, asas NACA, quilha e eletrónica.
+
+### Adicionado
+- `p02_2/cad/gyrinus.py` (build123d/OpenCascade): casco hexagonal em 2 segmentos com fundo e sapatas integrados,
+  carapaça facetada com 2 rebaixos solares e sutura, friso laranja, esterno, condutas hexagonais, gaiola em favo,
+  bolbo impresso em 2 metades; STEP e glTF com cores, STL na orientação de impressão, 6 placas 3MF com cor.
+- `p02_2/gyrinus_hidro.py`: hidrostática e curvas GZ calculadas a partir do sólido de fabrico (voxelização), com o
+  código de equilíbrio do P02.1; o lastro é resolvido e volta ao CAD. Resultados [C]: deslocamento 6,72 kg, GM 176 mm,
+  GZ máx. 250 mm a 120°, autorrecuperação de 5° a 175°; facetas SF 3,3 com 1 m de coluna.
+- Pacote `ORLA_P02_2_GYRINUS_impressao_3D.zip` (14 STL fechadas, 6 × 3MF, STEP, LEIA-ME).
+- Estúdio de render PBR headless (`p02_2/render/studio.html`, three.js) e prancha de design gerada dos resultados.
+- ADR-P02-09 (linguagem GYRINUS), ADR-P02-10 (lastro impresso com granalha), ADR-P02-11 (hidrostática do CAD);
+  riscos R-P02.2-01…07 e ensaios E-P02.2-01…08.
+- CI: lint de `p02_2` e execução da hidrostática com build123d.
+
+### Alterado face ao P02.1
+- 16 → 14 peças impressas; 4 → 2 O-rings no corpo (fundo integrado); saem as braçadeiras, a aranha e ≈ 8 parafusos.
+- Lastro 2,63 kg de aço maciço → 3,29 kg de granalha + epóxi num bolbo impresso de 320 mm; área ao vento +21 %.
+- Hélices de ensaio impressas → hélices compradas com os propulsores.
+
 ## [P03 — Voo e Amaragem (conceito)] — 21-12-2026
 
 Nova versão: a ORLA descola de terra, voa até ao ponto, amara, fica na água a recolher e volta a voar para a base

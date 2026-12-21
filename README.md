@@ -49,7 +49,27 @@ Pitch interativo (modelo 3D, simulador de energia, configurador de custo): [p02/
 
 Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; requer node + playwright).
 
-## ORLA P03 — Voo e Amaragem (estudo de conceito)
+## ORLA P02.2 GYRINUS — redesenho de produto (plataforma de superfície, sem voo)
+
+![ORLA P02.2 GYRINUS](p02_2/out/prancha_design_gyrinus.png)
+
+A P02.1 redesenhada como produto: linguagem **militar-futurista e minimalista** inspirada no **besouro-girador**
+(Gyrinus), casco hexagonal grafite, carapaça com 2 élitros solares e uma sutura laranja de sinal; **14 peças, todas
+impressas** (incluindo o lastro, um bolbo cheio de granalha), propulsores e hélices comprados. A função do P02.1 não
+muda (mesma linha de água e propulsores) e a hidrostática é calculada **a partir do próprio CAD** (build123d).
+Documento: [p02_2/docs/P02.2-gyrinus-design.md](p02_2/docs/P02.2-gyrinus-design.md).
+
+| Entregável | Onde |
+|---|---|
+| CAD como código (build123d): STEP, glTF, STL, placas 3MF | `p02_2/cad/gyrinus.py`, `p02_2/out/` |
+| Hidrostática e GZ a partir do CAD, comparação com o P02.1 | `p02_2/gyrinus_hidro.py` → [resultados](p02_2/docs/resultados/gyrinus_hidro.md) |
+| Pacote de impressão (STL + 3MF + STEP + LEIA-ME) | `p02_2/out/ORLA_P02_2_GYRINUS_impressao_3D.zip` |
+| Renders PBR (three.js) e prancha de design | `p02_2/render/`, `p02_2/out/render_gyrinus_*.png` |
+| Decisões | ADR-P02-09/10/11 em [p02/docs/adr/](p02/docs/adr/) |
+
+Regenerar: `bash p02_2/run_all.sh [--render]`.
+
+## ORLA P03 — Voo e Amaragem (estudo de conceito, arquivado)
 
 ![ORLA P03 amarada](p03/out/render_p03_amarada.png)
 
@@ -76,6 +96,7 @@ tools/           calculadoras: energia, mecânica, balanço de ligação acústi
 cad/             modelo CAD paramétrico (CadQuery), desenho cotado, saídas STEP/STL/SVG
 hardware/        lista de materiais (CSV)
 p02/             ORLA P02.1: parâmetros, cálculos navais, simulação, CAD, BOM, docs e ADR
+p02_2/           ORLA P02.2 GYRINUS: redesenho de produto da P02.1 (build123d, hidrostática do CAD, 3MF, renders)
 p03/             ORLA P03: voo e amaragem — dimensionamento, modelo de conceito, docs e ADR
 ```
 

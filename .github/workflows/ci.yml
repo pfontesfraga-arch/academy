@@ -22,10 +22,14 @@ jobs:
           python tools/acoustic_link.py --md > /dev/null
           python sim/mac_sim.py --md > /dev/null
       - name: Lint Python
-        run: python -m pyflakes gateway sim tools p02/p02_naval.py p02/p02_params.py p02/p02_station_keeping.py p02/hardware p02/pitch p02/cad/pack_print_p02_1.py p03/p03_params.py p03/p03_voo.py p03/cad
+        run: python -m pyflakes gateway sim tools p02/p02_naval.py p02/p02_params.py p02/p02_station_keeping.py p02/hardware p02/pitch p02/cad/pack_print_p02_1.py p03/p03_params.py p03/p03_voo.py p03/cad p02_2
       - name: P02.1 — cálculos navais e simulação de manutenção de posição (controlador C via ctypes)
         run: |
           python p02/p02_naval.py --md --estudo > /dev/null
           python p02/p02_station_keeping.py --horas 2 > /dev/null
       - name: P03 — dimensionamento de voo e amaragem
         run: python p03/p03_voo.py > /dev/null
+      - name: P02.2 GYRINUS — hidrostática calculada do CAD (build123d)
+        run: |
+          pip install build123d
+          python p02_2/gyrinus_hidro.py --md > /dev/null
