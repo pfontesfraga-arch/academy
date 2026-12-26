@@ -105,7 +105,8 @@ def in_hull_envelope(p):
 # =============================================================== modelo de massas e impulsão a partir do CAD
 FILL = {  # fração de material: maciço (estanque) ou enchimento alagável [H, como P02.1]
     "casco_inferior": MAT["solid"], "casco_superior": MAT["solid"], "bolbo_lastro": MAT["solid"],
-    "crista": MAT["solid"], "carapaca": MAT["fill"], "esterno": MAT["fill"],
+    "crista": MAT["solid"], "crista_proa": MAT["solid"], "crista_popa": MAT["solid"],
+    "carapaca": MAT["fill"], "esterno": MAT["fill"],
     "bandeira_laranja": MAT["solid"], "bandeira_branca": MAT["solid"],
 }
 MASS_FIXED = {  # componentes comprados (kg) [H, classes do P02.1]
@@ -131,6 +132,12 @@ def part_cloud(name, shape, fab):
     if name in MASS_FIXED:
         mass = MASS_FIXED[name]
         disp = np.full(len(pts), vol / max(len(pts), 1)) if name.startswith("propulsor") else np.zeros(len(pts))
+    elif name.startswith("balao"):
+        F = G.FLOAT                              # peça leve estanque: pele + giroide [H]; desloca o volume todo
+        v_skin = shape.area * F["skin"] / 1e9
+        mass = (v_skin + F["infill"] * max(vol - v_skin, 0.0)) * MAT["rho_ASA"]
+        src = f"CAD × ASA pele {F['skin']:.1f} mm + giroide {F['infill']:.0%} [H]"
+        disp = np.full(len(pts), vol / max(len(pts), 1))
     elif name.startswith(("longarina", "espinha", "mastro")):
         mass = vol * MAT["rho_CF"]
         src = "CAD × CF 1550 kg/m³"
@@ -142,7 +149,7 @@ def part_cloud(name, shape, fab):
         disp = np.full(len(pts), vol * f / max(len(pts), 1))
         if name.startswith(("casco", "carapaca", "bolbo")):
             disp[:] = 0.0                        # dentro de um envelope estanque contado à parte
-            if name == "casco_inferior":         # sapatas e reforços fora do envelope deslocam água
+            if name.startswith("casco"):         # sapatas, reforços e nervuras fora do envelope deslocam água
                 outside = ~in_hull_envelope(pts)
                 disp[outside] = vol / len(pts)
     return Cloud(name, pts, dv, mass, disp, src)
@@ -251,22 +258,73 @@ def p021_reference(ref):
     return stability(pts, w, ref["m"], ref["cg"])
 
 
+def silhouette_xz(shapes, z_min, h=1.0):
+    """Área (mm²) da silhueta lateral (projeção no plano xz) da união das peças, acima da cota z_min."""
+    tris = []
+    for sh in shapes:
+        verts, tr = sh.tessellate(0.3, 0.3)
+        V = np.array([(v.X, v.Z) for v in verts])
+        T = np.array(tr, dtype=int)
+        tris.append(V[T])
+    tris = np.concatenate(tris)
+    lo, hi = tris.reshape(-1, 2).min(axis=0), tris.reshape(-1, 2).max(axis=0)
+    xs = np.arange(lo[0] + h / 2, hi[0], h)
+    zs = np.arange(max(lo[1], z_min) + h / 2, hi[1], h)
+    occ = np.zeros((len(xs), len(zs)), dtype=bool)
+    for a, b, c in tris:
+        x0, x1 = min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
+        z0, z1 = min(a[1], b[1], c[1]), max(a[1], b[1], c[1])
+        i0, i1 = np.searchsorted(xs, x0), np.searchsorted(xs, x1, side="right")
+        j0, j1 = np.searchsorted(zs, z0), np.searchsorted(zs, z1, side="right")
+        if i1 <= i0 or j1 <= j0:
+            continue
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(d) < 1e-9:
+            continue
+        X, Z = np.meshgrid(xs[i0:i1], zs[j0:j1], indexing="ij")
+        l1 = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Z - c[1])) / d
+        l2 = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Z - c[1])) / d
+        occ[i0:i1, j0:j1] |= (l1 >= 0) & (l2 >= 0) & (1 - l1 - l2 >= 0)
+    return occ.sum() * h * h
+
+
+MAST_SET = ("mastro_CF", "farol_LED", "farol_lente", "bandeira_laranja", "bandeira_branca")
+
+
 def windage(z_wl):
-    """Área lateral (vento de través) acima da linha de água, mm²: casco com bojo + tampa + crista [C, aprox.]."""
-    hu, ca, cr = G.HULL, G.CARAPACE, G.CREST
-    zs = np.linspace(z_wl, hu["H"], 60)
-    hull = np.trapezoid([(hu["bow"] + hu["stern"]) * CAD.bulge(z) for z in zs], zs)
-    cap = (hu["bow"] + hu["stern"] + 2 * ca["lip"]) * ca["t"] - 2 * CAD.TOP_INSET * ca["shoulder"] * 0.71 / 2
-    xs = np.linspace(G.MAST["x"], cr["x_front"], 60)
-    crest = np.trapezoid([CAD.crest_h(x) for x in xs], xs) + 2 * cr["boss_r"] * cr["boss_h"] / 2
-    return hull + cap + crest
+    """Área lateral (vento de través) acima da linha de água, mm², medida na silhueta das peças do CAD (balão,
+    tampa, crista, casco); o mastro, o farol e a bandeira contam-se à parte [C]."""
+    parts = CAD.build(170.0)
+    return silhouette_xz([s for n, (s, _, _) in parts.items() if n not in MAST_SET], z_wl)
+
+
+def crest_shading(e_deg=30.0, rev_a=False):
+    """Fração da área dos 2 laminados à sombra da crista com o sol de través a e_deg de elevação [C, geométrico].
+    Só o laminado do lado oposto ao sol fica à sombra; a sombra começa na face da crista."""
+    ca, cr = G.CARAPACE, G.CREST
+    ring = CAD.plan(-ca["lip"] + CAD.TOP_INSET + ca["recess"] + 0.5, 1.0, 720)
+    gap = cr["w"] / 2 + 3.5
+    x_aft = G.MAST["x"] + cr["boss_r"] + 5.5
+    up = sorted((x, y) for x, y in ring if y > 0)
+    xs = np.linspace(x_aft, max(x for x, _ in up) - 0.5, 400)
+    yw = np.interp(xs, [p[0] for p in up], [p[1] for p in up])
+    lam = np.clip(yw - gap, 0, None)
+
+    def h_a(x):   # crista da rev. A (só sobre a tampa, da proa x = 90 ao mastro)
+        if x > 90.0:
+            return 0.0
+        u = min(1.0, (90.0 - x) / (90.0 - G.MAST["x"]))
+        return 2.0 + 34.0 * u ** 1.6 + 1.6 * math.sin(3 * math.pi * u) * u
+    hc = np.array([h_a(x) if rev_a else max(0.0, G.crest_z(x) - CAD.ZTOP) for x in xs])
+    shade = np.clip(hc / math.tan(math.radians(e_deg)) - (gap - cr["w"] / 2), 0, lam)
+    return shade.sum() / (2 * lam.sum())
 
 
 def windage_mast():
     """Área ao vento do mastro, do farol e da bandeira (mm²): (bandeira alinhada com o vento, bandeira de través).
     A bandeira roda livre no mastro: alinha-se com o vento e só a manga fica de frente [H, como um cata-vento]."""
     M = G.MAST
-    mast = M["D"] * (M["h"] - G.CREST["boss_h"])
+    mast = M["D"] * (M["h"] - G.CREST["boss_h"])          # acima do cubo da crista
     lamp = M["beacon_D"] * M["beacon_h"] + M["lens_D"] * M["lens_h"]
     sleeve = 2 * M["sleeve_apo"] / G.COS30 * M["flag_h"]
     return mast + lamp + sleeve, mast + lamp + sleeve + M["flag_w"] * M["flag_h"] / 2   # vela latina: triângulo
@@ -334,9 +392,9 @@ def report():
         ("Lastro", f"{ref['mb']:.2f} kg (varão de aço comprado)", f"{s['m_fill']:.2f} kg (granalha no bolbo impresso)", ""),
         ("GM", f"{sr['gm'] * 1e3:.0f} mm", f"{st['gm'] * 1e3:.0f} mm", f"{(st['gm'] / sr['gm'] - 1) * 100:+.0f} %"),
         ("GZ máximo", f"{gzmax_r[0] * 1e3:.0f} mm a {gzmax_r[1]}°", f"{gzmax[0] * 1e3:.0f} mm a {gzmax[1]}°", ""),
-        ("Área ao vento de través (acima da LA)", f"{w_old / 100:.0f} cm²", f"{w_new / 100:.0f} cm²",
+        ("Área ao vento de través (acima da LA, balão + tampa + crista)", f"{w_old / 100:.0f} cm²", f"{w_new / 100:.0f} cm²",
          f"{(w_new / w_old - 1) * 100:+.0f} % [C, aprox.]"),
-        ("+ crista, mastro, farol e bandeira alinhada com o vento", "—", f"{(w_new + wm[0]) / 100:.0f} cm²",
+        ("+ mastro, farol e bandeira alinhada com o vento", "—", f"{(w_new + wm[0]) / 100:.0f} cm²",
          f"{((w_new + wm[0]) / w_old - 1) * 100:+.0f} % [C, aprox.]"),
         ("+ bandeira de través (pior caso, presa)", "—", f"{(w_new + wm[1]) / 100:.0f} cm²",
          f"{((w_new + wm[1]) / w_old - 1) * 100:+.0f} % [C, aprox.]"),
@@ -371,6 +429,19 @@ def report():
     out()
     out("Sem facetas planas não há flexão de placa: a tensão cai para uma fração da do hexágono do P02.2. A estanquidade "
         "continua a ser o risco principal (R-P02-11, ensaio E-P02-03), sobretudo na junta colada a meia altura.")
+    out()
+    out("## 6. Vento e sombra da crista (rev. B)")
+    out()
+    U = P.ENV["wind_op"]
+    f_old = 0.5 * P.ENV["rho_a"] * w_old / 1e6 * U ** 2
+    f_new = 0.5 * P.ENV["rho_a"] * (w_new + wm[0]) / 1e6 * U ** 2
+    out(f"* Força do vento de través a {U:.0f} m/s (½·ρ_ar·A·U², C_D = 1 como no P02.1): P02.1 {f_old:.2f} N → "
+        f"P02.3 {f_new:.2f} N (×{f_new / f_old:.1f}) [C, aprox.]. O balão e a crista são uma vela, como na Physalia: a "
+        "energia de manutenção de posição sobe e tem de ser medida (E-P02.3-08); a simulação do P02.1 "
+        "(p02_station_keeping.py) não foi repetida para esta forma.")
+    for e in (30.0, 45.0):
+        out(f"* Sombra da crista nos laminados, sol de través a {e:.0f}° de elevação: rev. A {crest_shading(e, True):.0%} → "
+            f"rev. B {crest_shading(e):.0%} da área solar [C, geométrico, sem difusa].")
     return st, sr, m, s
 
 

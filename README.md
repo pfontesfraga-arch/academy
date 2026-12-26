@@ -54,12 +54,13 @@ Regenerar tudo: `bash p02/run_all.sh` (acrescentar `--render` para os renders; r
 ![ORLA P02.3 CARAVELA](p02_3/out/prancha_design_caravela.png)
 
 Evolução do GYRINUS com inspiração mista na **caravela portuguesa**: o organismo *Physalia*, que flutua num balão
-com crista, e o navio de vela latina.
-* **Forma**: corpo curvo em vez de hexagonal. O casco em ovo estreita para baixo e enche à linha de água; a tampa
-  almofadada leva uma crista laranja até ao mastro, com bandeira em vela latina.
-* **Cores**: branco e laranja.
-* **Fabrico**: 16 peças impressas; propulsores e hélices comprados.
-* **Hidrostática** a partir do CAD: 6,64 kg, GM 169 mm, autorrecuperação de qualquer ângulo.
+com crista, e o navio de vela latina. **Rev. B** ([ADR-P02-14](p02/docs/adr/ADR-P02-14-caravela-balao.md)):
+* **Forma**: um balão branco comprido assente na água, proa afilada e popa romba, com uma crista laranja de ponta a
+  ponta até ao mastro e bandeira em vela latina. Por baixo, o casco estanque com nervuras (*Rhizostoma*).
+* **Cores**: branco e laranja (Sinal, Grafite e Physalia como alternativas).
+* **Fabrico**: 20 peças impressas; propulsores e hélices comprados.
+* **Hidrostática** a partir do CAD: 7,74 kg, GM 173 mm, autorrecuperação de qualquer ângulo. Custo: área ao vento ×3
+  do P02.1, por medir em ensaio.
 
 Documento: [p02_3/docs/P02.3-caravela-design.md](p02_3/docs/P02.3-caravela-design.md).
 
@@ -124,7 +125,7 @@ cad/             modelo CAD paramétrico (CadQuery), desenho cotado, saídas STE
 hardware/        lista de materiais (CSV)
 p02/             ORLA P02.1: parâmetros, cálculos navais, simulação, CAD, BOM, docs e ADR
 p02_2/           ORLA P02.2 GYRINUS: redesenho de produto da P02.1 (build123d, hidrostática do CAD, 3MF, renders)
-p02_3/           ORLA P02.3 CARAVELA: forma curva (caravela-portuguesa + caravela), branco e laranja
+p02_3/           ORLA P02.3 CARAVELA: balão da caravela-portuguesa + vela de caravela, branco e laranja
 p03/             ORLA P03: voo e amaragem — dimensionamento, modelo de conceito, docs e ADR
 ```
 

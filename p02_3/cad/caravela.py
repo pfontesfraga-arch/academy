@@ -28,6 +28,7 @@ PRINT_DIR = os.path.join(OUT, "impressao")
 
 mm = 1000.0
 HU, CA, PD, DU, ST, CG_, BU, MS, CREST = G.HULL, G.CARAPACE, G.PAD, G.DUCT, G.STERNUM, G.CAGE, G.BULB, G.MAST, G.CREST
+FL, RB = G.FLOAT, G.RIBS
 T, W, K = P.THR, P.WING, P.KEEL
 H = HU["H"]
 RI = 76.0                                   # raio da zona de vedação redonda (Ø152, interface P02.1)
@@ -187,7 +188,36 @@ def hull_lower():
         s -= cyl(3.2, -1, 10, HU["ins_r"] * math.cos(math.radians(a)), HU["ins_r"] * math.sin(math.radians(a)))
     for sg in (1, -1):
         s += pad(sg)
-    return s
+    return s + ribs(RB["z"][0][0], zs - 0.2)
+
+
+def _rib_h(z):
+    """Altura da nervura à cota z: sobe do fundo, mantém-se, e morre antes da base do balão."""
+    (a0, a1), (b0, b1) = RB["z"]
+    if z <= a1:
+        u = (z - a0) / (a1 - a0)
+    elif z >= b0:
+        u = (b1 - z) / (b1 - b0)
+    else:
+        u = 1.0
+    u = max(0.0, min(1.0, u))
+    return 0.3 + (RB["h"] - 0.3) * (0.5 - 0.5 * math.cos(math.pi * u))
+
+
+def ribs(z0, z1):
+    """Nervuras verticais do casco submerso (os braços da Rhizostoma): 8 tiras de 8 mm que saem 3 mm da parede,
+    afinadas nas pontas; a face interior fica 1 mm dentro da parede (sem superfícies coincidentes)."""
+    (a0, a1), (b0, b1) = RB["z"]
+    marks = (a0 + 8, a0 + 16, a0 + 24, a1, b0, b0 + 9, b0 + 18, b0 + 27, *range(int(a1) + 20, int(b0), 20))
+    zs = sorted({z0, z1, *[z for z in marks if z0 + 2 < z < z1 - 2]})
+    # loft regrado: com espessura variável o loft suave do OCC ondula; estações a ≤ 20 mm seguem o bojo do casco
+    out_ = Solid.loft([plan_wire(-_rib_h(z), bulge(z), z) for z in zs], ruled=True)
+    shell = out_ - hull_loft(1.0, [zs[0] - 1] + zs[1:-1] + [zs[-1] + 1])
+    wedges = None
+    for i in range(RB["n"]):
+        w = Rot(0, 0, RB["a0"] + 360.0 * i / RB["n"]) * box(0, 220, -RB["w"] / 2, RB["w"] / 2, z0 - 1, z1 + 1)
+        wedges = w if wedges is None else wedges + w
+    return shell & wedges
 
 
 def pad(sg):
@@ -218,7 +248,7 @@ def hull_upper():
     s = hull_loft(0.0, stations(zs, H, 5)) - hull_loft(wl, stations(zs + lap - 1, H + 1, 5))
     s -= plan_prism(wl / 2 - g, zs - 1, zs + lap + 0.5, sc)          # fêmea da junta (o macho é vertical)
     s += plan_prism(wl - 0.5, H - HU["land"], H) - cyl(RI, H - HU["land"] - 1, H + 1)
-    return s
+    return s + ribs(zs + 0.2, RB["z"][1][1])
 
 
 def marking(depth=0.6):
@@ -270,31 +300,112 @@ def carapace():
     for sg in (1, -1):
         c -= rec & box(x_aft, 300, *sorted((sg * gap, sg * 300)), ZTOP - 5, ZTOP + 2)
         c -= cyl(4.0, H + CA["cavity_top"] - 1, ZTOP, -10, sg * 22)          # saída dos fios de cada laminado
-    sw = CREST["w"] / 2 + 0.15
-    c -= box(MS["x"], CREST["x_front"] + 0.3, -sw, sw, ZTOP - CREST["seat"], ZTOP + 1)   # ranhura da crista
+    c -= blade_xz(CAP_X[0] - 1, CAP_X[1] + 1, lambda x: cap_z(x) + 1.5, crest_bottom, CREST["w"] + 0.3)  # ranhura
     c -= cyl(CREST["boss_r"] + 0.2, ZTOP - CREST["seat"], ZTOP + 1, MS["x"], 0)
     c -= cyl(MS["D"] / 2 + 0.15, ZTOP - MS["socket"], ZTOP + 1, MS["x"], 0)  # encaixe do mastro
-    c -= cyl_x(CA["eye_d"] / 2, 60, HU["bow"] + CA["lip"] + 5, 0, H + CA["eye_z"])   # olho de proa
+    for y in EYE_Y:                                       # 2 olhos de proa, um de cada lado da crista
+        c -= cyl_x(CA["eye_d"] / 2, 60, HU["bow"] + CA["lip"] + 5, y, H + CA["eye_z"])
     return c
 
 
-def crest_h(x):
-    u = max(0.0, min(1.0, (CREST["x_front"] - x) / (CREST["x_front"] - MS["x"])))
-    return CREST["h_front"] + (CREST["h_aft"] - CREST["h_front"]) * u ** 1.6 + CREST["wave"] * math.sin(3 * math.pi * u) * u
+CAP_X = (-(HU["stern"] + CA["lip"]), HU["bow"] + CA["lip"])   # extremos da tampa na linha central
+EYE_Y = (22.0, -22.0)
+
+
+def cap_z(x):
+    """Cota do topo da tampa na linha central (topo plano + ombro curvo nas pontas)."""
+    r = CA["shoulder"]
+    d = min(x - CAP_X[0], CAP_X[1] - x)
+    if d >= TOP_INSET:
+        return ZTOP
+    d = max(d, 0.0)
+    phi = math.acos(max(-1.0, min(1.0, 1 - d / r)))
+    return ZTOP - r * math.sin(math.radians(45)) + r * math.sin(phi)
+
+
+def crest_bottom(x):
+    return max(cap_z(x) - CREST["seat"], H + 0.3)
+
+
+def blade_xz(x0, x1, ztop, zbot, w, n=None):
+    """Lâmina vertical de espessura w (centrada em y = 0) entre as curvas zbot(x) e ztop(x), x de x0 a x1."""
+    n = n or max(8, int(abs(x1 - x0) / 1.5))
+    xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    pts = [(x, zbot(x)) for x in xs] + [(x, ztop(x)) for x in reversed(xs)]
+    face = Face(Wire.make_polygon([Vector(x, -w / 2, z) for x, z in pts], close=True))
+    return Solid.extrude(face, Vector(0, w, 0))
 
 
 def crest():
-    """Crista laranja (a "vela" do balão): lâmina de 6 mm que nasce rasa à proa e sobe em curva até ao cubo do
-    mastro. Impressa de pé, sem suportes (a aresta superior só recua à medida que sobe). Colada na ranhura."""
-    w, z0 = CREST["w"], ZTOP - CREST["seat"]
-    xf, xm = CREST["x_front"], MS["x"]
-    top = [(xf - (xf - xm) * i / 40, 0.0) for i in range(41)]
-    pts = [(xm, z0), (xf, z0)] + [(x, ZTOP + crest_h(x)) for x, _ in top]
-    face = Face(Wire.make_polygon([Vector(x, -w / 2, z) for x, z in pts], close=True))
-    blade = Solid.extrude(face, Vector(0, w, 0))
-    r, hb = CREST["boss_r"], CREST["boss_h"]
+    """Crista central (sobre a tampa, com o cubo do mastro): lâmina de 6 mm cujo fundo segue o topo da tampa e cuja
+    aresta é a linha contínua da crista (G.crest_z, com a orla ondulada). Impressa de pé, sem suportes (a aresta
+    superior nunca passa os 45° de saliência). Colada na ranhura da tampa; sai com a tampa."""
+    xm, r, hb = MS["x"], CREST["boss_r"], CREST["boss_h"]
+    blade = blade_xz(CAP_X[0], CAP_X[1], G.crest_z, crest_bottom, CREST["w"])
+    z0 = ZTOP - CREST["seat"]
     boss = cyl(r, z0, ZTOP + hb - 4, xm, 0) + Pos(xm, 0, ZTOP + hb - 4) * Solid.make_cone(r, r - 4, 4)
     return (blade + boss) - cyl(MS["D"] / 2 + 0.15, z0 - 1, ZTOP + hb + 1, xm, 0) - marking()
+
+
+def fin_range(front):
+    """Extensão em x das cristas de proa e de popa sobre o dorso do balão (até a crista ter ≥ 3 mm)."""
+    step = 1.0 if front else -1.0
+    x = CAP_X[1] + 0.6 if front else CAP_X[0] - 0.6
+    x0 = x
+    lim = FL["x_bow"] - 8 if front else FL["x_stern"] + 8
+    while G.crest_z(x + step) - G.float_zt(x + step) >= 3.0 and (x + step - lim) * step < 0:
+        x += step
+    return (x0, x) if front else (x, x0)
+
+
+def crest_fin(front):
+    """Crista de proa ou de popa: continua a linha da crista central sobre o dorso do balão. Impressa de pé."""
+    x0, x1 = fin_range(front)
+    return blade_xz(x0, x1, G.crest_z, lambda x: G.float_zt(x) - CREST["seat"], CREST["w"])
+
+
+# ======================================================================== balão (rev. B): flutuador da Physalia
+def float_section(x):
+    """Secção do balão na estação x: base reta + flancos com recolhimento, ombros redondos e convés plano."""
+    hw, zt, zu = G.float_hw(x), G.float_zt(x), G.float_zu(x)
+    h = zt - zu
+    tb = min(FL["tb"], 0.15 * h, 0.15 * hw)
+    R = max(1.0, min(FL["R"], 0.4 * h, hw - tb - 1.5))
+    yc, zc = hw - tb - R, zt - R
+    half = [(hw - tb * f, zu + (zc - zu) * f) for f in (0.0, 0.25, 0.5, 0.75)]
+    half += [(yc + R * math.cos(math.radians(a)), zc + R * math.sin(math.radians(a))) for a in range(0, 90, 10)]
+    top = [(yc - 2 * yc * i / 6, zt) for i in range(7)]
+    pts = half + top + [(-y, z) for y, z in reversed(half)]
+    upper = Edge.make_spline([Vector(x, y, z) for y, z in pts])
+    base = Edge.make_line(Vector(x, -hw, zu), Vector(x, hw, zu))
+    return Wire([upper, base])
+
+
+FLOAT_X = (-196.0, -194.0, -190.0, -184.0, -176.0, -166.0, -154.0, -140.0, -124.0, -110.0, -96.0, -40.0, 20.0, 80.0,
+           112.0, 128.0, 144.0, 160.0, 174.0, 186.0, 196.0, 204.0, 210.0, 213.0, 214.0)
+_FLOAT = {}
+
+
+def float_solid():
+    """Envelope do balão inteiro (loft suave pelas secções)."""
+    if "s" not in _FLOAT:
+        _FLOAT["s"] = Solid.loft([float_section(x) for x in FLOAT_X], ruled=False)
+    return _FLOAT["s"]
+
+
+def float_hole():
+    return hull_loft(-FL["glue"], stations(FL["z_base"] - 4, H + 2, 6))
+
+
+def balao(front):
+    """Metade de proa ou de popa do balão: abraça o topo do casco (desliza ao longo de x a partir do corte em x = 0,
+    onde o casco é mais largo), leva a ranhura da crista de proa/popa. Colada ao casco e à outra metade."""
+    b = float_solid() - float_hole() - plan_prism(-(CA["lip"] + FL["well"]), H - 0.5, H + 120)   # poço da tampa
+    b = b & (box(0, 400, -200, 200, 0, 500) if front else box(-400, 0, -200, 200, 0, 500))
+    x0, x1 = fin_range(front)
+    b -= blade_xz(x0 - 0.3, x1 + 0.3, lambda x: G.float_zt(x) + 1.5, lambda x: G.float_zt(x) - CREST["seat"],
+                  CREST["w"] + 0.3)
+    return b
 
 
 # ======================================================================== mastro, bandeira (vela latina) e farol
@@ -346,7 +457,8 @@ def solar_laminates():
 
 
 def eye_led():
-    return cyl_x(CA["eye_d"] / 2 - 0.3, 75, HU["bow"] + CA["lip"] - 2.0, 0, H + CA["eye_z"])
+    return sum((cyl_x(CA["eye_d"] / 2 - 0.3, 75, HU["bow"] + CA["lip"] - 6.0, y, H + CA["eye_z"]) for y in EYE_Y[1:]),
+               cyl_x(CA["eye_d"] / 2 - 0.3, 75, HU["bow"] + CA["lip"] - 6.0, EYE_Y[0], H + CA["eye_z"]))
 
 
 # ======================================================================== esterno (placa sob o fundo + raiz da quilha)
@@ -561,9 +673,13 @@ def build(L_mid=170.0):
     z_rod_bot = Z_BULB + BU["R"] - BU["sleeve"] + 2
     parts = {
         "casco_inferior": (hull_lower(), "sinal", "impresso maciço"),
-        "casco_superior": (hull_upper(), "branco", "impresso maciço"),
+        "casco_superior": (hull_upper(), "sinal", "impresso maciço"),
+        "balao_proa": (balao(True), "branco", "impresso leve"),
+        "balao_popa": (balao(False), "branco", "impresso leve"),
         "carapaca": (carapace(), "branco", "impresso"),
         "crista": (crest(), "sinal", "impresso maciço"),
+        "crista_proa": (crest_fin(True), "sinal", "impresso maciço"),
+        "crista_popa": (crest_fin(False), "sinal", "impresso maciço"),
         "laminados_solares": (solar_laminates(), "solar", "comprado"),
         "olho_LED": (eye_led(), "sinal", "comprado"),
         "esterno": (sternum(), "grafite", "impresso"),
@@ -602,6 +718,7 @@ def apply_libre(parts, libre=None):
 
 EXPLODE = {
     "carapaca": (0, 0, 170), "crista": (0, 0, 220), "laminados_solares": (0, 0, 200), "olho_LED": (60, 0, 170),
+    "balao_proa": (110, 0, 40), "balao_popa": (-110, 0, 40), "crista_proa": (150, 0, 110), "crista_popa": (-150, 0, 110),
     "casco_superior": (0, 0, 70),
     "asa_BB": (0, 120, 0), "asa_EB": (0, -120, 0), "longarina_CF_BB": (0, 120, 0), "longarina_CF_EB": (0, -120, 0),
     "conduta_BB": (0, 200, 0), "conduta_EB": (0, -200, 0), "propulsor_BB": (0, 200, 0), "propulsor_EB": (0, -200, 0),
@@ -655,7 +772,9 @@ PLATES = {  # agrupamento por mesa de impressão (≥ 220 × 220 mm)
     "4_asas_condutas": ["asa_BB", "asa_EB", "conduta_BB", "conduta_EB"],
     "5_quilha_esterno": ["esterno", "quilha_segmento_superior", "quilha_segmento_inferior", "gaiola_sensores"],
     "6_bolbo": ["bolbo_vante", "bolbo_re"],
-    "7_crista_bandeira": ["crista", "bandeira_laranja", "bandeira_branca"],
+    "7_crista_bandeira": ["crista", "crista_proa", "crista_popa", "bandeira_laranja", "bandeira_branca"],
+    "8_balao_proa": ["balao_proa"],
+    "9_balao_popa": ["balao_popa"],
 }
 
 

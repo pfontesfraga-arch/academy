@@ -14,7 +14,7 @@ if [[ "${1:-}" == "--render" ]]; then
   [ -e $R/node_modules ] || ln -s ../../p02/cad/render/node_modules $R/node_modules
   cp p02_3/out/CARAVELA_conjunto.glb p02_3/out/CARAVELA_explodida.glb $R/
   (cd $R && (python3 -m http.server 8766 >/dev/null 2>&1 & echo $! > .srv.pid) && sleep 1 &&
-   node shot.js '[["f=CARAVELA_conjunto.glb&az=35&el=14&zoom=2.6&edges=1","heroi.png"],
+   node shot.js '[["f=CARAVELA_conjunto.glb&az=62&el=14&zoom=2.6&edges=1","heroi.png"],
      ["f=CARAVELA_conjunto.glb&az=32&el=8&zoom=1.55&wl=234&dy=0.23&edges=1","linha_agua.png"],
      ["f=CARAVELA_conjunto.glb&az=20&el=50&zoom=1.45&wl=234&dy=0.25&edges=1","topo.png"],
      ["f=CARAVELA_explodida.glb&az=38&el=16&zoom=2.3&edges=1","explodida.png"],

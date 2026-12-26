@@ -8,6 +8,20 @@
    "edges": false
   },
   "casco_superior": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "balao_proa": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "balao_popa": {
    "cmf": "branco",
    "base": "branco",
    "rough": 0.55,
@@ -22,6 +36,20 @@
    "edges": true
   },
   "crista": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista_proa": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista_popa": {
    "cmf": "sinal",
    "base": "sinal",
    "rough": 0.5,
@@ -218,12 +246,14 @@
  "libres": {
   "caravela": {},
   "sinal": {
-   "casco_superior": "amarelo",
+   "balao_proa": "amarelo",
+   "balao_popa": "amarelo",
    "carapaca": "amarelo",
    "crista": "preto",
+   "crista_proa": "preto",
+   "crista_popa": "preto",
+   "casco_superior": "preto",
    "casco_inferior": "preto",
-   "asa_BB": "preto",
-   "asa_EB": "preto",
    "conduta_BB": "preto",
    "conduta_EB": "preto",
    "esterno": "preto",
@@ -231,22 +261,41 @@
    "quilha_segmento_inferior": "preto",
    "gaiola_sensores": "preto",
    "bolbo_vante": "preto",
-   "bolbo_re": "preto"
+   "bolbo_re": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto"
   },
   "grafite": {
-   "casco_superior": "grafite",
+   "balao_proa": "grafite",
+   "balao_popa": "grafite",
    "carapaca": "grafite",
+   "casco_superior": "grafite",
    "casco_inferior": "grafite",
-   "asa_BB": "preto",
-   "asa_EB": "preto",
-   "conduta_BB": "preto",
-   "conduta_EB": "preto",
+   "conduta_BB": "grafite",
+   "conduta_EB": "grafite",
    "esterno": "preto",
    "quilha_segmento_superior": "preto",
    "quilha_segmento_inferior": "preto",
    "gaiola_sensores": "preto",
    "bolbo_vante": "preto",
-   "bolbo_re": "preto"
+   "bolbo_re": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto"
+  },
+  "physalia": {
+   "balao_proa": "azul",
+   "balao_popa": "azul",
+   "carapaca": "azul",
+   "casco_superior": "azul",
+   "casco_inferior": "azul",
+   "conduta_BB": "azul",
+   "conduta_EB": "azul",
+   "crista": "magenta",
+   "crista_proa": "magenta",
+   "crista_popa": "magenta",
+   "asa_BB": "azul",
+   "asa_EB": "azul",
+   "bandeira_laranja": "magenta"
   }
  },
  "cmf": {
@@ -293,6 +342,24 @@
     0.0
    ],
    "rough": 0.6,
+   "metal": 0.0
+  },
+  "azul": {
+   "rgb": [
+    0.24,
+    0.4,
+    0.86
+   ],
+   "rough": 0.45,
+   "metal": 0.0
+  },
+  "magenta": {
+   "rgb": [
+    0.82,
+    0.3,
+    0.62
+   ],
+   "rough": 0.45,
    "metal": 0.0
   },
   "solar": {

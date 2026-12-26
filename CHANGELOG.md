@@ -3,6 +3,32 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no formato DD-MM-AAAA.
 Nenhuma versão foi ainda construída nem ensaiada em hardware.
 
+## [P02.3 CARAVELA rev. B — balão da caravela-portuguesa] — 26-12-2026
+
+Pedido: foto da *Physalia* ("o corpo deveria ter uma forma mais caravela"), gravura da *Rhizostoma* e "melhorar o
+design para inspiração na caravela portuguesa alforreca". Decisão em [ADR-P02-14](p02/docs/adr/ADR-P02-14-caravela-balao.md).
+
+### Alterado
+- O corpo à vista passa a ser um **balão comprido** (410 × 216 mm) assente na água, com 24 mm submersos: proa
+  afilada e baixa, popa romba e alta. Impresso em 2 metades leves que se colam à volta do casco; a tampa fica
+  embutida num poço do balão (`FLOAT` em `caravela_params.py`, `balao()` em `caravela.py`).
+- **Crista contínua** de ponta a ponta em 3 peças, com orla franzida; alta à popa e no mastro, baixa sobre os
+  laminados (`CREST`).
+- Casco estanque todo laranja, com **8 nervuras** verticais abaixo da água (`RIBS`); 2 olhos de proa.
+- Bolbo avançado 22 mm (era 18). Nova libré de referência "Physalia" (azul e magenta).
+- Hidrostática: massa das metades do balão (pele + giroide [H]), silhueta ao vento a partir do CAD triangulado,
+  sombra da crista nos laminados (§6 de `caravela_hidro.md`).
+- Pacote de impressão: 20 peças, 9 placas, montagem do balão; página de lançamento com a 4.ª libré e as peças novas.
+- Riscos R-P02.3-08..11, ensaios E-P02.3-10..11.
+
+### Resultados [C] (rev. A → rev. B)
+- Deslocamento 6,64 → 7,74 kg; lastro 3,11 → 3,31 kg; **GM 169 → 173 mm**; GZ máximo 247 → 254 mm a 120°;
+  autorrecuperação de 5° a 175° nos dois eixos; caimento nulo.
+- Área ao vento só corpo 197 → 425 cm² (P02.1: 144); força a 8 m/s ≈ 1,84 N (P02.1: 0,56 N). Energia de manutenção
+  de posição **não recalculada**.
+- Sombra da crista nos laminados, sol a 30°: 19 → 23 %.
+- Peças impressas 16 → 20, 1,99 → 2,90 kg de ASA.
+
 ## [P02.3 CARAVELA — casco curvo, branco e laranja] — 21-12-2026
 
 Pedido: inspiração na caravela portuguesa (mistura de inspiração e tecnologia), um corpo menos quadrado e o branco e

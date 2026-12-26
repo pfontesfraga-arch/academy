@@ -62,13 +62,13 @@ def main():
     t.axis("off")
     t.text(0.02, 0.955, "ORLA P02.3", color=FG, fontsize=26, weight="bold", va="center")
     t.text(0.165, 0.955, "CARAVELA", color=ACC, fontsize=26, weight="bold", va="center")
-    t.text(0.30, 0.955, "plataforma de superfície · inspirada na caravela-portuguesa e na caravela · branco e laranja · "
+    t.text(0.30, 0.955, "plataforma de superfície · balão da caravela-portuguesa · vela de caravela · branco e laranja · "
            "tudo impresso, propulsores e hélices comprados", color=MUTED, fontsize=11, va="center")
-    t.text(0.48, 0.475, "tampa: 2 laminados solares e a crista até ao mastro", color=MUTED, fontsize=9)
+    t.text(0.48, 0.475, "balão com a tampa embutida; crista de ponta a ponta", color=MUTED, fontsize=9)
     t.text(0.74, 0.475, f"linha de água {n['wl']} mm: à vista o balão, a crista e a vela", color=MUTED, fontsize=9)
     # biomimética
     y = 0.425
-    t.text(0.50, y, "Caravela-portuguesa (Physalia) + caravela  →  produto", color=FG, fontsize=13, weight="bold")
+    t.text(0.50, y, "Caravela-portuguesa (Physalia) + caravela + Rhizostoma  →  produto", color=FG, fontsize=13, weight="bold")
     for a, b in G.BIOMIMETICS:
         y -= 0.047
         t.text(0.50, y, "▸ " + a, color=MUTED, fontsize=8.6)

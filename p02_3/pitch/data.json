@@ -2,36 +2,60 @@
  "fonte": "gerado por p02_3/pitch/export_pitch_data.py a partir de resultados/caravela_*.md, caravela_params, render/cmf.json, cad/caravela.py (EXPLODE), documento de design e BOM do P02.1",
  "ponto": {
   "z_wl_mm": 234.0,
-  "massa_kg": 6.64,
-  "cg_mm": -99.0,
-  "cb_mm": 63.0,
-  "gm_mm": 169.0,
-  "lastro_kg": 3.11,
-  "caixa_mm": "340 × 408 × 1116"
+  "massa_kg": 7.74,
+  "cg_mm": -63.0,
+  "cb_mm": 82.0,
+  "gm_mm": 173.0,
+  "lastro_kg": 3.31,
+  "caixa_mm": "410 × 408 × 1116"
  },
  "massas": [
   {
    "peca": "casco_inferior",
-   "kg": 0.702,
-   "z_mm": 46.0,
+   "kg": 0.728,
+   "z_mm": 47.0,
    "origem": "CAD × ASA maciço"
   },
   {
    "peca": "casco_superior",
-   "kg": 0.403,
-   "z_mm": 237.0,
+   "kg": 0.412,
+   "z_mm": 235.0,
    "origem": "CAD × ASA maciço"
   },
   {
+   "peca": "balao_proa",
+   "kg": 0.379,
+   "z_mm": 256.0,
+   "origem": "CAD × ASA pele 1.6 mm + giroide 10% [H]"
+  },
+  {
+   "peca": "balao_popa",
+   "kg": 0.422,
+   "z_mm": 260.0,
+   "origem": "CAD × ASA pele 1.6 mm + giroide 10% [H]"
+  },
+  {
    "peca": "carapaca",
-   "kg": 0.329,
+   "kg": 0.328,
    "z_mm": 312.0,
    "origem": "CAD × ASA enchimento 60%"
   },
   {
    "peca": "crista",
-   "kg": 0.025,
-   "z_mm": 341.0,
+   "kg": 0.049,
+   "z_mm": 351.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "crista_proa",
+   "kg": 0.006,
+   "z_mm": 306.0,
+   "origem": "CAD × ASA maciço"
+  },
+  {
+   "peca": "crista_popa",
+   "kg": 0.034,
+   "z_mm": 337.0,
    "origem": "CAD × ASA maciço"
   },
   {
@@ -192,13 +216,13 @@
   },
   {
    "peca": "bolbo_lastro",
-   "kg": 0.137,
+   "kg": 0.144,
    "z_mm": -300.0,
    "origem": "CAD × ASA maciço"
   },
   {
    "peca": "Enchimento do bolbo: granalha de aço + epóxi",
-   "kg": 3.115,
+   "kg": 3.307,
    "z_mm": -300.0,
    "origem": "CAD × 4900 kg/m³ [H]"
   }
@@ -208,84 +232,84 @@
    "ang": 0.0,
    "t22": 0.0,
    "t21": -0.0,
-   "l22": 0.0,
+   "l22": 0.1,
    "l21": -0.1
   },
   {
    "ang": 5.0,
-   "t22": 14.8,
+   "t22": 15.0,
    "t21": 15.0,
-   "l22": 14.9,
+   "l22": 20.6,
    "l21": 14.9
   },
   {
    "ang": 10.0,
-   "t22": 29.4,
+   "t22": 30.0,
    "t21": 29.9,
-   "l22": 29.7,
+   "l22": 39.9,
    "l21": 29.9
   },
   {
    "ang": 20.0,
-   "t22": 58.0,
+   "t22": 58.7,
    "t21": 59.1,
-   "l22": 58.7,
+   "l22": 70.7,
    "l21": 59.0
   },
   {
    "ang": 30.0,
-   "t22": 85.1,
+   "t22": 84.7,
    "t21": 86.6,
-   "l22": 86.2,
+   "l22": 97.5,
    "l21": 86.6
   },
   {
    "ang": 45.0,
-   "t22": 122.6,
+   "t22": 119.9,
    "t21": 125.1,
-   "l22": 124.3,
+   "l22": 132.1,
    "l21": 125.0
   },
   {
    "ang": 60.0,
-   "t22": 155.5,
+   "t22": 151.2,
    "t21": 158.6,
-   "l22": 155.1,
+   "l22": 158.4,
    "l21": 155.7
   },
   {
    "ang": 90.0,
-   "t22": 206.6,
+   "t22": 217.3,
    "t21": 208.9,
-   "l22": 220.0,
+   "l22": 214.8,
    "l21": 217.1
   },
   {
    "ang": 120.0,
-   "t22": 247.4,
+   "t22": 253.8,
    "t21": 227.5,
-   "l22": 248.8,
+   "l22": 239.4,
    "l21": 228.6
   },
   {
    "ang": 150.0,
-   "t22": 143.9,
+   "t22": 155.4,
    "t21": 131.1,
-   "l22": 146.2,
+   "l22": 152.8,
    "l21": 132.9
   },
   {
    "ang": 170.0,
-   "t22": 50.3,
+   "t22": 55.0,
    "t21": 44.4,
-   "l22": 51.0,
+   "l22": 62.6,
    "l21": 46.1
   },
   {
    "ang": 175.0,
-   "t22": 25.4,
+   "t22": 27.6,
    "t21": 22.3,
-   "l22": 25.7,
+   "l22": 36.3,
    "l21": 23.0
   }
  ],
@@ -299,49 +323,49 @@
   {
    "grandeza": "Deslocamento",
    "p021": "6.02 kg",
-   "p022": "6.64 kg",
-   "dif": "+10 %"
+   "p022": "7.74 kg",
+   "dif": "+29 %"
   },
   {
    "grandeza": "Lastro",
    "p021": "2.63 kg (varão de aço comprado)",
-   "p022": "3.11 kg (granalha no bolbo impresso)",
+   "p022": "3.31 kg (granalha no bolbo impresso)",
    "dif": ""
   },
   {
    "grandeza": "GM",
    "p021": "172 mm",
-   "p022": "169 mm",
-   "dif": "-2 %"
+   "p022": "173 mm",
+   "dif": "+0 %"
   },
   {
    "grandeza": "GZ máximo",
    "p021": "227 mm a 120°",
-   "p022": "247 mm a 120°",
+   "p022": "254 mm a 120°",
    "dif": ""
   },
   {
-   "grandeza": "Área ao vento de través (acima da LA)",
+   "grandeza": "Área ao vento de través (acima da LA, balão + tampa + crista)",
    "p021": "144 cm²",
-   "p022": "197 cm²",
-   "dif": "+37 % [C, aprox.]"
+   "p022": "425 cm²",
+   "dif": "+196 % [C, aprox.]"
   },
   {
-   "grandeza": "+ crista, mastro, farol e bandeira alinhada com o vento",
+   "grandeza": "+ mastro, farol e bandeira alinhada com o vento",
    "p021": "—",
-   "p022": "242 cm²",
-   "dif": "+68 % [C, aprox.]"
+   "p022": "468 cm²",
+   "dif": "+226 % [C, aprox.]"
   },
   {
    "grandeza": "+ bandeira de través (pior caso, presa)",
    "p021": "—",
-   "p022": "312 cm²",
-   "dif": "+117 % [C, aprox.]"
+   "p022": "538 cm²",
+   "dif": "+275 % [C, aprox.]"
   },
   {
    "grandeza": "Peças impressas (ASA)",
    "p021": "16 peças, ≈ 2,19 kg (BOM P02.1)",
-   "p022": "16 peças, 1.99 kg",
+   "p022": "20 peças, 2.90 kg",
    "dif": ""
   },
   {
@@ -353,7 +377,7 @@
   {
    "grandeza": "Comprimento do lastro (com pontas)",
    "p021": "≈ 251 mm (varão 171 + cones 34/46)",
-   "p022": "272 mm",
+   "p022": "286 mm",
    "dif": "granalha é menos densa que o aço maciço"
   }
  ],
@@ -375,30 +399,58 @@
   {
    "peca": "casco_inferior",
    "fabrico": "impresso maciço",
-   "vol_cm3": 656.1,
+   "vol_cm3": 680.0,
    "caixa": "186×208×165",
-   "kg": 0.702
+   "kg": 0.728
   },
   {
    "peca": "casco_superior",
    "fabrico": "impresso maciço",
-   "vol_cm3": 376.6,
+   "vol_cm3": 385.0,
    "caixa": "194×173×150",
-   "kg": 0.403
+   "kg": 0.412
+  },
+  {
+   "peca": "balao_proa",
+   "fabrico": "impresso leve",
+   "vol_cm3": 1840.6,
+   "caixa": "214×216×103",
+   "kg": 0.379
+  },
+  {
+   "peca": "balao_popa",
+   "fabrico": "impresso leve",
+   "vol_cm3": 2208.5,
+   "caixa": "196×216×102",
+   "kg": 0.422
   },
   {
    "peca": "carapaca",
    "fabrico": "impresso",
-   "vol_cm3": 512.2,
+   "vol_cm3": 510.8,
    "caixa": "196×176×44",
-   "kg": 0.329
+   "kg": 0.328
   },
   {
    "peca": "crista",
    "fabrico": "impresso maciço",
-   "vol_cm3": 23.1,
-   "caixa": "147×18×50",
-   "kg": 0.025
+   "vol_cm3": 45.3,
+   "caixa": "196×18×98",
+   "kg": 0.049
+  },
+  {
+   "peca": "crista_proa",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 5.2,
+   "caixa": "78×6×57",
+   "kg": 0.006
+  },
+  {
+   "peca": "crista_popa",
+   "fabrico": "impresso maciço",
+   "vol_cm3": 31.5,
+   "caixa": "99×6×99",
+   "kg": 0.034
   },
   {
    "peca": "esterno",
@@ -459,16 +511,16 @@
   {
    "peca": "bolbo_vante",
    "fabrico": "impresso maciço",
-   "vol_cm3": 61.6,
-   "caixa": "64×64×128",
-   "kg": 0.066
+   "vol_cm3": 64.9,
+   "caixa": "64×64×136",
+   "kg": 0.069
   },
   {
    "peca": "bolbo_re",
    "fabrico": "impresso maciço",
-   "vol_cm3": 66.3,
-   "caixa": "64×64×143",
-   "kg": 0.071
+   "vol_cm3": 69.6,
+   "caixa": "64×64×151",
+   "kg": 0.075
   },
   {
    "peca": "bandeira_laranja",
@@ -494,7 +546,7 @@
    ],
    "rough": 0.55,
    "metal": 0.0,
-   "desc": "ASA branco (casco superior, tampa, asas, metade da bandeira)"
+   "desc": "ASA branco (balão, tampa, asas, metade da bandeira)"
   },
   "sinal": {
    "rgb": [
@@ -504,7 +556,7 @@
    ],
    "rough": 0.5,
    "metal": 0.0,
-   "desc": "ASA laranja de sinal (crista, casco inferior, condutas, metade da bandeira)"
+   "desc": "ASA laranja de sinal (crista, casco submerso, condutas, metade da bandeira)"
   },
   "grafite": {
    "rgb": [
@@ -535,6 +587,26 @@
    "rough": 0.6,
    "metal": 0.0,
    "desc": "ASA amarelo de sinalização (libré Sinal)"
+  },
+  "azul": {
+   "rgb": [
+    0.24,
+    0.4,
+    0.86
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "desc": "ASA azul (libré Physalia)"
+  },
+  "magenta": {
+   "rgb": [
+    0.82,
+    0.3,
+    0.62
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "desc": "ASA magenta (crista da libré Physalia)"
   },
   "solar": {
    "rgb": [
@@ -601,12 +673,14 @@
  "libres": {
   "caravela": {},
   "sinal": {
-   "casco_superior": "amarelo",
+   "balao_proa": "amarelo",
+   "balao_popa": "amarelo",
    "carapaca": "amarelo",
    "crista": "preto",
+   "crista_proa": "preto",
+   "crista_popa": "preto",
+   "casco_superior": "preto",
    "casco_inferior": "preto",
-   "asa_BB": "preto",
-   "asa_EB": "preto",
    "conduta_BB": "preto",
    "conduta_EB": "preto",
    "esterno": "preto",
@@ -614,22 +688,41 @@
    "quilha_segmento_inferior": "preto",
    "gaiola_sensores": "preto",
    "bolbo_vante": "preto",
-   "bolbo_re": "preto"
+   "bolbo_re": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto"
   },
   "grafite": {
-   "casco_superior": "grafite",
+   "balao_proa": "grafite",
+   "balao_popa": "grafite",
    "carapaca": "grafite",
+   "casco_superior": "grafite",
    "casco_inferior": "grafite",
-   "asa_BB": "preto",
-   "asa_EB": "preto",
-   "conduta_BB": "preto",
-   "conduta_EB": "preto",
+   "conduta_BB": "grafite",
+   "conduta_EB": "grafite",
    "esterno": "preto",
    "quilha_segmento_superior": "preto",
    "quilha_segmento_inferior": "preto",
    "gaiola_sensores": "preto",
    "bolbo_vante": "preto",
-   "bolbo_re": "preto"
+   "bolbo_re": "preto",
+   "asa_BB": "preto",
+   "asa_EB": "preto"
+  },
+  "physalia": {
+   "balao_proa": "azul",
+   "balao_popa": "azul",
+   "carapaca": "azul",
+   "casco_superior": "azul",
+   "casco_inferior": "azul",
+   "conduta_BB": "azul",
+   "conduta_EB": "azul",
+   "crista": "magenta",
+   "crista_proa": "magenta",
+   "crista_popa": "magenta",
+   "asa_BB": "azul",
+   "asa_EB": "azul",
+   "bandeira_laranja": "magenta"
   }
  },
  "material_peca": {
@@ -641,6 +734,20 @@
    "edges": false
   },
   "casco_superior": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": false
+  },
+  "balao_proa": {
+   "cmf": "branco",
+   "base": "branco",
+   "rough": 0.55,
+   "metal": 0.0,
+   "edges": false
+  },
+  "balao_popa": {
    "cmf": "branco",
    "base": "branco",
    "rough": 0.55,
@@ -655,6 +762,20 @@
    "edges": true
   },
   "crista": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista_proa": {
+   "cmf": "sinal",
+   "base": "sinal",
+   "rough": 0.5,
+   "metal": 0.0,
+   "edges": true
+  },
+  "crista_popa": {
    "cmf": "sinal",
    "base": "sinal",
    "rough": 0.5,
@@ -857,21 +978,22 @@
  "biomimetica": [
   {
    "titulo": "Balão",
-   "animal": "Caravela-portuguesa: balão cheio de gás que flutua à superfície",
-   "produto": "Casco em ovo que estreita para baixo e enche à linha de água, com tampa almofadada: um volume estanque liso",
+   "animal": "Caravela-portuguesa: balão de gás deitado na água, uma ponta afilada e baixa, a outra romba e alta",
+   "produto": "Balão branco de 410 × 216 mm assente na água (24 mm submersos), proa afilada a descer, popa romba e alta",
    "pecas": [
-    "casco_inferior",
-    "casco_superior",
+    "balao_proa",
+    "balao_popa",
     "carapaca"
    ]
   },
   {
    "titulo": "Crista",
-   "animal": "A crista do balão, que apanha o vento como uma vela",
-   "produto": "Crista laranja ao longo da tampa, que sobe da proa até ao mastro e separa os 2 laminados solares",
+   "animal": "A crista do balão, que apanha o vento como uma vela, com a orla franzida",
+   "produto": "Crista laranja de ponta a ponta, alta à popa e no mastro, baixa sobre os 2 laminados, orla ondulada",
    "pecas": [
     "crista",
-    "laminados_solares"
+    "crista_proa",
+    "crista_popa"
    ]
   },
   {
@@ -897,13 +1019,12 @@
    ]
   },
   {
-   "titulo": "Proa de caravela",
-   "animal": "Caravela (navio): casco redondo e proa marcada, feito para sair e voltar",
-   "produto": "Proa em meia-elipse (100 mm) e popa em meio círculo (80 mm): a direção lê-se de cima",
+   "titulo": "Nervuras",
+   "animal": "Rhizostoma (medusa-barril): braços orais canelados sob a umbrela",
+   "produto": "8 nervuras verticais no casco submerso: rigidificam a parede curva e protegem-na de raspões",
    "pecas": [
-    "casco_superior",
-    "carapaca",
-    "olho_LED"
+    "casco_inferior",
+    "casco_superior"
    ]
   }
  ],
@@ -927,6 +1048,26 @@
    60,
    0,
    170
+  ],
+  "balao_proa": [
+   110,
+   0,
+   40
+  ],
+  "balao_popa": [
+   -110,
+   0,
+   40
+  ],
+  "crista_proa": [
+   150,
+   0,
+   110
+  ],
+  "crista_popa": [
+   -150,
+   0,
+   110
   ],
   "casco_superior": [
    0,
@@ -1089,6 +1230,26 @@
    "id": "R-P02.3-07",
    "risco": "Cores e luz não conformes com a sinalização local",
    "mitigacao": "Confirmar com a autoridade [D]; librés trocam só o filamento; LED trocável"
+  },
+  {
+   "id": "R-P02.3-08 (rev. B)",
+   "risco": "Área ao vento ×3 do P02.1: a deriva e a energia de manutenção de posição sobem; com vento forte pode faltar empuxo",
+   "mitigacao": "Medir E-P02.3-08/09 antes de fixar a forma; recalcular `p02_station_keeping.py`; se preciso, baixar a crista ou o balão (parâmetros em `caravela_params.py`)"
+  },
+  {
+   "id": "R-P02.3-09 (rev. B)",
+   "risco": "Pele do balão porosa: entra água no giroide, perde-se flutuação e ganha-se massa",
+   "mitigacao": "Pele de 4 perímetros, 6 camadas em cima e em baixo; pintar a epóxi; E-P02.3-10; alternativa: imprimir maciço (+≈ 2 kg, refazer o lastro)"
+  },
+  {
+   "id": "R-P02.3-10 (rev. B)",
+   "risco": "Pontas levantadas do balão começam rasas na mesa (saliência)",
+   "mitigacao": "Orientação de pé; apoio mínimo se o slicer o pedir; E-P02.3-11"
+  },
+  {
+   "id": "R-P02.3-11 (rev. B)",
+   "risco": "Aresta fina do balão à volta do poço da tampa: pode lascar ao abrir a tampa",
+   "mitigacao": "Lixar e arredondar; a tampa sai na vertical; medir no E-P02.3-11"
   }
  ],
  "ensaios": [
@@ -1136,6 +1297,16 @@
    "id": "E-P02.3-09",
    "ensaio": "Vento de 10 m/s na bandeira e na crista; visibilidade a 100 m de dia e à noite",
    "criterio": "bandeira alinha-se, mastro sem rotura, inclinação < 10° [H]; avistada sem binóculos"
+  },
+  {
+   "id": "E-P02.3-10",
+   "ensaio": "Metades do balão submersas 24 h (antes de colar)",
+   "criterio": "ganho de massa < 5 g por metade [H]"
+  },
+  {
+   "id": "E-P02.3-11",
+   "ensaio": "Impressão de teste das 2 metades do balão e das cristas",
+   "criterio": "pontas sem descolar nem cair; poço da tampa sem lascar após 20 aberturas"
   }
  ],
  "casco_mm": {
@@ -1144,6 +1315,12 @@
   "altura": 300.0,
   "largura_agua": 173,
   "largura_fundo": 128
+ },
+ "balao_mm": {
+  "comprimento": 410,
+  "largura": 216,
+  "submerso": 24,
+  "acima_agua": 78
  },
  "laminado_cm2": 125.0,
  "energia": {

@@ -22,9 +22,13 @@ PARTS = os.path.join(ROOT, "docs", "resultados", "caravela_pecas.md")
 
 PRINT = {  # peça: (cor CMF, perfil, notas)
     "casco_inferior": ("sinal", "MACIÇO", "de pé, fundo na mesa; sapatas apoiadas nos reforços a 61°; a parede abre < 5° (sem suportes)"),
-    "casco_superior": ("branco", "MACIÇO", "de pé, zona de vedação redonda para cima; a parede fecha para o topo (sem suportes)"),
+    "casco_superior": ("sinal", "MACIÇO", "de pé, zona de vedação redonda para cima; a parede fecha para o topo (sem suportes)"),
+    "balao_proa": ("branco", "LEVE", "de pé sobre a base plana; a ponta levantada começa rasa (pequena saliência) [H]"),
+    "balao_popa": ("branco", "LEVE", "de pé sobre a base plana; a ponta levantada começa rasa (pequena saliência) [H]"),
     "carapaca": ("branco", "estrutural", "de cabeça para baixo (topo na mesa): o ombro curvo nunca passa dos 45°"),
-    "crista": ("sinal", "MACIÇO", "de pé sobre a base; a aresta só recua ao subir; \"ORLA\" gravado nas 2 faces"),
+    "crista": ("sinal", "MACIÇO", "de pé sobre a base; \"ORLA\" gravado nas 2 faces; leva o cubo do mastro"),
+    "crista_proa": ("sinal", "MACIÇO", "de pé sobre a base curva (segue o dorso do balão)"),
+    "crista_popa": ("sinal", "MACIÇO", "de pé sobre a base curva (segue o dorso do balão)"),
     "esterno": ("grafite", "estrutural", "face de encosto ao fundo na mesa, raiz da quilha para cima"),
     "asa_BB": ("branco", "estrutural", "deitada; geometria do P02.1 (intermutável)"),
     "asa_EB": ("branco", "estrutural", "deitada; geometria do P02.1 (intermutável)"),
@@ -61,7 +65,7 @@ hélices são comprados** (pedido do projeto), tal como os itens da lista "Não 
 
 ## Ficheiros
 * `stl/` — uma STL por peça, já na orientação de impressão (verificadas como sólidos fechados).
-* `3mf/` — 7 placas (mesa ≥ 220 × 220 mm, Z ≥ 170 mm) com as peças dispostas e com cor, para OrcaSlicer/PrusaSlicer
+* `3mf/` — 9 placas (mesa ≥ 220 × 220 mm, Z ≥ 170 mm) com as peças dispostas e com cor, para OrcaSlicer/PrusaSlicer
   (slicers de código aberto).
 * `step/` — sólidos editáveis (FreeCAD, ou o código build123d em `p02_3/cad/caravela.py`).
 
@@ -69,9 +73,12 @@ hélices são comprados** (pedido do projeto), tal como os itens da lista "Não 
 * **ASA** (UV e água), bico 0,4 mm, camada 0,2 mm, câmara fechada.
 * **MACIÇO** (peças estanques ou de lastro): 8 perímetros, 100 % de enchimento, fluxo +3 %; interior do casco
   revestido a epóxi. São as peças contadas como maciças na hidrostática.
+* **LEVE** (as 2 metades do balão): 4 perímetros (≈ 1,6 mm) + 10 % giroide, topo e fundo com 6 camadas. Peça fechada:
+  o ar preso é flutuação. **Estanquidade da pele por confirmar** (E-P02.3-10: 24 h submersa, ganho de massa < 5 g).
 * **estrutural**: 4 perímetros + 40 % giroide (≈ 60 % de material, como no cálculo); o enchimento alaga.
-* Cores (libré Caravela): branco (casco superior, tampa, asas, metade da bandeira), laranja de sinal (casco inferior,
-  crista, condutas, metade da bandeira), grafite (esterno, quilha, gaiola, bolbo). Outras librés: só muda o filamento.
+* Cores (libré Caravela): branco (balão, tampa, asas, metade da bandeira), laranja de sinal (casco, as 3 cristas,
+  condutas, metade da bandeira), grafite (esterno, quilha, gaiola, bolbo). Outras librés (Sinal, Grafite, Physalia):
+  só muda o filamento.
 
 | Peça | Cor | Perfil | Volume (cm³) | Caixa na mesa (mm) | Orientação |
 |---|---|---|---:|---|---|
@@ -81,14 +88,16 @@ hélices são comprados** (pedido do projeto), tal como os itens da lista "Não 
 1. **Casco inferior**: insertos M5 por baixo (3 no fundo, 2 em cada sapata); 4 passa-cascos M10 no fundo.
 2. Colar o **casco superior** ao inferior (junta de meia-espessura de 15 mm, epóxi); revestir o interior a epóxi;
    lixar a zona de vedação redonda do topo. **Ensaio de estanquidade (vácuo + 24 h submerso) antes da eletrónica.**
+   Depois, o **balão**: enfiar a metade de proa pela frente e a de popa por trás (deslizam ao longo do casco até se
+   tocarem a meio), colar a epóxi ao casco e uma à outra; colar as **cristas de proa e de popa** nas ranhuras do dorso.
 3. **Bolbo**: colar as 2 metades topo a topo; enfiar os 2 tubos CF da espinha nas mangas; encher pela boca com
    granalha de aço + epóxi até **{fill} kg de enchimento** (pesar; acertar com granalha); deixar curar na vertical.
 4. **Quilha**: enfiar nos tubos o segmento inferior, a gaiola (com os sensores e o transdutor), o segmento superior;
    encaixar os tubos na raiz do **esterno**; aparafusar o esterno ao fundo (3 × M5).
 5. **Asas**: tubo CF na asa; propulsor comprado na conduta; colar a conduta à ponta da asa; lingueta na sapata
    (2 × M5). Cabo do motor pela longarina → canal da sapata → ranhura do esterno → passa-casco.
-6. **Tampa**: 2 laminados solares nos rebaixos (um de cada lado da crista), **crista** colada na ranhura, LED
-   estanque no olho de proa (selar a epóxi), 2 O-rings no bujão; fechar.
+6. **Tampa**: 2 laminados solares nos rebaixos (um de cada lado da crista), **crista** colada na ranhura, 2 LED
+   estanques nos olhos de proa (selar a epóxi), 2 O-rings no bujão; fechar (a tampa entra no poço do balão).
 7. **Mastro**: tubo de carbono Ø6 pelo cubo da crista até ao encaixe da tampa (colar); enfiar as 2 metades da
    bandeira já coladas (rodam livres); farol no topo, cabo por dentro do tubo [H].
 8. Pesar o conjunto (≈ {disp} kg calculados) e verificar a linha de água a 234 mm em água doce/salgada (E-P02-01).

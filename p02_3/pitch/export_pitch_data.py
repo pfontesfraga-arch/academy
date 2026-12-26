@@ -27,13 +27,13 @@ DOC = os.path.join(P022, "docs", "P02.3-caravela-design.md")
 
 # Que peças do modelo mostram cada traço da inspiração (liga a tabela BIOMIMETICS ao modelo 3D)
 TRACO_PECAS = [
-    ["casco_inferior", "casco_superior", "carapaca"],
-    ["crista", "laminados_solares"],
+    ["balao_proa", "balao_popa", "carapaca"],
+    ["crista", "crista_proa", "crista_popa"],
     ["quilha_segmento_superior", "gaiola_sensores", "quilha_segmento_inferior", "bolbo_vante", "bolbo_re"],
     ["bandeira_laranja", "bandeira_branca", "mastro_CF"],
-    ["casco_superior", "carapaca", "olho_LED"],
+    ["casco_inferior", "casco_superior"],
 ]
-TRACO_TITULO = ["Balão", "Crista", "Tentáculos", "Vela latina", "Proa de caravela"]
+TRACO_TITULO = ["Balão", "Crista", "Tentáculos", "Vela latina", "Nervuras"]
 
 
 def section_table(path, heading):
@@ -131,6 +131,8 @@ def main():
         "casco_mm": dict(comprimento=G.HULL["bow"] + G.HULL["stern"], largura=2 * G.HULL["b"], altura=G.HULL["H"],
                          largura_agua=round(2 * G.HULL["b"] * G.hull_scale(zwl)),
                          largura_fundo=round(2 * G.HULL["b"] * G.HULL["s_bot"])),
+        "balao_mm": dict(comprimento=round(G.FLOAT["x_bow"] - G.FLOAT["x_stern"]), largura=round(2 * G.FLOAT["hw"]),
+                         submerso=round(zwl - G.FLOAT["z_base"]), acima_agua=round(G.FLOAT["deck"] - zwl)),
         "laminado_cm2": float(re.search(r"Laminados solares: (\d+) cm²", open(pecas_md, encoding="utf-8").read()).group(1)),
         "energia": dict(bateria_util_Wh=round(P.ENERGY["batt_Wh"] * P.ENERGY["batt_usable"], 1),
                         hotel_W=P.ENERGY["hotel_W"], nota="P02.1 (mesma eletrónica e bateria)"),

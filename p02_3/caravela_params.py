@@ -61,21 +61,23 @@ def hull_scale(z):
 # ------------------------------------------------------------------ balão (rev. B): flutuador comprido à volta do topo
 # Planta em fuso assimétrico (proa afiada, popa romba), secção em "pão" (base plana, flancos com recolhimento, ombros
 # redondos, convés plano à cota do topo do casco onde assenta a aba da tampa), pontas levantadas como na Physalia.
-# Duas metades (proa e popa) cortadas em x = 0, onde o casco é mais largo: cada uma desliza ao longo de x até abraçar o
-# casco e cola-se a ele e à outra metade. Imprime-se de pé sobre a base plana, sem suportes [H: a ponta levantada
+# A tampa fica embutida num poço do balão (sai ≈ 16 mm). Duas metades (proa e popa) cortadas em x = 0, onde o casco é
+# mais largo: cada uma desliza ao longo de x até abraçar o casco e cola-se a ele e à outra metade. Imprime-se de pé sobre a base plana, sem suportes [H: a ponta levantada
 # começa rasa — pequena saliência nas primeiras camadas]. Peça leve: pele de 4 perímetros + enchimento 10 % [H].
 FLOAT = dict(
-    x_bow=200.0, x_stern=-176.0,   # pontas do fuso
-    hw=108.0,                      # meia-boca máxima: 216 mm (cabe numa mesa de 220 mm)
-    n_bow=2.2, n_stern=2.8,        # forma da planta: proa afilada, popa mais cheia e romba
-    z_base=222.0,                  # base 12 mm abaixo da linha de água: o balão assenta NA água, como a Physalia
-    deck=300.0,                    # convés = topo do casco (a aba da tampa assenta nele)
-    x_deck=(-96.0, 112.0),         # convés plano por cima da escotilha; fora daí o dorso desce para as pontas
-    drop_bow=22.0, drop_stern=20.0,
-    x_lift_bow=148.0, lift_bow=38.0,       # ponta de proa levantada (a base sobe a ≥ 50° no fim)
-    x_lift_stern=-128.0, lift_stern=26.0,
-    tb=6.0, R=18.0, tip=7.0,       # recolhimento dos flancos, raio dos ombros, meia-largura mínima nas pontas
-    glue=0.2,                      # folga de colagem ao casco
+    x_bow=214.0, x_stern=-196.0,   # pontas do fuso (metades de 214 e 196 mm: cabem numa mesa de 220 × 220)
+    hw=108.0,                      # meia-boca máxima: 216 mm
+    n_bow=2.0, n_stern=3.2,        # planta: proa afilada, popa cheia e romba (como as pontas da Physalia)
+    z_base=210.0,                  # base 24 mm abaixo da linha de água: o balão assenta NA água, como a Physalia, e o
+                                   # volume submerso paga o próprio peso e mais lastro (GM 173 mm; com 12 mm: 154 mm)
+    deck=312.0,                    # dorso sobre a escotilha: a tampa fica embutida (sai ≈ 16 mm acima do balão)
+    x_deck=(-96.0, 112.0),         # dorso a direito por cima da escotilha; fora daí desce para as pontas
+    drop_bow=56.0, drop_stern=10.0,        # proa baixa a descer para a água; popa alta (o lado da crista mais alta)
+    x_lift_bow=160.0, lift_bow=18.0,       # base levantada nas pontas (sobe a ≥ 45° no fim)
+    x_lift_stern=-140.0, lift_stern=34.0,
+    end_bow=26.0, end_stern=40.0,  # arredondamento das pontas em vista lateral (mm finais)
+    tb=4.0, R=26.0, tip=7.0,       # recolhimento dos flancos, raio dos ombros, meia-largura mínima nas pontas
+    glue=0.2, well=0.5,            # folga de colagem ao casco; folga do poço da tampa
     skin=1.6, infill=0.10,         # [H] pele 4 × 0,4 mm + giroide 10 %: massa = ρ (A·pele + 10 % do resto)
 )
 
@@ -91,29 +93,47 @@ def float_hw(x):
     return max(f["tip"], f["hw"] * _pw(u, f["n_bow"] if x >= 0 else f["n_stern"]))
 
 
-def float_zt(x):
-    """Cota do dorso (linha central) do balão."""
+def _zt(x):
     f = FLOAT
     x0, x1 = f["x_deck"]
     if x > x1:
-        return f["deck"] - f["drop_bow"] * ((x - x1) / (f["x_bow"] - x1)) ** 1.6
+        return f["deck"] - f["drop_bow"] * min(1.0, (x - x1) / (f["x_bow"] - x1)) ** 1.4
     if x < x0:
-        return f["deck"] - f["drop_stern"] * ((x0 - x) / (x0 - f["x_stern"])) ** 1.5
+        return f["deck"] - f["drop_stern"] * min(1.0, (x0 - x) / (x0 - f["x_stern"])) ** 1.6
     return f["deck"]
 
 
-def float_zu(x):
-    """Cota da base do balão (plana ao meio, levantada nas pontas)."""
+def _zu(x):
     f = FLOAT
     if x > f["x_lift_bow"]:
-        return f["z_base"] + f["lift_bow"] * ((x - f["x_lift_bow"]) / (f["x_bow"] - f["x_lift_bow"])) ** 1.7
+        return f["z_base"] + f["lift_bow"] * min(1.0, (x - f["x_lift_bow"]) / (f["x_bow"] - f["x_lift_bow"])) ** 2.4
     if x < f["x_lift_stern"]:
-        return f["z_base"] + f["lift_stern"] * ((f["x_lift_stern"] - x) / (f["x_lift_stern"] - f["x_stern"])) ** 1.7
+        return f["z_base"] + f["lift_stern"] * min(1.0, (f["x_lift_stern"] - x) / (f["x_lift_stern"] - f["x_stern"])) ** 1.7
     return f["z_base"]
 
 
+def _end(x):
+    """Fecho elíptico das pontas em vista lateral: 1 longe das pontas, → 0,25 na ponta."""
+    f = FLOAT
+    tip, L = (f["x_bow"], f["end_bow"]) if x >= 0 else (-f["x_stern"], f["end_stern"])
+    v = (abs(x) - (tip - L)) / L
+    return 1.0 if v <= 0 else max(0.25, (1 - min(1.0, v) ** 2) ** 0.5)
+
+
+def float_zt(x):
+    """Cota do dorso (linha central) do balão."""
+    m = (_zt(x) + _zu(x)) / 2
+    return m + (_zt(x) - m) * _end(x)
+
+
+def float_zu(x):
+    """Cota da base do balão (plana ao meio, levantada e fechada nas pontas)."""
+    m = (_zt(x) + _zu(x)) / 2
+    return m - (m - _zu(x)) * _end(x)
+
+
 # ------------------------------------------------------------------ nervuras do casco submerso (da Rhizostoma, rev. B)
-RIBS = dict(n=8, a0=22.5, w=8.0, h=3.0, z=((8.0, 40.0), (180.0, 216.0)))   # 8 nervuras de 8 × 3 mm, a afinar nas
+RIBS = dict(n=8, a0=22.5, w=8.0, h=3.0, z=((8.0, 40.0), (172.0, 204.0)))   # 8 nervuras de 8 × 3 mm, a afinar nas
 # pontas (sobem a partir do fundo e morrem antes da base do balão); fora das asas (90°/270°), da proa e da popa.
 # Rigidificam a parede curva e protegem-na de raspões; imprimem-se de pé com o casco.
 
@@ -135,12 +155,13 @@ CARAPACE = dict(
 # alta junto ao mastro, com uma orla ondulada (a franja da crista da Physalia e a orla serrilhada da Rhizostoma).
 CREST = dict(
     w=6.0,             # espessura (impressa de pé)
-    line=((-172.0, 286.0), (-150.0, 318.0), (-110.0, 356.0), (-48.0, 384.0), (20.0, 362.0), (70.0, 344.0),
-          (108.0, 330.0), (150.0, 305.0), (196.0, 283.0)),
+    # alta à popa e no mastro (a vela da Physalia), baixa por cima dos laminados (sombra a 30°: ver hidrostática §6)
+    line=((-190.0, 300.0), (-168.0, 336.0), (-120.0, 376.0), (-60.0, 392.0), (-48.0, 390.0), (-30.0, 366.0),
+          (0.0, 348.0), (40.0, 336.0), (80.0, 331.0), (108.0, 330.0), (150.0, 306.0), (190.0, 276.0), (214.0, 252.0)),
     frill=2.2, pitch=24.0,   # orla: ondas de 2,2 mm de amplitude a cada 24 mm
     seat=2.0,          # encaixe nas ranhuras da tampa e do balão
     boss_r=9.0,        # cubo redondo que segura o mastro
-    boss_h=64.0,
+    boss_h=72.0,
 )
 
 
@@ -184,7 +205,7 @@ BULB = dict(
     nose=50.0, tail=65.0, tip_R=5.0,   # proa e cauda em ogiva (imprimem de pé, a curva só sobe)
     rho_fill=4900.0,          # [H] granalha de aço (empacotamento ≈ 0,6 × 7850) + epóxi nos vazios
     sleeve=20.0,              # profundidade dos tubos da espinha dentro do bolbo
-    x_off=18.0,               # avanço do bolbo (mm): compensa o caimento da proa mais comprida (CB para vante)
+    x_off=22.0,               # avanço do bolbo (mm): anula o caimento (rev. A: 18; rev. B com o balão: 22)
 )
 
 # ------------------------------------------------------------------ materiais de impressão
@@ -242,14 +263,14 @@ MAST = dict(
 
 # ------------------------------------------------------------------ inspiração → produto (para o documento e o pitch)
 BIOMIMETICS = [
-    ("Caravela-portuguesa: balão cheio de gás que flutua à superfície",
-     "Casco em ovo que estreita para baixo e enche à linha de água, com tampa almofadada: um volume estanque liso"),
-    ("A crista do balão, que apanha o vento como uma vela",
-     "Crista laranja ao longo da tampa, que sobe da proa até ao mastro e separa os 2 laminados solares"),
+    ("Caravela-portuguesa: balão de gás deitado na água, uma ponta afilada e baixa, a outra romba e alta",
+     "Balão branco de 410 × 216 mm assente na água (24 mm submersos), proa afilada a descer, popa romba e alta"),
+    ("A crista do balão, que apanha o vento como uma vela, com a orla franzida",
+     "Crista laranja de ponta a ponta, alta à popa e no mastro, baixa sobre os 2 laminados, orla ondulada"),
     ("Tentáculos e pólipos pendurados por baixo, onde a vida acontece",
      "Quilha, gaiola de sensores em favo e bolbo: tudo o que mede e equilibra fica submerso"),
     ("Caravela (navio): vela latina triangular numa verga inclinada",
      "Bandeira em vela latina, laranja e branca, que roda livre no mastro e se alinha com o vento"),
-    ("Caravela (navio): casco redondo e proa marcada, feito para sair e voltar",
-     "Proa em meia-elipse (100 mm) e popa em meio círculo (80 mm): a direção lê-se de cima"),
+    ("Rhizostoma (medusa-barril): braços orais canelados sob a umbrela",
+     "8 nervuras verticais no casco submerso: rigidificam a parede curva e protegem-na de raspões"),
 ]
