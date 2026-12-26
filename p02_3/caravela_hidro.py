@@ -258,18 +258,22 @@ def p021_reference(ref):
     return stability(pts, w, ref["m"], ref["cg"])
 
 
-def silhouette_xz(shapes, z_min, h=1.0):
-    """Área (mm²) da silhueta lateral (projeção no plano xz) da união das peças, acima da cota z_min."""
+def silhouette(shapes, plane="xz", z_min=-1e9, z_max=1e9, h=1.0):
+    """Silhueta (projeção no plano xz = vista de lado, ou yz = vista de frente) da união das peças, entre z_min e z_max.
+    Devolve (área mm², centroide u mm, centroide z mm), u = x (plano xz) ou y (plano yz)."""
+    k = 0 if plane == "xz" else 1
     tris = []
     for sh in shapes:
         verts, tr = sh.tessellate(0.3, 0.3)
-        V = np.array([(v.X, v.Z) for v in verts])
+        V = np.array([((v.X, v.Y)[k], v.Z) for v in verts])
         T = np.array(tr, dtype=int)
         tris.append(V[T])
     tris = np.concatenate(tris)
     lo, hi = tris.reshape(-1, 2).min(axis=0), tris.reshape(-1, 2).max(axis=0)
     xs = np.arange(lo[0] + h / 2, hi[0], h)
-    zs = np.arange(max(lo[1], z_min) + h / 2, hi[1], h)
+    zs = np.arange(max(lo[1], z_min) + h / 2, min(hi[1], z_max), h)
+    if len(xs) == 0 or len(zs) == 0:
+        return 0.0, 0.0, 0.0
     occ = np.zeros((len(xs), len(zs)), dtype=bool)
     for a, b, c in tris:
         x0, x1 = min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
@@ -285,7 +289,16 @@ def silhouette_xz(shapes, z_min, h=1.0):
         l1 = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Z - c[1])) / d
         l2 = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Z - c[1])) / d
         occ[i0:i1, j0:j1] |= (l1 >= 0) & (l2 >= 0) & (1 - l1 - l2 >= 0)
-    return occ.sum() * h * h
+    n = occ.sum()
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    I, J = np.nonzero(occ)
+    return n * h * h, xs[I].mean(), zs[J].mean()
+
+
+def silhouette_xz(shapes, z_min, h=1.0):
+    """Área (mm²) da silhueta lateral (projeção no plano xz) da união das peças, acima da cota z_min."""
+    return silhouette(shapes, "xz", z_min=z_min, h=h)[0]
 
 
 MAST_SET = ("mastro_CF", "farol_LED", "farol_lente", "bandeira_laranja", "bandeira_branca")
@@ -302,9 +315,9 @@ def crest_shading(e_deg=30.0, rev_a=False):
     """Fração da área dos 2 laminados à sombra da crista com o sol de través a e_deg de elevação [C, geométrico].
     Só o laminado do lado oposto ao sol fica à sombra; a sombra começa na face da crista."""
     ca, cr = G.CARAPACE, G.CREST
-    ring = CAD.plan(-ca["lip"] + CAD.TOP_INSET + ca["recess"] + 0.5, 1.0, 720)
+    ring = CAD.hatch_outline(CAD.TOP_INSET + ca["recess"] + 0.5)
     gap = cr["w"] / 2 + 3.5
-    x_aft = G.MAST["x"] + cr["boss_r"] + 5.5
+    x_aft = cr["le_root"] + 6.5
     up = sorted((x, y) for x, y in ring if y > 0)
     xs = np.linspace(x_aft, max(x for x, _ in up) - 0.5, 400)
     yw = np.interp(xs, [p[0] for p in up], [p[1] for p in up])
@@ -313,7 +326,7 @@ def crest_shading(e_deg=30.0, rev_a=False):
     def h_a(x):   # crista da rev. A (só sobre a tampa, da proa x = 90 ao mastro)
         if x > 90.0:
             return 0.0
-        u = min(1.0, (90.0 - x) / (90.0 - G.MAST["x"]))
+        u = min(1.0, (90.0 - x) / (90.0 + 48.0))          # mastro da rev. A em x = −48
         return 2.0 + 34.0 * u ** 1.6 + 1.6 * math.sin(3 * math.pi * u) * u
     hc = np.array([h_a(x) if rev_a else max(0.0, G.crest_z(x) - CAD.ZTOP) for x in xs])
     shade = np.clip(hc / math.tan(math.radians(e_deg)) - (gap - cr["w"] / 2), 0, lam)
@@ -321,13 +334,11 @@ def crest_shading(e_deg=30.0, rev_a=False):
 
 
 def windage_mast():
-    """Área ao vento do mastro, do farol e da bandeira (mm²): (bandeira alinhada com o vento, bandeira de través).
-    A bandeira roda livre no mastro: alinha-se com o vento e só a manga fica de frente [H, como um cata-vento]."""
+    """Área ao vento do farol na ponta da barbatana (mm²). Rev. C: o tubo de carbono vai por dentro da barbatana (já
+    contada na silhueta do corpo) e não há bandeira; devolve o mesmo valor nos 2 casos da tabela."""
     M = G.MAST
-    mast = M["D"] * (M["h"] - G.CREST["boss_h"])          # acima do cubo da crista
     lamp = M["beacon_D"] * M["beacon_h"] + M["lens_D"] * M["lens_h"]
-    sleeve = 2 * M["sleeve_apo"] / G.COS30 * M["flag_h"]
-    return mast + lamp + sleeve, mast + lamp + sleeve + M["flag_w"] * M["flag_h"] / 2   # vela latina: triângulo
+    return lamp, lamp
 
 
 def report():

@@ -58,134 +58,126 @@ def hull_scale(z):
     u = (z - h["z_full"]) / (h["H"] - h["z_full"])
     return 1.0 + (h["s_wl"] - 1.0) * 0.5 * (1 + math.cos(math.pi * u))
 
-# ------------------------------------------------------------------ balão (rev. B): flutuador comprido à volta do topo
-# Planta em fuso assimétrico (proa afiada, popa romba), secção em "pão" (base plana, flancos com recolhimento, ombros
-# redondos, convés plano à cota do topo do casco onde assenta a aba da tampa), pontas levantadas como na Physalia.
-# A tampa fica embutida num poço do balão (sai ≈ 16 mm). Duas metades (proa e popa) cortadas em x = 0, onde o casco é
-# mais largo: cada uma desliza ao longo de x até abraçar o casco e cola-se a ele e à outra metade. Imprime-se de pé sobre a base plana, sem suportes [H: a ponta levantada
-# começa rasa — pequena saliência nas primeiras camadas]. Peça leve: pele de 4 perímetros + enchimento 10 % [H].
+# ------------------------------------------------------------------ casco exterior (rev. C): o "balão" em linhas tensas
+# Rev. C (pedido: "mais tecnológico, linhas tensas e limpas, a Physalia só como referência subtil"). O flutuador à volta
+# do casco estanque passa a ser o casco exterior visível: planta em gota tensa (proa afiada com roda a 45°, popa
+# truncada num painel plano), um VINCO vivo a 14 mm acima da água, flancos que recolhem por baixo do vinco até à água
+# (sombra que faz o corpo parecer leve) e convés abaulado. Da Physalia fica a assimetria proa afiada / popa cheia e a
+# barbatana dorsal (a crista, abstraída). Continua em 2 metades leves cortadas em x = 0, coladas à volta do casco.
 FLOAT = dict(
-    x_bow=214.0, x_stern=-196.0,   # pontas do fuso (metades de 214 e 196 mm: cabem numa mesa de 220 × 220)
-    hw=108.0,                      # meia-boca máxima: 216 mm
-    n_bow=2.0, n_stern=3.2,        # planta: proa afilada, popa cheia e romba (como as pontas da Physalia)
-    z_base=210.0,                  # base 24 mm abaixo da linha de água: o balão assenta NA água, como a Physalia, e o
-                                   # volume submerso paga o próprio peso e mais lastro (GM 173 mm; com 12 mm: 154 mm)
-    deck=312.0,                    # dorso sobre a escotilha: a tampa fica embutida (sai ≈ 16 mm acima do balão)
-    x_deck=(-96.0, 112.0),         # dorso a direito por cima da escotilha; fora daí desce para as pontas
-    drop_bow=56.0, drop_stern=10.0,        # proa baixa a descer para a água; popa alta (o lado da crista mais alta)
-    x_lift_bow=160.0, lift_bow=18.0,       # base levantada nas pontas (sobe a ≥ 45° no fim)
-    x_lift_stern=-140.0, lift_stern=34.0,
-    end_bow=26.0, end_stern=40.0,  # arredondamento das pontas em vista lateral (mm finais)
-    tb=4.0, R=26.0, tip=7.0,       # recolhimento dos flancos, raio dos ombros, meia-largura mínima nas pontas
+    x_bow=228.0, x_stern=-176.0,   # ponta teórica da planta (a proa real é o corte da roda, abaixo) e painel de popa
+    stem=((174.0, 212.0), (210.0, 300.0)),   # roda em cinzel: plano lançado da base (x 174) ao convés (x 210), 22° da
+                                   # vertical; face plana limpa, imprime sem suportes; metades de ≤ 210 e 176 mm
+    x_max=-10.0,                   # boca máxima ligeiramente a ré do meio (gota)
+    hw=106.0,                      # meia-boca no vinco: 212 mm
+    n_bow=1.5,                     # planta de proa: flancos quase retos a convergir na roda
+    tw=56.0,                       # meia-largura do painel de popa
+    z_base=212.0,                  # base 22 mm abaixo da linha de água (flutuação junto à água: GM)
+    z_chine=248.0,                 # vinco 14 mm acima da linha de água, horizontal de ponta a ponta
+    tuck=13.0,                     # os flancos recolhem 13 mm por baixo do vinco (até à base)
+    tumble=6.0,                    # e 6 mm por cima do vinco, até à borda do convés
+    z_edge=304.0, deck=316.0,      # borda do convés e cume (convés abaulado 12 mm)
+    x_wedge=100.0, deck_bow=284.0, edge_bow=276.0,   # à proa o convés desce em cunha até à roda
+    tip=12.0,                      # meia-largura da roda: a proa acaba numa face plana estreita (como o painel de popa)
     glue=0.2, well=0.5,            # folga de colagem ao casco; folga do poço da tampa
     skin=1.6, infill=0.10,         # [H] pele 4 × 0,4 mm + giroide 10 %: massa = ρ (A·pele + 10 % do resto)
 )
 
 
-def _pw(u, n):
-    return max(0.0, 1.0 - min(1.0, u) ** n) ** 0.5
-
-
 def float_hw(x):
-    """Meia-largura da planta do balão na estação x (mm)."""
+    """Meia-largura no vinco (planta) na estação x (mm)."""
     f = FLOAT
-    u = x / f["x_bow"] if x >= 0 else x / f["x_stern"]
-    return max(f["tip"], f["hw"] * _pw(u, f["n_bow"] if x >= 0 else f["n_stern"]))
-
-
-def _zt(x):
-    f = FLOAT
-    x0, x1 = f["x_deck"]
-    if x > x1:
-        return f["deck"] - f["drop_bow"] * min(1.0, (x - x1) / (f["x_bow"] - x1)) ** 1.4
-    if x < x0:
-        return f["deck"] - f["drop_stern"] * min(1.0, (x0 - x) / (x0 - f["x_stern"])) ** 1.6
-    return f["deck"]
-
-
-def _zu(x):
-    f = FLOAT
-    if x > f["x_lift_bow"]:
-        return f["z_base"] + f["lift_bow"] * min(1.0, (x - f["x_lift_bow"]) / (f["x_bow"] - f["x_lift_bow"])) ** 2.4
-    if x < f["x_lift_stern"]:
-        return f["z_base"] + f["lift_stern"] * min(1.0, (f["x_lift_stern"] - x) / (f["x_lift_stern"] - f["x_stern"])) ** 1.7
-    return f["z_base"]
-
-
-def _end(x):
-    """Fecho elíptico das pontas em vista lateral: 1 longe das pontas, → 0,25 na ponta."""
-    f = FLOAT
-    tip, L = (f["x_bow"], f["end_bow"]) if x >= 0 else (-f["x_stern"], f["end_stern"])
-    v = (abs(x) - (tip - L)) / L
-    return 1.0 if v <= 0 else max(0.25, (1 - min(1.0, v) ** 2) ** 0.5)
-
-
-def float_zt(x):
-    """Cota do dorso (linha central) do balão."""
-    m = (_zt(x) + _zu(x)) / 2
-    return m + (_zt(x) - m) * _end(x)
+    if x >= f["x_max"]:
+        u = min(1.0, (x - f["x_max"]) / (f["x_bow"] - f["x_max"]))
+        return f["tip"] + (f["hw"] - f["tip"]) * (1.0 - u ** f["n_bow"])
+    u = min(1.0, (f["x_max"] - x) / (f["x_max"] - f["x_stern"]))
+    return f["tw"] + (f["hw"] - f["tw"]) * max(0.0, 1.0 - u ** 2.4) ** 0.5
 
 
 def float_zu(x):
-    """Cota da base do balão (plana ao meio, levantada e fechada nas pontas)."""
-    m = (_zt(x) + _zu(x)) / 2
-    return m - (m - _zu(x)) * _end(x)
+    """Cota da base (plana; a roda corta-a à proa)."""
+    return FLOAT["z_base"]
+
+
+def stem_x(z):
+    """x da roda (plano de corte da proa) à cota z."""
+    (x0, z0), (x1, z1) = FLOAT["stem"]
+    return x0 + (z - z0) * (x1 - x0) / (z1 - z0)
+
+
+def float_zc(x):
+    return FLOAT["z_chine"]
+
+
+def _wedge(x, z_mid, z_bow):
+    f = FLOAT
+    if x <= f["x_wedge"]:
+        return z_mid
+    u = (x - f["x_wedge"]) / (f["x_bow"] - f["x_wedge"])
+    return z_mid + (z_bow - z_mid) * u * u * (1.6 - 0.6 * u)      # entra tangente ao convés, acaba reta na roda
+
+
+def float_ze(x):
+    """Cota da borda do convés (acima do vinco)."""
+    return _wedge(x, FLOAT["z_edge"], FLOAT["edge_bow"])
+
+
+def float_zt(x):
+    """Cota do cume do convés (linha central)."""
+    return _wedge(x, FLOAT["deck"], FLOAT["deck_bow"])
 
 
 # ------------------------------------------------------------------ nervuras do casco submerso (da Rhizostoma, rev. B)
-RIBS = dict(n=8, a0=22.5, w=8.0, h=3.0, z=((8.0, 40.0), (172.0, 204.0)))   # 8 nervuras de 8 × 3 mm, a afinar nas
+RIBS = dict(n=0, a0=22.5, w=8.0, h=3.0, z=((8.0, 40.0), (172.0, 204.0)))   # 8 nervuras de 8 × 3 mm, a afinar nas
 # pontas (sobem a partir do fundo e morrem antes da base do balão); fora das asas (90°/270°), da proa e da popa.
 # Rigidificam a parede curva e protegem-na de raspões; imprimem-se de pé com o casco.
 
 # ------------------------------------------------------------------ tampa (o "balão"): almofadada, 2 laminados solares
 CARAPACE = dict(
     lip=8.0,           # aba de 8 mm para fora do casco: a tampa lê-se como o balão, o casco como o corpo
-    t=26.0,            # espessura acima do casco
-    shoulder=36.0,     # raio do ombro: a borda superior curva de vertical até 45° (imprime de cabeça para baixo
+    t=22.0,            # espessura acima do casco (rev. C: tampa-painel 6–13 mm acima do convés)
+    shoulder=10.0,     # raio do ombro (rev. C: aresta tensa; era 36): a borda superior curva de vertical até 45° (imprime de cabeça para baixo
                        # sem suportes, porque nenhuma face fica a menos de 45° da horizontal)
     recess=8.0, recess_d=2.2,   # rebaixo dos 2 laminados solares (um de cada lado da crista → 2 strings)
     plug=18.0,         # bujão com 2 O-rings que entra na zona redonda do casco (interface P02.1)
     cavity_top=10.0,   # cavidade interior sobe 10 mm acima do casco
+    x_ends=(-94.0, 116.0),   # rev. C: tampa-painel em gota (segue a planta do casco exterior, 18 mm para dentro,
+    inset=17.0, sq=6.0,      # pontas em superelipse de grau 6); cobre o topo do casco + ≥ 6 mm em todo o contorno
     eye_d=6.0, eye_z=9.0,   # "olho" de proa: furo para LED estanque comprado (luz de sinalização), selado a epóxi
 )
 
-# ------------------------------------------------------------------ crista (a "vela" do balão), leva o mastro
-# Rev. B: crista contínua de ponta a ponta do balão, em 3 peças (proa e popa coladas no dorso do balão, a do meio na
-# tampa, com o cubo do mastro). Aresta superior = curva Catmull-Rom pelos pontos abaixo (cotas absolutas, mm), mais
-# alta junto ao mastro, com uma orla ondulada (a franja da crista da Physalia e a orla serrilhada da Rhizostoma).
+# ------------------------------------------------------------------ barbatana dorsal e espinha (rev. C)
+# A crista da Physalia abstraída: uma espinha baixa (5 mm) na linha central da tampa, entre os 2 laminados, que nasce
+# na proa do convés e sobe atrás dos laminados numa barbatana varrida para ré. A barbatana sai com a tampa (a parte de
+# ré fica em balanço por cima do convés), leva por dentro o tubo de carbono Ø6 que segura o farol na ponta e passa o
+# cabo. É a marca de dia (laranja, 2 faces) e a única peça alta: substitui o mastro de 420 mm e a bandeira.
 CREST = dict(
-    w=6.0,             # espessura (impressa de pé)
-    # alta à popa e no mastro (a vela da Physalia), baixa por cima dos laminados (sombra a 30°: ver hidrostática §6)
-    line=((-190.0, 300.0), (-168.0, 336.0), (-120.0, 376.0), (-60.0, 392.0), (-48.0, 390.0), (-30.0, 366.0),
-          (0.0, 348.0), (40.0, 336.0), (80.0, 331.0), (108.0, 330.0), (150.0, 306.0), (190.0, 276.0), (214.0, 252.0)),
-    frill=2.2, pitch=24.0,   # orla: ondas de 2,2 mm de amplitude a cada 24 mm
-    seat=2.0,          # encaixe nas ranhuras da tampa e do balão
-    boss_r=9.0,        # cubo redondo que segura o mastro
-    boss_h=72.0,
+    w=10.0,            # espessura da barbatana e da espinha (imprime deitada; aloja o tubo Ø6 com paredes de 1,7 mm)
+    spine_h=5.0,       # altura da espinha acima da tampa
+    le_root=-20.0,     # bordo de ataque na raiz (os laminados começam 6 mm à frente)
+    le_tip=(-102.0, 440.0),   # ponta do bordo de ataque (x, z): 118 mm acima da tampa
+    te_tip=(-138.0, 437.0),   # ponta do bordo de fuga
+    te_root=(-124.0, 350.0),  # o bordo de fuga desce até aqui; daí o rebordo inferior sobe à ré (balanço sobre o convés)
+    seat=2.0,          # encaixe na ranhura da tampa
+    strake_h=5.0, strake_end=180.0,   # espinha de proa colada no convés do casco exterior, morre na roda
 )
 
 
-def _catmull(pts, x):
-    xs = [p[0] for p in pts]
-    if x <= xs[0]:
-        return pts[0][1]
-    if x >= xs[-1]:
-        return pts[-1][1]
-    i = max(j for j in range(len(xs) - 1) if xs[j] <= x)
-    p0 = pts[max(i - 1, 0)]
-    p1, p2 = pts[i], pts[i + 1]
-    p3 = pts[min(i + 2, len(pts) - 1)]
-    t = (x - p1[0]) / (p2[0] - p1[0])
-    m1 = (p2[1] - p0[1]) / (p2[0] - p0[0]) * (p2[0] - p1[0])
-    m2 = (p3[1] - p1[1]) / (p3[0] - p1[0]) * (p2[0] - p1[0])
-    h00, h10, h01, h11 = 2 * t**3 - 3 * t**2 + 1, t**3 - 2 * t**2 + t, -2 * t**3 + 3 * t**2, t**3 - t**2
-    return h00 * p1[1] + h10 * m1 + h01 * p2[1] + h11 * m2
-
-
 def crest_z(x):
-    """Cota absoluta da aresta superior da crista em x (mm), com a orla ondulada."""
-    c = CREST
-    return _catmull(c["line"], x) + c["frill"] * (abs(math.sin(math.pi * x / c["pitch"])) - 0.64)
+    """Cota absoluta da aresta superior da espinha/barbatana em x (mm)."""
+    c, ztop = CREST, HULL["H"] + CARAPACE["t"]
+    z0 = ztop + c["spine_h"]
+    if x >= c["le_root"]:
+        xh = CARAPACE["x_ends"][1]
+        if x > xh:                                     # espinha de proa, sobre o convés do casco exterior
+            u = (x - xh) / (c["strake_end"] - xh)
+            return float_zt(x) + c["strake_h"] * max(0.0, 1.0 - u * u)
+        return z0
+    (xl, zl), (xt, zt) = c["le_tip"], c["te_tip"]
+    if x >= xl:                                        # bordo de ataque reto, varrido para ré
+        return z0 + (zl - z0) * (c["le_root"] - x) / (c["le_root"] - xl)
+    return zl + (zt - zl) * (xl - x) / (xl - xt)       # topo da ponta, ligeiramente descendente
+
 
 # ------------------------------------------------------------------ sapata da asa integrada + reforço a 61° (P02.2)
 PAD = dict(gusset_y0=60.0, gusset_y_foot=88.0, gusset_y_top=102.0)   # a raiz nasce no casco estreito do fundo
@@ -234,7 +226,7 @@ CMF = {
 # de água (vê-se se a plataforma for virada ou recolhida). As outras ficam como alternativas.
 # "physalia" (rev. B): as cores da fotografia de referência — balão azul, crista magenta.
 _SUB = ("esterno", "quilha_segmento_superior", "quilha_segmento_inferior", "gaiola_sensores", "bolbo_vante", "bolbo_re")
-_CRESTS = ("crista", "crista_proa", "crista_popa")
+_CRESTS = ("crista", "crista_proa")
 _FLOATS = ("balao_proa", "balao_popa", "carapaca")
 _BELOW = ("casco_superior", "casco_inferior", "conduta_BB", "conduta_EB")
 LIBRES = {
@@ -244,22 +236,18 @@ LIBRES = {
     "grafite": {**{n: "grafite" for n in _FLOATS + _BELOW}, **{n: "preto" for n in _SUB},
                 "asa_BB": "preto", "asa_EB": "preto"},
     "physalia": {**{n: "azul" for n in _FLOATS + _BELOW}, **{n: "magenta" for n in _CRESTS},
-                 "asa_BB": "azul", "asa_EB": "azul", "bandeira_laranja": "magenta"},
+                 "asa_BB": "azul", "asa_EB": "azul"},
 }
 LIBRE = "caravela"
 
-# ------------------------------------------------------------------ mastro, bandeira (vela latina) e farol
+# ------------------------------------------------------------------ espinha de carbono e farol (rev. C: sem mastro alto)
 MAST = dict(
-    x=-48.0,            # à popa da tampa, no fim da crista (fora dos laminados)
-    socket=16.0,        # o tubo entra 16 mm na tampa + o cubo da crista
-    D=6.0, d=4.0,       # tubo de carbono Ø6/4 comprado
-    h=420.0,            # altura do mastro acima da tampa → farol ≈ 0,55 m acima da água
-    bore=6.6,           # folga: a bandeira roda livre no mastro (cata-vento)
-    sleeve_apo=5.5,
-    flag_w=140.0, flag_h=100.0, flag_t=1.6,   # vela latina: triângulo, orla no mastro, ponta à ré
-    flag_tip_z=0.2,     # altura da ponta (fração da orla): a "verga" desce do topo do mastro para a ponta
+    base=(-60.0, 306.0),   # pé do tubo, encaixado 16 mm na tampa (x, z)
+    top=(-120.0, 437.0),   # topo do tubo, sob o farol na ponta da barbatana
+    D=6.0, d=4.0,          # tubo de carbono Ø6/4 comprado, por dentro da barbatana (estrutura + cabo do farol)
     beacon_D=28.0, beacon_h=22.0, lens_D=24.0, lens_h=16.0,   # envelope do farol LED estanque comprado [H]
 )
+
 
 # ------------------------------------------------------------------ inspiração → produto (para o documento e o pitch)
 BIOMIMETICS = [

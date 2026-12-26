@@ -155,6 +155,40 @@ def plan_prism(off, z0, z1, sc=1.0):
     return Solid.extrude(Face(plan_wire(off, sc, z0)), Vector(0, 0, z1 - z0))
 
 
+def hatch_hw(x):
+    """Meia-largura da tampa-painel (rev. C) em x: planta do casco exterior 18 mm para dentro, fechada nas pontas."""
+    xa, xb = CA["x_ends"]
+    xc, a = (xa + xb) / 2, (xb - xa) / 2
+    u = min(1.0, abs(x - xc) / a)
+    return max(0.0, G.float_hw(x) - CA["inset"]) * (1.0 - u ** CA["sq"]) ** (1.0 / CA["sq"])
+
+
+def hatch_outline(off=0.0, n=72):
+    xa, xb = CA["x_ends"]
+    xc, a = (xa + xb) / 2, (xb - xa) / 2
+    xs = [xc - a * math.cos(math.pi * i / n) for i in range(n + 1)]
+    pts = [(x, hatch_hw(x)) for x in xs] + [(x, -hatch_hw(x)) for x in reversed(xs[1:-1])]
+    if off == 0.0:
+        return pts
+    m = len(pts)
+    out = []
+    for i in range(m):
+        (x0, y0), (x1, y1) = pts[i - 1], pts[(i + 1) % m]
+        tx, ty = x1 - x0, y1 - y0
+        L = math.hypot(tx, ty) or 1.0
+        nx, ny = ty / L, -tx / L                    # normal exterior (contorno no sentido horário visto de cima)
+        out.append((pts[i][0] - nx * off, pts[i][1] - ny * off))
+    return out
+
+
+def hatch_wire(off=0.0, z=0.0):
+    return Wire([Edge.make_spline([Vector(x, y, z) for x, y in hatch_outline(off)], periodic=True)])
+
+
+def hatch_prism(off, z0, z1):
+    return Solid.extrude(Face(hatch_wire(off, z0)), Vector(0, 0, z1 - z0))
+
+
 def hull_loft(off, zs):
     """Sólido do casco (ou da sua cavidade, com off = parede) entre as cotas zs, com o perfil de flutuador."""
     return Solid.loft([plan_wire(off, bulge(z), z) for z in zs], ruled=False)
@@ -188,7 +222,7 @@ def hull_lower():
         s -= cyl(3.2, -1, 10, HU["ins_r"] * math.cos(math.radians(a)), HU["ins_r"] * math.sin(math.radians(a)))
     for sg in (1, -1):
         s += pad(sg)
-    return s + ribs(RB["z"][0][0], zs - 0.2)
+    return s + ribs(RB["z"][0][0], zs - 0.2) if RB["n"] else s
 
 
 def _rib_h(z):
@@ -207,6 +241,8 @@ def _rib_h(z):
 def ribs(z0, z1):
     """Nervuras verticais do casco submerso (os braços da Rhizostoma): 8 tiras de 8 mm que saem 3 mm da parede,
     afinadas nas pontas; a face interior fica 1 mm dentro da parede (sem superfícies coincidentes)."""
+    if RB["n"] == 0:                                   # rev. C: casco liso
+        return Solid()
     (a0, a1), (b0, b1) = RB["z"]
     marks = (a0 + 8, a0 + 16, a0 + 24, a1, b0, b0 + 9, b0 + 18, b0 + 27, *range(int(a1) + 20, int(b0), 20))
     zs = sorted({z0, z1, *[z for z in marks if z0 + 2 < z < z1 - 2]})
@@ -248,7 +284,7 @@ def hull_upper():
     s = hull_loft(0.0, stations(zs, H, 5)) - hull_loft(wl, stations(zs + lap - 1, H + 1, 5))
     s -= plan_prism(wl / 2 - g, zs - 1, zs + lap + 0.5, sc)          # fêmea da junta (o macho é vertical)
     s += plan_prism(wl - 0.5, H - HU["land"], H) - cyl(RI, H - HU["land"] - 1, H + 1)
-    return s + ribs(zs + 0.2, RB["z"][1][1])
+    return s + ribs(zs + 0.2, RB["z"][1][1]) if RB["n"] else s
 
 
 def marking(depth=0.6):
@@ -257,15 +293,14 @@ def marking(depth=0.6):
     w = CREST["w"]
     txt = None
     for sg in (1, -1):
-        pl = Plane(origin=Vector(-27.0, sg * w / 2, ZTOP + 9.5), x_dir=Vector(-sg, 0, 0), z_dir=Vector(0, sg, 0))
-        t = extrude(pl * Text("ORLA", font_size=8.0), amount=-depth)
+        pl = Plane(origin=Vector(-104.0, sg * w / 2, 424.0), x_dir=Vector(-sg, 0, 0), z_dir=Vector(0, sg, 0))
+        t = extrude(pl * Text("ORLA", font_size=11.0), amount=-depth)
         txt = t if txt is None else txt + t
     return txt
 
 
 # ======================================================================== tampa (o balão) e crista
 ZTOP = H + CA["t"]
-Z_MAST = ZTOP + MS["h"]
 _SH_PHI = (0.0, 15.0, 30.0, 45.0)
 
 
@@ -282,8 +317,8 @@ TOP_INSET = _shoulder()[-1][0]              # recuo do topo plano em relação a
 
 def carapace_envelope():
     sh = _shoulder()
-    base = plan_prism(-CA["lip"], H, sh[0][1])
-    top = Solid.loft([plan_wire(-CA["lip"] + d, 1.0, z) for d, z in sh], ruled=False)
+    base = hatch_prism(0.0, H, sh[0][1])
+    top = Solid.loft([hatch_wire(d, z) for d, z in sh], ruled=False)
     return base + top
 
 
@@ -295,20 +330,19 @@ def carapace():
     c -= cyl(RI - 6, H - CA["plug"] - 1, H + CA["cavity_top"])
     c -= o_ring_grooves((H - 6, H - 13), RI - 0.1, RI)
     gap = CREST["w"] / 2 + 3.0
-    x_aft = MS["x"] + CREST["boss_r"] + 5.0
-    rec = plan_prism(-CA["lip"] + TOP_INSET + CA["recess"], ZTOP - CA["recess_d"], ZTOP + 1)
+    x_aft = CREST["le_root"] + 6.0
+    rec = hatch_prism(TOP_INSET + CA["recess"], ZTOP - CA["recess_d"], ZTOP + 1)
     for sg in (1, -1):
         c -= rec & box(x_aft, 300, *sorted((sg * gap, sg * 300)), ZTOP - 5, ZTOP + 2)
         c -= cyl(4.0, H + CA["cavity_top"] - 1, ZTOP, -10, sg * 22)          # saída dos fios de cada laminado
     c -= blade_xz(CAP_X[0] - 1, CAP_X[1] + 1, lambda x: cap_z(x) + 1.5, crest_bottom, CREST["w"] + 0.3)  # ranhura
-    c -= cyl(CREST["boss_r"] + 0.2, ZTOP - CREST["seat"], ZTOP + 1, MS["x"], 0)
-    c -= cyl(MS["D"] / 2 + 0.15, ZTOP - MS["socket"], ZTOP + 1, MS["x"], 0)  # encaixe do mastro
+    c -= mast_tube(MS["D"] / 2 + 0.15, extra=4.0)                           # encaixe do tubo da barbatana
     for y in EYE_Y:                                       # 2 olhos de proa, um de cada lado da crista
-        c -= cyl_x(CA["eye_d"] / 2, 60, HU["bow"] + CA["lip"] + 5, y, H + CA["eye_z"])
+        c -= cyl_x(CA["eye_d"] / 2, 60, CA["x_ends"][1] + 5, y, H + CA["eye_z"])
     return c
 
 
-CAP_X = (-(HU["stern"] + CA["lip"]), HU["bow"] + CA["lip"])   # extremos da tampa na linha central
+CAP_X = CA["x_ends"]                        # extremos da tampa na linha central
 EYE_Y = (22.0, -22.0)
 
 
@@ -336,60 +370,84 @@ def blade_xz(x0, x1, ztop, zbot, w, n=None):
     return Solid.extrude(face, Vector(0, w, 0))
 
 
+def fin_bottom(x):
+    """Rebordo inferior da barbatana: assenta na ranhura da tampa; a ré da tampa sobe em balanço sobre o convés;
+    na ponta é o bordo de fuga."""
+    c = CREST
+    (xr, zr), (xt, zt) = c["te_root"], c["te_tip"]
+    if x >= CAP_X[0]:
+        return crest_bottom(x)
+    if x >= xr:
+        return ZTOP + (zr - ZTOP) * (CAP_X[0] - x) / (CAP_X[0] - xr)
+    return zr + (zt - zr) * (xr - x) / (xr - xt)
+
+
+def mast_tube(r, extra=0.0):
+    """Cilindro ao longo do eixo do tubo de carbono (inclinado, por dentro da barbatana)."""
+    (x0, z0), (x1, z1) = MS["base"], MS["top"]
+    d = Vector(x1 - x0, 0, z1 - z0)
+    L = d.length
+    u = d.normalized()
+    o = Vector(x0, 0, z0) - u * extra
+    return Solid.make_cylinder(r, L + 2 * extra, Plane(origin=o, x_dir=Vector(u.Z, 0, -u.X), z_dir=u))
+
+
 def crest():
-    """Crista central (sobre a tampa, com o cubo do mastro): lâmina de 6 mm cujo fundo segue o topo da tampa e cuja
-    aresta é a linha contínua da crista (G.crest_z, com a orla ondulada). Impressa de pé, sem suportes (a aresta
-    superior nunca passa os 45° de saliência). Colada na ranhura da tampa; sai com a tampa."""
-    xm, r, hb = MS["x"], CREST["boss_r"], CREST["boss_h"]
-    blade = blade_xz(CAP_X[0], CAP_X[1], G.crest_z, crest_bottom, CREST["w"])
-    z0 = ZTOP - CREST["seat"]
-    boss = cyl(r, z0, ZTOP + hb - 4, xm, 0) + Pos(xm, 0, ZTOP + hb - 4) * Solid.make_cone(r, r - 4, 4)
-    return (blade + boss) - cyl(MS["D"] / 2 + 0.15, z0 - 1, ZTOP + hb + 1, xm, 0) - marking()
+    """Espinha + barbatana dorsal (rev. C): lâmina de 10 mm. A espinha corre entre os 2 laminados; atrás deles sobe a
+    barbatana varrida para ré, com a parte de ré em balanço sobre o convés. Leva o tubo de carbono do farol por dentro.
+    Imprime-se deitada (face na mesa), sem suportes. Colada na ranhura da tampa; sai com a tampa."""
+    x0 = CREST["te_tip"][0]
+    blade = blade_xz(x0, CAP_X[1], G.crest_z, fin_bottom, CREST["w"], n=260)
+    return blade - mast_tube(MS["D"] / 2 + 0.15, extra=1.0) - marking()
 
 
-def fin_range(front):
-    """Extensão em x das cristas de proa e de popa sobre o dorso do balão (até a crista ter ≥ 3 mm)."""
-    step = 1.0 if front else -1.0
-    x = CAP_X[1] + 0.6 if front else CAP_X[0] - 0.6
-    x0 = x
-    lim = FL["x_bow"] - 8 if front else FL["x_stern"] + 8
-    while G.crest_z(x + step) - G.float_zt(x + step) >= 3.0 and (x + step - lim) * step < 0:
-        x += step
-    return (x0, x) if front else (x, x0)
+def fin_range(front=True):
+    """Extensão em x da espinha de proa sobre o convés do casco exterior (até ter ≥ 1 mm)."""
+    x0 = x = CAP_X[1] + 0.6
+    while G.crest_z(x + 1.0) - G.float_zt(x + 1.0) >= 1.0 and x + 1.0 < G.stem_x(G.float_zt(x)) - 6:
+        x += 1.0
+    return x0, x
 
 
-def crest_fin(front):
-    """Crista de proa ou de popa: continua a linha da crista central sobre o dorso do balão. Impressa de pé."""
-    x0, x1 = fin_range(front)
+def crest_fin(front=True):
+    """Espinha de proa: continua a linha da barbatana pelo convés até à roda. Impressa deitada."""
+    x0, x1 = fin_range()
     return blade_xz(x0, x1, G.crest_z, lambda x: G.float_zt(x) - CREST["seat"], CREST["w"])
 
 
-# ======================================================================== balão (rev. B): flutuador da Physalia
+# ======================================================================== casco exterior (rev. C): linhas tensas
 def float_section(x):
-    """Secção do balão na estação x: base reta + flancos com recolhimento, ombros redondos e convés plano."""
-    hw, zt, zu = G.float_hw(x), G.float_zt(x), G.float_zu(x)
-    h = zt - zu
-    tb = min(FL["tb"], 0.15 * h, 0.15 * hw)
-    R = max(1.0, min(FL["R"], 0.4 * h, hw - tb - 1.5))
-    yc, zc = hw - tb - R, zt - R
-    half = [(hw - tb * f, zu + (zc - zu) * f) for f in (0.0, 0.25, 0.5, 0.75)]
-    half += [(yc + R * math.cos(math.radians(a)), zc + R * math.sin(math.radians(a))) for a in range(0, 90, 10)]
-    top = [(yc - 2 * yc * i / 6, zt) for i in range(7)]
-    pts = half + top + [(-y, z) for y, z in reversed(half)]
+    """Secção na estação x: base plana, flanco que recolhe até ao vinco vivo, flanco acima do vinco com 6 mm de
+    recolhimento, borda do convés arredondada e convés abaulado. 4 arestas: base, 2 flancos inferiores retos e um
+    spline do vinco de bombordo ao de estibordo (o vinco fica vivo)."""
+    hw, zb, zc, ze, zt = G.float_hw(x), G.float_zu(x), G.float_zc(x), G.float_ze(x), G.float_zt(x)
+    k = min(1.0, hw / 70.0)                              # à proa tudo encolhe em proporção (sem quebras no loft)
+    tuck = FL["tuck"] * k * min(1.0, (zc - zb) / (zc - FL["z_base"]))
+    yb = hw - tuck
+    tm = FL["tumble"] * k
+    yd = hw - tm
+    r = min(10.0 * k, zt - ze)
+    half = [(hw, zc), (hw - tm * 0.55, zc + (ze - zc) * 0.55), (yd, ze), (yd - r * 0.45, ze + r * 0.55),
+            (yd - r, ze + r * 0.85), (yd * 0.55, zt - (zt - ze) * 0.12), (yd * 0.22, zt - 0.4)]
+    pts = half + [(0.0, zt)] + [(-y, z) for y, z in reversed(half)]
     upper = Edge.make_spline([Vector(x, y, z) for y, z in pts])
-    base = Edge.make_line(Vector(x, -hw, zu), Vector(x, hw, zu))
-    return Wire([upper, base])
+    return Wire([Edge.make_line(Vector(x, -yb, zb), Vector(x, yb, zb)),
+                 Edge.make_line(Vector(x, yb, zb), Vector(x, hw, zc)), upper,
+                 Edge.make_line(Vector(x, -hw, zc), Vector(x, -yb, zb))])
 
 
-FLOAT_X = (-196.0, -194.0, -190.0, -184.0, -176.0, -166.0, -154.0, -140.0, -124.0, -110.0, -96.0, -40.0, 20.0, 80.0,
-           112.0, 128.0, 144.0, 160.0, 174.0, 186.0, 196.0, 204.0, 210.0, 213.0, 214.0)
+FLOAT_X = (-176.0, -172.0, -164.0, -150.0, -125.0, -95.0, -60.0, -10.0, 30.0, 70.0, 100.0, 125.0, 150.0, 175.0,
+           200.0, 218.0, 228.0)
 _FLOAT = {}
 
 
 def float_solid():
-    """Envelope do balão inteiro (loft suave pelas secções)."""
+    """Envelope do casco exterior (loft pelas secções; o painel de popa é a face plana da 1.ª secção)."""
     if "s" not in _FLOAT:
-        _FLOAT["s"] = Solid.loft([float_section(x) for x in FLOAT_X], ruled=False)
+        loft_ = Solid.loft([float_section(x) for x in FLOAT_X], ruled=False)
+        keep = [(-400.0, 0.0), (G.stem_x(0.0), 0.0), (G.stem_x(400.0), 400.0), (-400.0, 400.0)]
+        cut = Solid.extrude(Face(Wire.make_polygon([Vector(x, -300, z) for x, z in keep], close=True)), Vector(0, 600, 0))
+        _FLOAT["s"] = loft_ & cut                        # roda em cinzel
     return _FLOAT["s"]
 
 
@@ -398,57 +456,38 @@ def float_hole():
 
 
 def balao(front):
-    """Metade de proa ou de popa do balão: abraça o topo do casco (desliza ao longo de x a partir do corte em x = 0,
-    onde o casco é mais largo), leva a ranhura da crista de proa/popa. Colada ao casco e à outra metade."""
-    b = float_solid() - float_hole() - plan_prism(-(CA["lip"] + FL["well"]), H - 0.5, H + 120)   # poço da tampa
+    """Metade de proa ou de popa do casco exterior: abraça o topo do casco estanque (desliza ao longo de x a partir
+    do corte em x = 0), poço da tampa, ranhura da espinha de proa. Colada ao casco e à outra metade."""
+    b = float_solid() - float_hole() - hatch_prism(-FL["well"], H - 0.5, H + 120)   # poço da tampa
     b = b & (box(0, 400, -200, 200, 0, 500) if front else box(-400, 0, -200, 200, 0, 500))
-    x0, x1 = fin_range(front)
-    b -= blade_xz(x0 - 0.3, x1 + 0.3, lambda x: G.float_zt(x) + 1.5, lambda x: G.float_zt(x) - CREST["seat"],
-                  CREST["w"] + 0.3)
+    if front:
+        x0, x1 = fin_range()
+        b -= blade_xz(x0 - 0.3, x1 + 0.3, lambda x: G.float_zt(x) + 1.5, lambda x: G.float_zt(x) - CREST["seat"],
+                      CREST["w"] + 0.3)
     return b
 
 
-# ======================================================================== mastro, bandeira (vela latina) e farol
+# ======================================================================== tubo de carbono e farol (na ponta da barbatana)
 def mast():
-    z0 = ZTOP - MS["socket"]
-    return cyl(MS["D"] / 2, z0, Z_MAST, MS["x"], 0) - cyl(MS["d"] / 2, z0 - 1, Z_MAST + 1, MS["x"], 0)
-
-
-def flag_tip():
-    zt = Z_MAST - 10
-    return MS["x"] - MS["sleeve_apo"] - MS["flag_w"], zt - MS["flag_h"] * (1 - MS["flag_tip_z"])
-
-
-def flag_half(upper):
-    """Meia vela latina rígida impressa: manga hexagonal que roda no mastro + triângulo para ré. A face y = −apo é
-    plana (manga e placa à face): imprime deitada sem suportes. As duas metades colam-se pela diagonal."""
-    x, sa, t = MS["x"], MS["sleeve_apo"], MS["flag_t"]
-    zt = Z_MAST - 10
-    zb = zt - MS["flag_h"]
-    zm = (zt + zb) / 2
-    z0, z1 = (zm, zt) if upper else (zb, zm)
-    xt, ztip = flag_tip()
-    xl = x - sa + 1
-    tri = [(xl, z1), (xl, z0), (xt, ztip)]
-    plate = Solid.extrude(Face(Wire.make_polygon([Vector(px, -sa, pz) for px, pz in tri], close=True)), Vector(0, t, 0))
-    sleeve = Pos(x, 0, 0) * prism(hexagon(sa), z0, z1)
-    return (sleeve + plate) - cyl(MS["bore"] / 2, z0 - 1, z1 + 1, x, 0)
+    return mast_tube(MS["D"] / 2) - mast_tube(MS["d"] / 2, extra=1.0)
 
 
 def beacon():
-    return cyl(MS["beacon_D"] / 2, Z_MAST, Z_MAST + MS["beacon_h"], MS["x"], 0)
+    x, z = MS["top"]
+    return cyl(MS["beacon_D"] / 2, z, z + MS["beacon_h"], x, 0)
 
 
 def beacon_lens():
-    z = Z_MAST + MS["beacon_h"]
+    x, z0 = MS["top"]
+    z = z0 + MS["beacon_h"]
     r = MS["lens_D"] / 2
-    return cyl(r, z, z + MS["lens_h"] - 4, MS["x"], 0) + Pos(MS["x"], 0, z + MS["lens_h"] - 4) * Solid.make_cone(r, r - 4, 4)
+    return cyl(r, z, z + MS["lens_h"] - 4, x, 0) + Pos(x, 0, z + MS["lens_h"] - 4) * Solid.make_cone(r, r - 4, 4)
 
 
 def solar_laminates():
     gap = CREST["w"] / 2 + 3.5
-    x_aft = MS["x"] + CREST["boss_r"] + 5.5
-    rec = plan_prism(-CA["lip"] + TOP_INSET + CA["recess"] + 0.5, ZTOP - CA["recess_d"], ZTOP - 0.4)
+    x_aft = CREST["le_root"] + 6.5
+    rec = hatch_prism(TOP_INSET + CA["recess"] + 0.5, ZTOP - CA["recess_d"], ZTOP - 0.4)
     lam = None
     for sg in (1, -1):
         h = rec & box(x_aft, 300, *sorted((sg * gap, sg * 300)), ZTOP - 5, ZTOP)
@@ -457,8 +496,9 @@ def solar_laminates():
 
 
 def eye_led():
-    return sum((cyl_x(CA["eye_d"] / 2 - 0.3, 75, HU["bow"] + CA["lip"] - 6.0, y, H + CA["eye_z"]) for y in EYE_Y[1:]),
-               cyl_x(CA["eye_d"] / 2 - 0.3, 75, HU["bow"] + CA["lip"] - 6.0, EYE_Y[0], H + CA["eye_z"]))
+    xe = CA["x_ends"][1] - 6.0
+    return sum((cyl_x(CA["eye_d"] / 2 - 0.3, 75, xe, y, H + CA["eye_z"]) for y in EYE_Y[1:]),
+               cyl_x(CA["eye_d"] / 2 - 0.3, 75, xe, EYE_Y[0], H + CA["eye_z"]))
 
 
 # ======================================================================== esterno (placa sob o fundo + raiz da quilha)
@@ -672,14 +712,13 @@ def build(L_mid=170.0):
     """Peças: nome → (sólido, cor CMF da libré de referência "caravela", fabrico)."""
     z_rod_bot = Z_BULB + BU["R"] - BU["sleeve"] + 2
     parts = {
-        "casco_inferior": (hull_lower(), "sinal", "impresso maciço"),
-        "casco_superior": (hull_upper(), "sinal", "impresso maciço"),
+        "casco_inferior": (hull_lower(), "grafite", "impresso maciço"),
+        "casco_superior": (hull_upper(), "grafite", "impresso maciço"),
         "balao_proa": (balao(True), "branco", "impresso leve"),
         "balao_popa": (balao(False), "branco", "impresso leve"),
-        "carapaca": (carapace(), "branco", "impresso"),
+        "carapaca": (carapace(), "preto", "impresso"),
         "crista": (crest(), "sinal", "impresso maciço"),
         "crista_proa": (crest_fin(True), "sinal", "impresso maciço"),
-        "crista_popa": (crest_fin(False), "sinal", "impresso maciço"),
         "laminados_solares": (solar_laminates(), "solar", "comprado"),
         "olho_LED": (eye_led(), "sinal", "comprado"),
         "esterno": (sternum(), "grafite", "impresso"),
@@ -702,10 +741,8 @@ def build(L_mid=170.0):
         "bolbo_vante": (bulb_half(L_mid, True), "grafite", "impresso maciço"),
         "bolbo_re": (bulb_half(L_mid, False), "grafite", "impresso maciço"),
         "mastro_CF": (mast(), "carbono", "comprado"),
-        "bandeira_laranja": (flag_half(True), "sinal", "impresso maciço"),
-        "bandeira_branca": (flag_half(False), "branco", "impresso maciço"),
-        "farol_LED": (beacon(), "farol", "comprado"),
-        "farol_lente": (beacon_lens(), "sinal", "comprado"),
+        "farol_LED": (beacon(), "grafite", "comprado"),
+        "farol_lente": (beacon_lens(), "farol", "comprado"),
     }
     return parts
 
@@ -718,7 +755,7 @@ def apply_libre(parts, libre=None):
 
 EXPLODE = {
     "carapaca": (0, 0, 170), "crista": (0, 0, 220), "laminados_solares": (0, 0, 200), "olho_LED": (60, 0, 170),
-    "balao_proa": (110, 0, 40), "balao_popa": (-110, 0, 40), "crista_proa": (150, 0, 110), "crista_popa": (-150, 0, 110),
+    "balao_proa": (110, 0, 40), "balao_popa": (-110, 0, 40), "crista_proa": (150, 0, 110),
     "casco_superior": (0, 0, 70),
     "asa_BB": (0, 120, 0), "asa_EB": (0, -120, 0), "longarina_CF_BB": (0, 120, 0), "longarina_CF_EB": (0, -120, 0),
     "conduta_BB": (0, 200, 0), "conduta_EB": (0, -200, 0), "propulsor_BB": (0, 200, 0), "propulsor_EB": (0, -200, 0),
@@ -726,20 +763,20 @@ EXPLODE = {
     "esterno": (0, 0, -70), "quilha_segmento_superior": (0, 0, -120), "espinha_tubos_CF": (0, 0, -160),
     "gaiola_sensores": (0, 0, -200), "transdutor_envelope": (0, 0, -200), "sensores_envelope": (0, 0, -200),
     "quilha_segmento_inferior": (0, 0, -240), "bolbo_vante": (40, 0, -290), "bolbo_re": (-40, 0, -290),
-    "mastro_CF": (0, 0, 290), "bandeira_laranja": (-50, 0, 340), "bandeira_branca": (-50, 0, 310),
-    "farol_LED": (0, 0, 370), "farol_lente": (0, 0, 390),
+    "mastro_CF": (0, 0, 260),
+    "farol_LED": (0, 0, 300), "farol_lente": (0, 0, 320),
 }
 
 PRINT_ORIENT = {  # (eixo, ângulo): camadas no plano de maior esforço, superfícies visíveis sem marcas de suporte
     "carapaca": ((1, 0, 0), 180),           # topo na mesa: o ombro (≥ 45°) e os rebaixos saem limpos
-    "crista": ((1, 0, 0), 0),               # de pé: a aresta superior só recua ao subir
+    "crista": ((1, 0, 0), 90),              # deitada sobre a face: lâmina de 10 mm sem suportes
+    "crista_proa": ((1, 0, 0), 90),
     "esterno": ((1, 0, 0), 180),            # face de encosto ao fundo na mesa, raiz da quilha para cima
     "quilha_segmento_superior": ((1, 0, 0), 90), "quilha_segmento_inferior": ((1, 0, 0), 90),
     "conduta_BB": ((0, 1, 0), 90), "conduta_EB": ((0, 1, 0), 90),
     "asa_BB": ((1, 0, 0), 0), "asa_EB": ((1, 0, 0), 0),
     "bolbo_vante": ((0, 1, 0), -90),        # de pé sobre a face de corte: ogiva para cima, sem suportes
     "bolbo_re": ((0, 1, 0), 90),
-    "bandeira_laranja": ((1, 0, 0), 90), "bandeira_branca": ((1, 0, 0), 90),   # face plana na mesa
 }
 
 
@@ -772,7 +809,7 @@ PLATES = {  # agrupamento por mesa de impressão (≥ 220 × 220 mm)
     "4_asas_condutas": ["asa_BB", "asa_EB", "conduta_BB", "conduta_EB"],
     "5_quilha_esterno": ["esterno", "quilha_segmento_superior", "quilha_segmento_inferior", "gaiola_sensores"],
     "6_bolbo": ["bolbo_vante", "bolbo_re"],
-    "7_crista_bandeira": ["crista", "crista_proa", "crista_popa", "bandeira_laranja", "bandeira_branca"],
+    "7_barbatana": ["crista", "crista_proa"],
     "8_balao_proa": ["balao_proa"],
     "9_balao_popa": ["balao_popa"],
 }
